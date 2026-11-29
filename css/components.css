@@ -1144,7 +1144,9 @@ figure.case-study-media[data-reveal].is-revealed {
 }
 
 .image-splitter.is-dragging .splitter-after,
-.image-splitter.is-dragging .splitter-handle {
+.image-splitter.is-dragging .splitter-handle,
+.image-splitter.is-teasing .splitter-after,
+.image-splitter.is-teasing .splitter-handle {
   transition: none;
 }
 

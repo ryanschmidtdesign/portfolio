@@ -72,6 +72,7 @@
     // Allow dragging from the handle AND clicking anywhere in the viewport
     function cancelTeaser() {
       self.hasInteracted = true;
+      self.container.classList.remove('is-teasing');
       if (self.teaserRafId !== null) {
         cancelAnimationFrame(self.teaserRafId);
         self.teaserRafId = null;
@@ -193,10 +194,14 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting || self.hasInteracted) return;
           observer.disconnect();
+          self.container.classList.add('is-teasing');
           var duration = 900;
           var startTime = null;
           function stepTeaser(ts) {
-            if (self.hasInteracted) return;
+            if (self.hasInteracted) {
+              self.container.classList.remove('is-teasing');
+              return;
+            }
             if (!startTime) startTime = ts;
             var t = Math.min(1, (ts - startTime) / duration);
             // Smooth sinusoidal damped nudge: 0 -> +8 -> -5 -> 0
@@ -207,6 +212,7 @@
             } else {
               self.teaserRafId = null;
               self.update(initialPos);
+              self.container.classList.remove('is-teasing');
             }
           }
           self.teaserRafId = requestAnimationFrame(stepTeaser);

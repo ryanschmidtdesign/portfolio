@@ -784,10 +784,10 @@
                 this.resultsEl.prepend(this.sliderEl);
             }
 
-            this.setActiveIndex(0);
+            this.setActiveIndex(0, true);
         }
 
-        setActiveIndex(index) {
+        setActiveIndex(index, instant = false) {
             if (this.filteredItems.length === 0) {
                 this.activeIndex = 0;
                 this.inputEl.removeAttribute('aria-activedescendant');
@@ -808,9 +808,16 @@
                 }
             });
             if (this.sliderEl && activeRow) {
+                if (instant) {
+                    this.sliderEl.style.transition = 'none';
+                }
                 this.sliderEl.style.transform = `translate3d(0, ${activeRow.offsetTop}px, 0)`;
                 this.sliderEl.style.height = `${activeRow.offsetHeight}px`;
                 this.sliderEl.classList.add('is-visible');
+                if (instant) {
+                    void this.sliderEl.offsetHeight;
+                    this.sliderEl.style.transition = '';
+                }
             }
         }
 

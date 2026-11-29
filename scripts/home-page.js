@@ -701,6 +701,7 @@
   window.addEventListener('hashchange', updateActiveNav);
   window.addEventListener('resize', () => {
     requestAnimationFrame(updateCardOrigins);
+    syncPauseState();
   });
 
   // =========================================================================

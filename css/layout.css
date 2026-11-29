@@ -411,7 +411,7 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
   left: 0;
   top: 100%;
   width: 100%;
-  color: var(--text-primary, #171412);
+  color: inherit;
 }
 
 .site-header__link:hover .site-header__link-roll-inner,
@@ -435,8 +435,8 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
 /* N3: Loop-Through External Arrows (exit top-right, re-enter bottom-left) */
 .site-header__link--ext .site-header__arrow {
   overflow: hidden;
-  width: 1.05em;
-  height: 1.05em;
+  width: 1.22em;
+  height: 1.22em;
 }
 
 .site-header__arrow-glyph {
@@ -452,7 +452,7 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: translate3d(-115%, 115%, 0);
+  transform: translate3d(-100%, 100%, 0);
 }
 
 .site-header__link--ext:hover .site-header__arrow,
@@ -463,7 +463,7 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
 
 .site-header__link--ext:hover .site-header__arrow-glyph--primary,
 .site-header__link--ext:focus-visible .site-header__arrow-glyph--primary {
-  transform: translate3d(115%, -115%, 0);
+  transform: translate3d(100%, -100%, 0);
 }
 
 .site-header__link--ext:hover .site-header__arrow-glyph--clone,

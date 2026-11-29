@@ -905,33 +905,37 @@
   }
 
   function measureWordBox(linkEl) {
-    const wordSpan = linkEl && (linkEl.querySelector(".site-header__link-roll-inner") || linkEl.querySelector("span"));
+    // Measure the stationary outer roll container (never the sliding inner span) so hover transforms never shift Y
+    const wordSpan = linkEl && (linkEl.querySelector(".site-header__link-roll") || linkEl.querySelector("span"));
     if (!wordSpan) return null;
 
     const navRect = nav.getBoundingClientRect();
     const wordRect = wordSpan.getBoundingClientRect();
     if (!navRect.width || !wordRect.width) return null;
 
-    const baselineY = (wordRect.top - navRect.top) + getBaselineOffset(wordSpan, wordRect);
     const left = wordRect.left - navRect.left;
     const right = navRect.width - (left + wordRect.width);
+    const y = (wordRect.bottom - navRect.top) + 4;
 
     return {
       x: left,
       left,
       right,
       scaleX: wordRect.width / BASE_WIDTH,
-      y: baselineY + 8
+      y
     };
   }
 
   let lastUnderlineLeft = null;
 
-  function applyUnderline(targetLink, { preview = false } = {}) {
+  function applyUnderline(targetLink, { preview = false, instant = false } = {}) {
     const box = measureWordBox(targetLink);
     if (!box) return false;
 
-    if (lastUnderlineLeft !== null && Math.abs(box.left - lastUnderlineLeft) > 1) {
+    const wasReady = nav.classList.contains("is-ready");
+    if (instant) {
+      nav.classList.remove("is-ready", "is-moving-right", "is-moving-left");
+    } else if (lastUnderlineLeft !== null && Math.abs(box.left - lastUnderlineLeft) > 1) {
       const movingRight = box.left > lastUnderlineLeft;
       nav.classList.toggle("is-moving-right", movingRight);
       nav.classList.toggle("is-moving-left", !movingRight);
@@ -945,6 +949,11 @@
     nav.style.setProperty("--nav-ul-y", `${box.y.toFixed(2)}px`);
     nav.classList.add("has-underline");
     nav.classList.toggle("is-previewing", Boolean(preview));
+
+    if (instant && wasReady) {
+      void underlineEl.offsetWidth;
+      nav.classList.add("is-ready");
+    }
     return true;
   }
 
@@ -1010,9 +1019,9 @@
     nav.classList.add("is-ready");
   }
 
-  function reposition() {
+  function reposition(instant = false) {
     const target = activePreviewTarget || getCurrentLink();
-    applyUnderline(target, { preview: Boolean(activePreviewTarget && activePreviewTarget !== getCurrentLink()) });
+    applyUnderline(target, { preview: Boolean(activePreviewTarget && activePreviewTarget !== getCurrentLink()), instant });
   }
 
   syncInitialPosition();
@@ -1020,32 +1029,28 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       invalidateBaselineCache();
-      nav.classList.remove("is-ready");
-      reposition();
-      void underlineEl.offsetWidth;
-      nav.classList.add("is-ready");
+      reposition(true);
     });
   }
 
   if (typeof ResizeObserver === "function") {
     const ro = new ResizeObserver(() => {
       invalidateBaselineCache();
-      reposition();
+      reposition(true);
     });
     ro.observe(nav);
   } else {
     window.addEventListener("resize", () => {
       invalidateBaselineCache();
-      reposition();
+      reposition(true);
     }, { passive: true });
   }
 
   window.addEventListener("pagereveal", syncInitialPosition);
-  window.addEventListener("hashchange", reposition);
+  window.addEventListener("hashchange", () => reposition(false));
   nav.addEventListener("transitionend", (e) => {
     if (e.target === nav && e.propertyName === "gap") {
-      nav.classList.remove("is-moving-right", "is-moving-left");
-      reposition();
+      reposition(true);
     }
   });
 
