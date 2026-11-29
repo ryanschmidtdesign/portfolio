@@ -905,24 +905,23 @@
   }
 
   function measureWordBox(linkEl) {
-    // Measure the stationary outer roll container (never the sliding inner span) so hover transforms never shift Y
-    const wordSpan = linkEl && (linkEl.querySelector(".site-header__link-roll") || linkEl.querySelector("span"));
+    const wordSpan = linkEl && linkEl.querySelector("span");
     if (!wordSpan) return null;
 
     const navRect = nav.getBoundingClientRect();
     const wordRect = wordSpan.getBoundingClientRect();
     if (!navRect.width || !wordRect.width) return null;
 
+    const baselineY = (wordRect.top - navRect.top) + getBaselineOffset(wordSpan, wordRect);
     const left = wordRect.left - navRect.left;
     const right = navRect.width - (left + wordRect.width);
-    const y = (wordRect.bottom - navRect.top) + 4;
 
     return {
       x: left,
       left,
       right,
       scaleX: wordRect.width / BASE_WIDTH,
-      y
+      y: baselineY + 8
     };
   }
 
@@ -1054,26 +1053,9 @@
     }
   });
 
-  // N2 (Track-Matte Text Roll), N3 (Loop-Through External Arrows), N4 (Trim-Paths Checkmark)
+  // N3 (Loop-Through External Arrows) & N4 (Trim-Paths Checkmark on Email Copy)
   const navLinks = nav.querySelectorAll(".site-header__link");
   navLinks.forEach((link) => {
-    // N2: Wrap plain label spans (Work, About, Resume, LinkedIn) into a clipped roll slot
-    if (!link.classList.contains("site-header__copy-email")) {
-      const labelSpan = link.querySelector(":scope > span:not(.site-header__arrow)");
-      if (labelSpan && !labelSpan.classList.contains("site-header__link-roll")) {
-        const text = labelSpan.textContent.trim();
-        if (text) {
-          labelSpan.classList.add("site-header__link-roll");
-          labelSpan.innerHTML = "";
-          const inner = document.createElement("span");
-          inner.className = "site-header__link-roll-inner";
-          inner.setAttribute("data-text", text);
-          inner.textContent = text;
-          labelSpan.appendChild(inner);
-        }
-      }
-    }
-
     // N3: Loop-through external arrow glyph (exit top-right, re-enter bottom-left)
     if (link.classList.contains("site-header__link--ext")) {
       const arrowEl = link.querySelector(".site-header__arrow");

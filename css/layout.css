@@ -389,36 +389,6 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
     opacity 220ms var(--ease-desk);
 }
 
-/* N2: Track-Matte Text-Roll Hover on Nav Links */
-.site-header__link-roll {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  line-height: 1.25;
-  vertical-align: bottom;
-}
-
-.site-header__link-roll-inner {
-  position: relative;
-  display: inline-block;
-  transform: translate3d(0, 0, 0);
-  transition: transform 320ms var(--ease-luxe);
-}
-
-.site-header__link-roll-inner::after {
-  content: attr(data-text);
-  position: absolute;
-  left: 0;
-  top: 100%;
-  width: 100%;
-  color: inherit;
-}
-
-.site-header__link:hover .site-header__link-roll-inner,
-.site-header__link:focus-visible .site-header__link-roll-inner {
-  transform: translate3d(0, -100%, 0);
-}
-
 .site-header__arrow {
   position: relative;
   display: inline-flex;
@@ -591,7 +561,6 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
   .site-header__nav.is-ready.is-moving-right .site-header__underline,
   .site-header__nav.is-ready.is-moving-left .site-header__underline,
   .site-header__link,
-  .site-header__link-roll-inner,
   .site-header__arrow,
   .site-header__arrow-glyph,
   .site-header__copy-label,
@@ -602,8 +571,6 @@ body:not(.is-home) .site-header.is-scrolled .site-header__nav {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .site-header__link:hover .site-header__link-roll-inner,
-  .site-header__link:focus-visible .site-header__link-roll-inner,
   .site-header__link--ext:hover .site-header__arrow-glyph--primary,
   .site-header__link--ext:focus-visible .site-header__arrow-glyph--primary,
   .site-header__link--ext:hover .site-header__arrow-glyph--clone,
