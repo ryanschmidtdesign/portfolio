@@ -285,32 +285,32 @@
         <h1 id="title" data-parallax="0.06">Building My Portfolio in <em class="serif-accent u-nowrap">Code</em></h1>
 
           <p class="lead">
-            I built this portfolio directly in HTML, CSS, and JavaScript using Cursor and Claude Code. Instead of treating AI as an automatic site builder, I used it as a fast drafting assistant, writing the design tokens, layout structures, and accessibility constraints myself to keep the code clean.
+            AI coding tools make generating UI fast, which also makes it easy to ship bloated CSS, unfocused themes, and hallucinating chat widgets. I built this portfolio in vanilla HTML, CSS, and JavaScript to test how to constrain AI in production: enforcing a strict token architecture, replacing a 40KB JSON prompt dump with in-memory RAG retrieval and 74 automated guardrail tests, and cutting two extra visual themes that distracted from the work.
           </p>
 
           <div class="tldr-meta">
             <div class="tldr-role">
               <p class="tldr-label label">My role</p>
               <p>
-                Sole designer and builder: visual design, semantic HTML, modular CSS tokens, client-side JavaScript, and a serverless RAG assistant deployed on Vercel.
+                <strong>Sole Designer &amp; Builder</strong> <br>
+                Visual design, semantic HTML, modular CSS tokens, vanilla JS, and a serverless Gemini RAG assistant on Vercel.
+                <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener" class="timeline-link">View source on GitHub ↗</a>
               </p>
             </div>
 
-            <div class="tldr-details">
-              <p class="tldr-label label">Project details</p>
-              <dl class="meta">
-                <dt>Stack</dt>
-                <dd>Semantic HTML, Modular CSS, JavaScript, Vercel Serverless Functions, Gemini API</dd>
-
-                <dt>Tools</dt>
-                <dd>Cursor, Claude Code, Vercel, GitHub</dd>
-
-                <dt>Repository</dt>
-                <dd><a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener" class="timeline-link">View source on GitHub ↗</a></dd>
-
-                <dt>Scope</dt>
-                <dd>Design, front-end architecture, AI workflow, and implementation</dd>
-              </dl>
+            <div class="tldr-kpis">
+              <p class="tldr-label label">Outcomes</p>
+              <ul class="kpis kpis--hero" data-cascade>
+                <li>
+                  <strong class="metric status-label--done" data-animate>&lt;300ms</strong>
+                  <span class="metric-label">page load</span>
+                </li>
+                <li>
+                  <strong class="metric status-label--done" data-animate>74</strong>
+                  <span class="metric-label">guardrail tests</span>
+                </li>
+              </ul>
+              <p class="metric-footnote">Zero framework runtime; in-memory RAG assistant streams grounded answers in under 800ms.</p>
             </div>
           </div>
           
@@ -331,7 +331,41 @@
           </p>
         </section>
 
-        <section id="approach" aria-label="Approach" class="section--alt">
+        <section id="assistant-architecture" aria-label="Making the AI assistant useful" class="section--alt">
+          <div class="section-divider">
+            <h2>Making the AI Assistant Useful</h2>
+          </div>
+          <p>
+            The first version of my portfolio assistant passed an entire 40KB JSON file on every API call. It was quick to build, but wildly inefficient. It blew past token limits whenever someone asked a detailed question about past project metrics.
+          </p>
+
+          <p>
+            To fix that token limit problem, I broke my case study notes into structured, indexed knowledge chunks scored in memory inside the serverless function. Now, when a recruiter asks about a specific project decision, the API retrieves only the most relevant knowledge chunks with zero external database latency. Gemini streams a grounded, 3-sentence summary in under 800ms, staying well within free-tier API quotas.
+          </p>
+          <p>
+            To keep the bot from hallucinating, I wrote 74 automated Vitest tests checking role boundaries, metric precision, and refusal prompts. If someone asks if I write production C++ or have 10 years of Web3 experience, the bot says 'No' rather than inventing an answer. Testing these failure modes gave me practical empathy for the guardrail challenges our AI product teams grapple with daily.
+          </p>
+
+          <figure class="case-study-media case-study-media--mobile-duo" data-reveal>
+            <div class="mobile-duo-grid">
+              <div class="mobile-duo-col">
+                <div class="mobile-frame">
+                  <img src="../assets/case-studies/ai-coding-portfolio/chat-grounded-qa.webp" alt="Portfolio AI assistant answering a work history question with verified outcomes and citations" width="601" height="1024" loading="lazy" decoding="async">
+                </div>
+                <figcaption>Grounded answer: in-memory retrieval summarizes career metrics with cited case study links and follow-up chips.</figcaption>
+              </div>
+
+              <div class="mobile-duo-col">
+                <div class="mobile-frame">
+                  <img src="../assets/case-studies/ai-coding-portfolio/chat-refusal-pivot.webp" alt="Portfolio AI assistant gracefully handling an out-of-domain question about jackfruit" width="602" height="1024" loading="lazy" decoding="async">
+                </div>
+                <figcaption>Conversation guardrails: gracefully refusing an out-of-domain query and pivoting back to professional credentials.</figcaption>
+              </div>
+            </div>
+          </figure>
+        </section>
+
+        <section id="approach" aria-label="Approach">
           <div class="section-divider">
             <h2>Approach: Production Code as the Design Medium</h2>
           </div>
@@ -341,7 +375,7 @@
           </p>
         </section>
 
-        <section id="system-architecture" aria-label="System architecture">
+        <section id="system-architecture" aria-label="System architecture" class="section--alt">
           <div class="section-divider">
             <h2>System Architecture: Zero-Build Semantic Layers</h2>
           </div>
@@ -401,7 +435,7 @@
           </figure>
         </section>
 
-        <section id="key-decisions" aria-label="Key decisions & trade-offs" class="section--alt">
+        <section id="key-decisions" aria-label="Key decisions & trade-offs">
           <div class="section-divider">
             <h2>Building the system</h2>
           </div>
@@ -429,7 +463,7 @@
           </figure>
         </section>
 
-        <section id="implementation-highlights" aria-label="Implementation highlights">
+        <section id="implementation-highlights" aria-label="Implementation highlights" class="section--alt">
           <div class="section-divider">
             <h2>Implementation: Responsive &amp; Accessible Foundations</h2>
           </div>
@@ -451,41 +485,6 @@
             </div>
             <figcaption>After: Replaced with an accessible, editorial pull quote using tokenized spacing, custom quotation glyph geometry, and clean metadata attribution.</figcaption>
           </figure>
-        </section>
-
-        <section id="assistant-architecture" aria-label="Making the AI assistant useful" class="section--alt">
-          <div class="section-divider">
-            <h2>Making the AI Assistant Useful</h2>
-          </div>
-          <p>
-            The first version of my portfolio assistant passed an entire 40KB JSON file on every API call. It was quick to build, but wildly inefficient. It blew past token limits whenever someone asked a detailed question about past project metrics.
-          </p>
-
-          <p>
-            To fix that token limit problem, I broke my case study notes into structured, indexed knowledge chunks scored in memory inside the serverless function. Now, when a recruiter asks about a specific project decision, the API retrieves only the most relevant knowledge chunks with zero external database latency. Gemini streams a grounded, 3-sentence summary in under 800ms, staying well within free-tier API quotas.
-          </p>
-          <p>
-            To keep the bot from hallucinating, I wrote 74 automated Vitest tests checking role boundaries, metric precision, and refusal prompts. If someone asks if I write production C++ or have 10 years of Web3 experience, the bot says 'No' rather than inventing an answer. Testing these failure modes gave me practical empathy for the guardrail challenges our AI product teams grapple with daily.
-          </p>
-
-          <figure class="case-study-media case-study-media--mobile-duo" data-reveal>
-            <div class="mobile-duo-grid">
-              <div class="mobile-duo-col">
-                <div class="mobile-frame">
-                  <img src="../assets/case-studies/ai-coding-portfolio/chat-grounded-qa.webp" alt="Portfolio AI assistant answering a work history question with verified outcomes and citations" width="601" height="1024" loading="lazy" decoding="async">
-                </div>
-                <figcaption>Grounded answer: in-memory retrieval summarizes career metrics with cited case study links and follow-up chips.</figcaption>
-              </div>
-
-              <div class="mobile-duo-col">
-                <div class="mobile-frame">
-                  <img src="../assets/case-studies/ai-coding-portfolio/chat-refusal-pivot.webp" alt="Portfolio AI assistant gracefully handling an out-of-domain question about jackfruit" width="602" height="1024" loading="lazy" decoding="async">
-                </div>
-                <figcaption>Conversation guardrails: gracefully refusing an out-of-domain query and pivoting back to professional credentials.</figcaption>
-              </div>
-            </div>
-          </figure>
-
         </section>
 
         <section id="impact" aria-label="Impact">
