@@ -284,7 +284,7 @@
         <header class="tldr" aria-label="Executive summary">
           <h1 id="title" data-parallax="0.06">Inventory &amp; <em class="serif-accent">Purchase Orders</em></h1>
           <p class="lead">
-            Five enterprise deals were frozen because D-Tools Cloud couldn't track staged equipment after a purchase order. Engineering's fastest path was a standalone stock table, so I pushed back to tie inventory directly to POs and install schedules, then designed one receiving flow fast enough for 10-second residential bulk check-ins without breaking commercial serial-number audits. That dual-track ledger cut dock check-in from 4 minutes to 28 seconds and contributed to an 8% lift in platform ARR.
+            Five enterprise deals were frozen because D-Tools Cloud had no visibility into equipment after a purchase order. I pushed to tie inventory directly to POs and install schedules, then designed one receiving flow for both 10-second bulk check-ins and strict commercial serial audits, lifting ARR 8%.
           </p>
 
           <div class="tldr-meta">
@@ -314,10 +314,10 @@
         </header>
 
         <figure class="case-study-media">
-          <video autoplay muted playsinline loop preload="metadata" width="2880" height="1496" poster="../assets/case-studies/inventory/inventory-assets-poster.webp" aria-label="Screen recording of real-time inventory ledger tracking warehouse stock and project allocations">
+          <video autoplay muted playsinline loop preload="metadata" width="2880" height="1496" poster="../assets/case-studies/inventory/inventory-assets-poster.webp" aria-label="Screen recording of connected inventory ledger tracking warehouse stock and project allocations">
             <source src="../assets/case-studies/inventory/inventory-assets.mp4" type="video/mp4">
           </video>
-          <figcaption>Real-time inventory ledger connecting warehouse stock directly to project allocations and job schedules.</figcaption>
+          <figcaption>Connected inventory ledger tying warehouse stock directly to purchase orders, project allocations, and job schedules.</figcaption>
         </figure>
 
         <section id="problem" aria-label="Problem & goals">
@@ -331,7 +331,7 @@
           <h3>Goals</h3>
           <ul>
             <li>Connect purchasing, receiving, and staging in one ledger to eliminate double entry</li>
-            <li>Show real-time item status so project managers know what is on order, available, or already claimed by another job</li>
+            <li>Show up-to-date item status so project managers know what is on order, available, or already claimed by another job</li>
             <li>Keep receiving fast enough for small teams while supporting serial-number tracking for larger commercial teams</li>
             <li>Flag low stock automatically on high-turnover parts before installers run out on site</li>
           </ul>
@@ -352,7 +352,7 @@
 
           <h3>Defining Decision: Connected Ledger vs. Simple Stock Table</h3>
           <p>
-            The fastest engineering path was an isolated stock table where users typed in quantities manually. I pushed back because that would just move their spreadsheet chores inside our app. Instead, we tied inventory directly to purchase orders and project schedules so checking in a box at the loading dock immediately updates the project manager's install calendar.
+            The fastest engineering path was an isolated stock table where users typed in quantities manually. I pushed back because that would just move their spreadsheet chores inside our app. To fit a connected ledger into our 12-week Q4 window, I traded away real-time WebSocket sync and custom UI tables so engineering had the budget to tie inventory directly to purchase orders and install schedules.
           </p>
 
           <div data-compare data-compare-default="spreadsheet">
