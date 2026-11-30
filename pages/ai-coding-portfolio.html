@@ -285,7 +285,7 @@
         <h1 id="title" data-parallax="0.06">Building My Portfolio in <em class="serif-accent u-nowrap">Code</em></h1>
 
           <p class="lead">
-            AI coding tools make generating UI fast, which also makes it easy to ship bloated CSS, unfocused themes, and hallucinating chat widgets. I built this portfolio in vanilla HTML, CSS, and JavaScript to test how to constrain AI in production: enforcing a strict token architecture, replacing a 40KB JSON prompt dump with in-memory RAG retrieval and 74 automated guardrail tests, and cutting two extra visual themes that distracted from the work.
+            Hiring managers spend under a minute scanning a portfolio, and an AI assistant that invents a single metric destroys trust. Rather than shipping AI-generated boilerplate, I constrained Cursor and Claude Code with strict CSS tokens, backed the live assistant with 74 refusal tests, and cut two extra themes that distracted from the work.
           </p>
 
           <div class="tldr-meta">
@@ -321,29 +321,32 @@
           <figcaption>Architecture: modular CSS tokens, semantic HTML, and browser-verified accessibility without framework bloat.</figcaption>
         </figure>
 
-        <section id="problem" aria-label="Problem & goals">
+        <section id="problem" aria-label="Problem & stakes">
           <div class="section-divider">
-            <h2>The Problem: Handing Off Static Artboards Over a Wall</h2>
+            <h2>The Problem: Speed Makes Shipping Slop Too Easy</h2>
           </div>
 
           <p>
-            Handing off static Figma files always leaves too much to chance once real browser behavior enters the picture. When I understand DOM structure, CSS specificity, and API latency firsthand, I design components that engineers can implement without painful compromises. Rather than using Webflow or a template, I used this portfolio to stress-test Cursor and Claude Code on a real multi-page build.
+            Recruiters and hiring managers skim portfolios under time pressure. They need pages that load instantly, case studies that scan cleanly, and answers they can verify. AI coding tools make building fast, but without hard guardrails they happily generate div-soup markup, 20 ad-hoc hex colors, bloated features, and chat widgets that hallucinate credentials.
+          </p>
+          <p>
+            Instead of using Webflow or a template, I built this site in vanilla HTML, CSS, and JavaScript so I could test where AI speeds up real product work and where hands-on design judgment has to hold the line.
           </p>
         </section>
 
-        <section id="assistant-architecture" aria-label="Making the AI assistant useful" class="section--alt">
+        <section id="assistant-architecture" aria-label="Decision 1: Grounded RAG and 74 guardrail tests" class="section--alt">
           <div class="section-divider">
-            <h2>Making the AI Assistant Useful</h2>
+            <h2>Decision 1: Grounded RAG &amp; 74 Guardrail Tests</h2>
           </div>
           <p>
-            The first version of my portfolio assistant passed an entire 40KB JSON file on every API call. It was quick to build, but wildly inefficient. It blew past token limits whenever someone asked a detailed question about past project metrics.
+            The first version of my portfolio assistant passed an entire 40KB JSON file on every API call. It was quick to build, but it blew past token limits whenever someone asked a detailed question about past project metrics.
           </p>
 
           <p>
-            To fix that token limit problem, I broke my case study notes into structured, indexed knowledge chunks scored in memory inside the serverless function. Now, when a recruiter asks about a specific project decision, the API retrieves only the most relevant knowledge chunks with zero external database latency. Gemini streams a grounded, 3-sentence summary in under 800ms, staying well within free-tier API quotas.
+            To fix that without adding database latency, I split my case study notes into indexed knowledge chunks scored in memory inside a Vercel serverless function. When a recruiter asks about a specific project decision, the API retrieves only the relevant chunks and Gemini streams a cited, 3-sentence summary in under 800ms within free-tier quotas.
           </p>
           <p>
-            To keep the bot from hallucinating, I wrote 74 automated Vitest tests checking role boundaries, metric precision, and refusal prompts. If someone asks if I write production C++ or have 10 years of Web3 experience, the bot says 'No' rather than inventing an answer. Testing these failure modes gave me practical empathy for the guardrail challenges our AI product teams grapple with daily.
+            To keep the bot from fabricating experience, I wrote 74 automated Vitest tests checking role boundaries, metric precision, and out-of-domain refusals. If someone asks whether I write production C++ or have 10 years of Web3 experience, it says no instead of guessing.
           </p>
 
           <figure class="case-study-media case-study-media--mobile-duo" data-reveal>
@@ -359,29 +362,19 @@
                 <div class="mobile-frame">
                   <img src="../assets/case-studies/ai-coding-portfolio/chat-refusal-pivot.webp" alt="Portfolio AI assistant gracefully handling an out-of-domain question about jackfruit" width="602" height="1024" loading="lazy" decoding="async">
                 </div>
-                <figcaption>Conversation guardrails: gracefully refusing an out-of-domain query and pivoting back to professional credentials.</figcaption>
+                <figcaption>Conversation guardrails: refusing an out-of-domain query and pivoting back to verified work.</figcaption>
               </div>
             </div>
           </figure>
         </section>
 
-        <section id="approach" aria-label="Approach">
+        <section id="system-architecture" aria-label="Decision 2: Constraining AI with tokens and templates">
           <div class="section-divider">
-            <h2>Approach: Production Code as the Design Medium</h2>
+            <h2>Decision 2: Constraining AI With Design Tokens &amp; Templates</h2>
           </div>
 
           <p>
-            AI doesn't build good software on its own; it amplifies whatever structure you give it. Without hard guidelines, Cursor generated div-soup markup and invented 20 different hex codes. Once I constrained it with a strict CSS token dictionary and semantic HTML rules, it became a great copilot for repetitive boilerplate.
-          </p>
-        </section>
-
-        <section id="system-architecture" aria-label="System architecture" class="section--alt">
-          <div class="section-divider">
-            <h2>System Architecture: Zero-Build Semantic Layers</h2>
-          </div>
-
-          <p>
-            Every case study uses the same template, with the same sections and the same metadata. So adding a new project means filling in the pieces, not designing a new page.
+            AI amplifies whatever structure you give it. Without strict rules, Cursor invented new CSS classes and duplicate overrides on every prompt. Before building pages, I wrote explicit rules in local markdown files (CONTEXT.md and AGENTS.md), split styles into six CSS layers (tokens, base, layout, components, pages, and utilities), and standardized one reusable case study template so every page loads in under 300ms with zero framework runtime.
           </p>
 
           <div class="sa-funnel">
@@ -433,27 +426,6 @@
               </div>
             </div>
           </figure>
-        </section>
-
-        <section id="key-decisions" aria-label="Key decisions & trade-offs">
-          <div class="section-divider">
-            <h2>Building the system</h2>
-          </div>
-
-          <h3>Designing directly in the browser</h3>
-          <p>
-            Figma is great for initial wireframing, but canvas mockups can't show interactions, animations, or rendering between different browsers. By moving quickly into HTML and CSS, I could resize actual viewports, test keyboard focus rings, and catch bugs and glitches that static frames ignore.
-          </p>
-
-          <h3>Setting ground rules before writing code</h3>
-          <p>
-            If you don't give an AI coding tool strict rules, it will happily invent new CSS classes on every prompt. Before writing code, I set up explicit project guidelines in local markdown files (like CONTEXT.md and AGENTS.md). These defined my style/tone preferences and set hard standards for keyboard accessibility and semantic HTML.
-          </p>
-
-          <h3>Keeping the CSS modular</h3>
-          <p>
-            Without clear stylesheet boundaries, AI coding models quickly scatter duplicate overrides and conflicting selector weights across a project. I split the styles into six explicit layers (tokens, base, layout, components, pages, and utilities) and directed Cursor to consume existing tokens instead of inventing ad-hoc pixel values.
-          </p>
 
           <figure class="case-study-media" data-reveal>
             <div class="template-frame">
@@ -461,15 +433,10 @@
             </div>
             <figcaption>Design rules in code (left) directly driving live UI (right): explicit spacing, type scales, and fluid clamps keep AI code aligned with design intent.</figcaption>
           </figure>
-        </section>
 
-        <section id="implementation-highlights" aria-label="Implementation highlights" class="section--alt">
-          <div class="section-divider">
-            <h2>Implementation: Responsive &amp; Accessible Foundations</h2>
-          </div>
-
+          <h3>Catching Where AI Still Needs Design Judgment</h3>
           <p>
-            The site loads in under 300 milliseconds with zero framework runtime overhead, and every interactive component works via keyboard and screen reader. Catching where AI models produce flawed layouts or miss accessibility details requires hands-on design judgment.
+            Even with token rules in place, AI defaults to generic boxes and misses subtle spacing, typography, and keyboard focus details. Designing directly in the browser let me resize viewports, test screen readers, and replace generic output by hand before shipping.
           </p>
 
           <figure class="case-study-media" data-reveal>
@@ -487,25 +454,25 @@
           </figure>
         </section>
 
-        <section id="impact" aria-label="Impact">
+        <section id="scope-discipline" aria-label="Decision 3: Cutting features AI made too easy to build" class="section--alt">
           <div class="section-divider">
-            <h2>Impact: Prototyping at the Speed of Thought</h2>
+            <h2>Decision 3: Cutting Features AI Made Too Easy to Build</h2>
           </div>
-
           <p>
-            The biggest payoff is muscle memory. When I design complex enterprise tools in my day job now, I can spin up a live browser prototype in an afternoon to test keyboard focus states, responsive wrapping, and edge cases before pitching an engineering team.
+            Early on, I went down a rabbit hole building multiple visual skins, including a dark mode and a retro Windows 95 theme alongside the terminal mode. Maintaining three separate color palettes tripled token upkeep and pulled attention away from the case studies, so I cut the extra themes and kept a single high-contrast light palette.
+          </p>
+          <p>
+            When you can spin up a new feature in twenty minutes, scope discipline becomes the hardest part of the job: deciding what actually helps the reader and cutting the rest.
           </p>
         </section>
 
-        <section id="lessons" aria-label="Lessons & next" class="section--alt">
+        <section id="impact" aria-label="Payoff">
           <div class="section-divider">
-            <h2>Lessons &amp; Next Steps</h2>
+            <h2>Payoff: Faster Validation in My Day Job</h2>
           </div>
+
           <p>
-            Early on, I went down a rabbit hole building multiple visual skins, including a dark mode and a retro Windows 95 theme alongside the terminal mode. Maintaining three separate color palettes tripled token upkeep and distracted from the case studies, so I stripped the site back to a single high-contrast light theme. Just because AI makes generating code fast does not mean you should keep every feature you prototype.
-          </p>
-          <p>
-            Moving fast makes scope discipline even more important. When you can spin up a new feature in twenty minutes, the harder part is deciding what actually belongs and being willing to cut the rest.
+            The real return is muscle memory. When I design complex enterprise tools at work now, I can spin up a live browser prototype in an afternoon to test keyboard focus states, responsive wrapping, and AI failure modes before engineering starts building.
           </p>
         </section>
 
