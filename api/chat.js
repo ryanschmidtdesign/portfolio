@@ -1304,8 +1304,22 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
         queryIntent === "meta_qa";
       let resolvedCases;
       if (linkedCaseUrls.length) {
-        const linkedCandidates = linkedCaseUrls.map(url => ({ url }));
-        resolvedCases = reconcileContextCases(kb, linkedCandidates, []);
+        const kbCases = Array.isArray(kb?.cases) ? kb.cases : [];
+        const seenCaseUrls = new Set();
+        resolvedCases = [];
+        for (const u of linkedCaseUrls) {
+          const normU = u.toLowerCase();
+          if (seenCaseUrls.has(normU)) continue;
+          const match = kbCases.find(c => normalizeInternalCaseUrl(c.url || "").toLowerCase() === normU);
+          if (match) {
+            seenCaseUrls.add(normU);
+            resolvedCases.push({ title: match.title || match.short_title || normU, url: normalizeInternalCaseUrl(match.url) });
+          }
+          if (resolvedCases.length >= 2) break;
+        }
+        if (!resolvedCases.length) {
+          resolvedCases = reconcileContextCases(kb, pickedCases, pickedCases);
+        }
       } else if (nonCaseIntent) {
         resolvedCases = [];
       } else {
