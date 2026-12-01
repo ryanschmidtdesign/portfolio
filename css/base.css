@@ -95,6 +95,18 @@ img {
 
 body p {
   text-wrap: pretty;
+  hanging-punctuation: first allow-end last;
+}
+
+blockquote,
+q,
+.synthesis-matrix__table td {
+  hanging-punctuation: first allow-end last;
+}
+
+figcaption,
+.home-project-card__title {
+  text-wrap: balance;
 }
 
 body {
@@ -124,6 +136,7 @@ body.is-home {
   font-kerning: normal;
   font-weight: var(--weight-semibold);
   line-height: var(--lh-lg);
+  text-wrap: balance;
 }
 
 h1 {
@@ -252,11 +265,21 @@ code {
    PRINT MEDIA OPTIMIZATION (FOR RECRUITERS & REVIEWERS)
    ===================================================== */
 @media print {
+  @page {
+    margin: 0.75in;
+  }
+
   .site-header,
   .site-footer,
   .ai-mini-wrapper,
   #rs-chat-widget-root,
   .image-splitter .splitter-handle,
+  .desk-scene,
+  .desk-floor-shadow,
+  .desk-foot-shadow,
+  .reading-progress-hairline,
+  .subpage-ambient-glow,
+  .skip-link,
   button,
   video {
     display: none !important;
@@ -267,6 +290,20 @@ code {
     color: black !important;
     font-size: 11pt;
     line-height: 1.5;
+    padding-bottom: 0 !important;
+  }
+
+  .case-study::before,
+  body.is-home main::before {
+    content: "RYAN SCHMIDT  ·  SENIOR B2B SAAS PRODUCT DESIGNER  ·  RYANSCHMIDT.DESIGN  ·  RYANSCHMIDT1989@GMAIL.COM";
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    color: #555 !important;
+    border-bottom: 0.75pt solid #ccc;
+    padding-bottom: 8pt;
+    margin-bottom: 18pt;
   }
 
   * {

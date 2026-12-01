@@ -58,7 +58,7 @@
     </noscript>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../styles.css?v=166">
+    <link rel="stylesheet" href="../styles.css?v=170">
 
     <!-- Icons & manifest -->
     <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -239,7 +239,25 @@
     <meta name="twitter:description" content="Case study: Connected inventory, purchasing, and receiving system. Unblocked stalled enterprise deals during pilot demos and contributed to platform ARR growth.">
     <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/inventory/inventory-controls.png">
     <meta name="twitter:image:alt" content="Inventory controls for alerts, thresholds, and automation rules">
-  </head>
+    <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/api/*" } },
+              { "not": { "href_matches": "/*.pdf" } },
+              { "not": { "selector_matches": "[target=_blank]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
 
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -325,7 +343,7 @@
             <h2 data-reveal>The Problem: The Post-PO Blind Spot</h2>
           </div>
           <p>
-            In AV integration, an entire job site halts if a single $8,000 piece of equipment is missing on installation morning. Because D-Tools Cloud couldn't show whether delivered hardware was sitting on a warehouse shelf, staged for a job, or loaded on a service van, teams relied on Excel or third-party tools like Jetbuilt.
+            In AV integration, an entire job site halts if a single $8,000 piece of equipment is missing on installation morning. Because D-Tools Cloud couldn’t show whether delivered hardware was sitting on a warehouse shelf, staged for a job, or loaded on a service van, teams relied on Excel or third-party tools like Jetbuilt.
           </p>
 
           <h3>Goals</h3>
@@ -368,7 +386,7 @@
               </div>
               <div class="compare-panel" id="panel-compare-software" data-compare-state="software" data-tone="bad" role="tabpanel" aria-labelledby="tab-compare-software" tabindex="0">
                 <h3>Third-party tool tax</h3>
-                <p>Paying for separate tools that didn't integrate with D-Tools Cloud like Jetbuilt created duplicate data entry, disconnected project costs, and frequent tracking errors.</p>
+                <p>Paying for separate tools that didn’t integrate with D-Tools Cloud like Jetbuilt created duplicate data entry, disconnected project costs, and frequent tracking errors.</p>
               </div>
               <div class="compare-panel" id="panel-compare-system" data-compare-state="system" data-tone="good" role="tabpanel" aria-labelledby="tab-compare-system" tabindex="0">
                 <h3>Unified inventory platform</h3>
@@ -383,7 +401,7 @@
             <h2>System Model &amp; Tradeoffs</h2>
           </div>
           <p>
-            The core design challenge was defining how an item moved across its lifecycle. A flat stock count fails operational teams because it doesn't explain what can actually be used today. We structured inventory around three sequential lifecycle stages, alongside an independent threshold warning for low stock:
+            The core design challenge was defining how an item moved across its lifecycle. A flat stock count fails operational teams because it doesn’t explain what can actually be used today. We structured inventory around three sequential lifecycle stages, alongside an independent threshold warning for low stock:
           </p>
           <div class="inventory-stepper-widget" data-inventory-stepper>
             <div class="stepper-header">
@@ -446,7 +464,7 @@
               <div class="sim-footer">
                 <span class="sim-rule-icon" aria-hidden="true">💡</span>
                 <span class="sim-rule-text" id="simRuleText">
-                  <strong>The Rule:</strong> Incoming POs display on project planning boards before physical arrival so PMs don't re-order hardware already on trucks.
+                  <strong>The Rule:</strong> Incoming POs display on project planning boards before physical arrival so PMs don’t re-order hardware already on trucks.
                 </span>
               </div>
             </div>
@@ -536,7 +554,7 @@
             To hit our December deadline, we reused existing data tables, slide-over drawers, and status badges from our D-Tools component library. Skipping custom layout work saved two full sprints for the hardest edge cases: partial shipments, damaged returns, and split backorders.
           </p>
           <p>
-            When suppliers delivered incomplete orders, line items received a <strong>"Partially Received"</strong> status. This kept remaining quantities on backorder while immediately releasing checked-in units to project managers for staging and van assignment.
+            When suppliers delivered incomplete orders, line items received a <strong>“Partially Received”</strong> status. This kept remaining quantities on backorder while immediately releasing checked-in units to project managers for staging and van assignment.
           </p>
 
           <figure class="case-study-media">
@@ -571,7 +589,7 @@
           <div class="section-divider">
             <h2>Impact: Enterprise Deals and Recovered Warehouse Hours</h2>
           </div>
-          <p class="impact-lede">The release contributed to an 8% lift in platform ARR and 8% year-over-year adoption growth, while operations leads recovered an estimated 10–15 hours a week previously spent on manual stock counts. During pilot rollout, one commercial contractor found over $42,000 in "missing" equipment sitting untracked on overflow racks, avoiding a duplicate purchase order.</p>
+          <p class="impact-lede">The release contributed to an 8% lift in platform ARR and 8% year-over-year adoption growth, while operations leads recovered an estimated 10–15 hours a week previously spent on manual stock counts. During pilot rollout, one commercial contractor found over $42,000 in “missing” equipment sitting untracked on overflow racks, avoiding a duplicate purchase order.</p>
           <div class="impact-callout">
             <div class="impact-metric">
               <strong class="metric" data-animate>+8%</strong>
@@ -597,7 +615,7 @@
             <h2>Lessons &amp; Next Steps</h2>
           </div>
           <p>
-            In warehouse software, trust is binary. If a technician drives to a job site and the four switches the app said were in stock aren't in the van, they stop using the app and go back to pen and paper. This feature succeeded because every number explained its history: where the item came from, which project had it claimed, and when the replacement was arriving.
+            In warehouse software, trust is binary. If a technician drives to a job site and the four switches the app said were in stock aren’t in the van, they stop using the app and go back to pen and paper. This feature succeeded because every number explained its history: where the item came from, which project had it claimed, and when the replacement was arriving.
           </p>
             <h3>What comes next</h3>
             <p>Once teams trusted the baseline counts, the next logical steps were mobile barcode scanning in the warehouse and auto-generating reorder POs when stock hits minimums. We held those back from the MVP on purpose to make sure the foundation was rock-solid first.</p>
@@ -644,8 +662,8 @@
     </div>
 
     <!-- Consolidated JavaScript -->
-    <script src="../scripts/cli-mode.js?v=165" defer></script>
-    <script src="../scripts/scripts.js?v=167" defer></script>
+    <script src="../scripts/cli-mode.js?v=166" defer></script>
+    <script src="../scripts/scripts.js?v=168" defer></script>
     <script src="../scripts/magnetic.js?v=91" defer></script>
     <script src="../scripts/rs-chat-widget.js?v=168" defer></script>
     <!-- SEO Landmark Footer (visually hidden) -->

@@ -56,7 +56,7 @@
     </noscript>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../styles.css?v=166">
+    <link rel="stylesheet" href="../styles.css?v=170">
 
     <!-- Icons & manifest -->
     <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -236,7 +236,25 @@
     <meta name="twitter:description" content="Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and daily activity doubled.">
     <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new.png">
     <meta name="twitter:image:alt" content="i4cp member portal homepage redesign">
-  </head>
+    <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/api/*" } },
+              { "not": { "href_matches": "/*.pdf" } },
+              { "not": { "selector_matches": "[target=_blank]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
 
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -331,7 +349,7 @@
               </div>
             </div>
           </div>
-          <figcaption>Homepage comparison: simplified the navigation and replaced a standard yet cluttered "What's new" feed with strategic practice areas and contextual AI.</figcaption>
+          <figcaption>Homepage comparison: simplified the navigation and replaced a standard yet cluttered “What’s new” feed with strategic practice areas and contextual AI.</figcaption>
         </figure>
 
         <section id="problem" aria-label="Problem & goals">
@@ -359,7 +377,7 @@
             <h2>Research: Testing Two Navigation Extremes with HR Executives</h2>
           </div>
           <p>
-            i4cp's research leadership had already defined a new four-tier taxonomy before I joined. My job was turning that new taxonomy into a navigation menu an executive could scan in 10 seconds.
+            i4cp’s research leadership had already defined a new four-tier taxonomy before I joined. My job was turning that new taxonomy into a navigation menu an executive could scan in 10 seconds.
           </p>
           <p>
             I ran moderated usability tests with 5 enterprise HR executives across two early prototypes. A flat mega-menu dumped 40+ links at once and overwhelmed testers, while deep four-level accordions hid content so completely that users thought the library was empty. Progressive disclosure solved both: showing broad practice areas first and revealing deeper topics only when a user clicked, focused, or hovered into a category.
@@ -695,8 +713,8 @@
       </div>
     </div>
 
-    <script src="../scripts/cli-mode.js?v=165" defer></script>
-    <script src="../scripts/scripts.js?v=167" defer></script>
+    <script src="../scripts/cli-mode.js?v=166" defer></script>
+    <script src="../scripts/scripts.js?v=168" defer></script>
     <script src="../scripts/magnetic.js?v=91" defer></script>
     <script src="../scripts/rs-chat-widget.js?v=168" defer></script>
     <script src="../scripts/image-splitter.js?v=165" defer></script>

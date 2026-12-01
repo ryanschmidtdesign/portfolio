@@ -31,7 +31,7 @@ metrics, and structured fit-matching. Endpoint: /api/chat (POST).
 
 ## Case studies
 
-- [Custom Dashboards & AI Summaries](https://ryanschmidt.design/pages/dashboard)
+- [Custom Dashboards & AI Reporting](https://ryanschmidt.design/pages/dashboard)
   Operational dashboard surfacing high-frequency tasks and customizable views.
   Outcomes: 71% multi-dashboard adoption, +64% sustained dashboard views.
 

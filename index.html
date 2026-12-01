@@ -92,7 +92,7 @@
   </noscript>
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./styles.css?v=169">
+  <link rel="stylesheet" href="./styles.css?v=170">
 
   <!-- Icons & manifest -->
   <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -189,6 +189,24 @@
       var s1 = document.createElement("script"); s1.defer = true; s1.src = "/_vercel/insights/script.js"; document.head.appendChild(s1);
       var s2 = document.createElement("script"); s2.defer = true; s2.src = "/_vercel/speed-insights/script.js"; document.head.appendChild(s2);
     })();
+  </script>
+  <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/api/*" } },
+              { "not": { "href_matches": "/*.pdf" } },
+              { "not": { "selector_matches": "[target=_blank]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
   </script>
 </head>
 
@@ -682,7 +700,7 @@
               <a href="pages/ai-coding-portfolio.html" class="home-project-card__link">Building My Portfolio in Code</a>
             </h3>
             <p class="home-project-card__summary">
-              Constrained AI coding tools with strict CSS tokens, in-memory RAG search, and 74 tests so it only answers from real work.
+              Constrained AI coding tools with strict CSS tokens, in-memory RAG search, and 82 tests so it only answers from real work.
             </p>
             <div class="home-project-card__footer">
               <ul class="home-project-card__tags" role="list" aria-label="Topics">
@@ -746,10 +764,10 @@
     </div>
   </footer>
 
-  <script src="./scripts/cli-mode.js?v=165" defer></script>
+  <script src="./scripts/cli-mode.js?v=166" defer></script>
   <script src="./scripts/magnetic.js?v=91" defer></script>
-  <script src="./scripts/scripts.js?v=167" defer></script>
-  <script src="./scripts/home-page.js?v=166" defer></script>
+  <script src="./scripts/scripts.js?v=168" defer></script>
+  <script src="./scripts/home-page.js?v=167" defer></script>
   <script src="./scripts/rs-chat-widget.js?v=168" defer></script>
 </body>
 

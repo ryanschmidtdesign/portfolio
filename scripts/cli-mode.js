@@ -23,6 +23,28 @@
             this.injectStyles();
             this.buildDOM();
             this.bindEvents();
+            this.syncPlatformShortcutHints();
+        }
+
+        syncPlatformShortcutHints() {
+            const platform = (navigator.userAgentData && navigator.userAgentData.platform)
+                || navigator.platform
+                || navigator.userAgent
+                || '';
+            const isApple = /mac|iphone|ipad|ipod/i.test(platform);
+            if (isApple) return;
+
+            document.querySelectorAll('.ai-mini-cmdk__kbd').forEach((el) => {
+                if (el.textContent && el.textContent.includes('⌘')) {
+                    el.textContent = el.textContent.replace('⌘', 'Ctrl ');
+                }
+            });
+            document.querySelectorAll('[data-cmdk-trigger][title]').forEach((el) => {
+                const title = el.getAttribute('title');
+                if (title && title.includes('⌘')) {
+                    el.setAttribute('title', title.replace('⌘', 'Ctrl '));
+                }
+            });
         }
 
         injectStyles() {
@@ -891,6 +913,7 @@
             this.renderList(q);
             if (!wasOpen) {
                 window.rsTrack?.('cmdk_open', { source });
+                document.dispatchEvent(new CustomEvent('rs:cmdk-open', { detail: { source } }));
             }
             requestAnimationFrame(() => {
                 this.inputEl.focus({ preventScroll: true });

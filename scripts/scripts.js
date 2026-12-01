@@ -431,6 +431,7 @@
 
     const showCopied = () => {
       copyBtn.classList.add("is-copied");
+      document.dispatchEvent(new CustomEvent("rs:email-copied", { detail: { email } }));
       clearTimeout(copyBtn._copyTimer);
       copyBtn._copyTimer = setTimeout(() => {
         copyBtn.classList.remove("is-copied");

@@ -137,12 +137,36 @@
   }));
 
   if (deskSceneEl) {
+    // Subtle time-of-day ambient warmth (morning / afternoon / evening)
+    const hour = new Date().getHours();
+    const timeOfDay = (hour >= 6 && hour < 12)
+      ? 'morning'
+      : (hour >= 12 && hour < 18)
+        ? 'afternoon'
+        : 'evening';
+    deskSceneEl.setAttribute('data-time-of-day', timeOfDay);
+
     dustCanvas = document.createElement('canvas');
     dustCanvas.className = 'desk-dust-canvas';
     dustCanvas.setAttribute('aria-hidden', 'true');
     deskSceneEl.appendChild(dustCanvas);
     dustCtx = dustCanvas.getContext('2d');
   }
+
+  // Ambient monitor shimmer when visitor copies email or opens ⌘K
+  function pulseMonitorAmbient() {
+    if (!monitorScreenEl || prefersReducedMotion) return;
+    monitorScreenEl.classList.remove('is-ambient-ack');
+    void monitorScreenEl.offsetWidth;
+    monitorScreenEl.classList.add('is-ambient-ack');
+    clearTimeout(monitorScreenEl._ackTimer);
+    monitorScreenEl._ackTimer = setTimeout(() => {
+      monitorScreenEl.classList.remove('is-ambient-ack');
+    }, 380);
+  }
+
+  document.addEventListener('rs:email-copied', pulseMonitorAmbient);
+  document.addEventListener('rs:cmdk-open', pulseMonitorAmbient);
 
   function renderDustFrame(now) {
     if (!dustCanvas || !dustCtx || isScenePaused() || window.innerWidth < 1024) {
@@ -156,15 +180,17 @@
         dustCanvas.width = w;
         dustCanvas.height = h;
       }
+      const isEvening = deskSceneEl && deskSceneEl.getAttribute('data-time-of-day') === 'evening';
+      const moteRgb = isEvening ? '255, 224, 178' : '255, 246, 230';
       dustCtx.clearRect(0, 0, w, h);
       dustParticles.forEach((p) => {
         p.x = (p.x + p.vx * 16) % 0.48;
         p.y = (p.y + p.vy * 16);
         if (p.y > 0.82) p.y = 0.08;
         const driftX = p.x + Math.sin(now * 0.00045 + p.phase) * 0.012;
-        const alpha = 0.08 + 0.09 * (0.5 + 0.5 * Math.sin(now * 0.0008 + p.phase));
+        const alpha = (isEvening ? 0.10 : 0.08) + 0.09 * (0.5 + 0.5 * Math.sin(now * 0.0008 + p.phase));
         dustCtx.beginPath();
-        dustCtx.fillStyle = `rgba(255, 246, 230, ${alpha.toFixed(3)})`;
+        dustCtx.fillStyle = `rgba(${moteRgb}, ${alpha.toFixed(3)})`;
         dustCtx.arc(driftX * w, p.y * h, p.r, 0, Math.PI * 2);
         dustCtx.fill();
       });

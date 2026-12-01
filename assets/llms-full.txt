@@ -6,7 +6,7 @@
 
 - https://ryanschmidt.design/ : Homepage
 - https://ryanschmidt.design/pages/about : About Ryan
-- https://ryanschmidt.design/pages/dashboard : Custom Dashboards & AI Summaries (case study)
+- https://ryanschmidt.design/pages/dashboard : Custom Dashboards & AI Reporting (case study)
 - https://ryanschmidt.design/pages/inventory : Inventory, Purchasing & Receiving (case study)
 - https://ryanschmidt.design/pages/member-portal-overhaul : i4cp Member Portal & Research Discovery (case study)
 - https://ryanschmidt.design/pages/ai-coding-portfolio : Building My Portfolio in Code (case study)
