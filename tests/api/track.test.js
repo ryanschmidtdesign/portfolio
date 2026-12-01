@@ -94,4 +94,26 @@ describe('api/track helpers', () => {
     });
     expect(parseBlobKey('unrelated/path.json')).toBeNull();
   });
+
+  it('sanitizes and caps optional AI response text and omits it when empty', () => {
+    const withResp = normalizeEventPayload(
+      {
+        event: 'cli_response',
+        source: 'assistant',
+        label: 'who are yu outside your job ?',
+        response: `Line 1\nLine 2\t${'x'.repeat(1300)}`
+      },
+      { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' }
+    );
+    expect(withResp.ok).toBe(true);
+    expect(withResp.record.response.length).toBe(1200);
+    expect(withResp.record.response.startsWith('Line 1 Line 2 ')).toBe(true);
+
+    const withoutResp = normalizeEventPayload(
+      { event: 'resume_click', source: 'header_nav' },
+      { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' }
+    );
+    expect(withoutResp.ok).toBe(true);
+    expect('response' in withoutResp.record).toBe(false);
+  });
 });

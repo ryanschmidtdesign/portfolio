@@ -210,6 +210,7 @@ async function main() {
     const referrers = new Map();
     const labels = new Map();
     const devices = new Map();
+    const responses = [];
 
     for (const row of rows) {
       if (!row.detail) continue;
@@ -217,13 +218,23 @@ async function main() {
       incrementCount(referrers, row.detail.referrer || "(direct)");
       if (row.detail.label) incrementCount(labels, row.detail.label);
       incrementCount(devices, row.detail.device || "unknown");
+      if (row.detail.response) {
+        responses.push({
+          ts: row.detail.ts || row.date || "",
+          question: row.detail.label || "",
+          response: row.detail.response
+        });
+      }
     }
+
+    responses.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
 
     detailed = {
       pages: mapToSortedEntries(pages),
       referrers: mapToSortedEntries(referrers),
       labels: mapToSortedEntries(labels),
-      devices: mapToSortedEntries(devices)
+      devices: mapToSortedEntries(devices),
+      ...(responses.length ? { responses } : {})
     };
   }
 
@@ -291,6 +302,15 @@ async function main() {
 
     console.log("\nDevices:");
     for (const item of summary.detail.devices) console.log(`  - ${item.key}: ${item.count}`);
+
+    if (summary.detail.responses && summary.detail.responses.length) {
+      console.log("\nChat Responses:");
+      for (const item of summary.detail.responses) {
+        const day = String(item.ts || "").slice(0, 10);
+        console.log(`  - [${day}] Q: ${item.question}`);
+        console.log(`    A: ${item.response}`);
+      }
+    }
   }
   console.log("");
 }

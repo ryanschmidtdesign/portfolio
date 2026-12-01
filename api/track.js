@@ -122,6 +122,7 @@ export function normalizeEventPayload(rawBody, reqHeaders = {}, clientIp = "unkn
   const headerReferrer = reqHeaders.referer || reqHeaders.referrer || "";
   const referrer = cleanText(body.referrer || headerReferrer || "", 256);
   const label = cleanText(body.label || "", 140);
+  const response = cleanText(body.response || "", 1200);
   const sessionId = cleanText(body.sessionId || body.session_id || "", 64) || null;
 
   const pathname = `events/${datePart}/${tsMs}__${safeEvent}__${safeSource}__${visitorHash}.json`;
@@ -129,6 +130,7 @@ export function normalizeEventPayload(rawBody, reqHeaders = {}, clientIp = "unkn
     event: safeEvent,
     source: safeSource,
     label,
+    ...(response ? { response } : {}),
     page,
     referrer,
     session_id: sessionId,

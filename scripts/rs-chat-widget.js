@@ -1957,6 +1957,15 @@ if (savedHist.length > 0) {
         ans = synthesizeClientFallback(text);
       }
 
+      // Log generated AI response paired with the user prompt (privacy-safe, capped at 1200 chars)
+      if (ans && typeof window.rsTrack === 'function') {
+        window.rsTrack('cli_response', {
+          source: 'assistant',
+          label: String(text || '').slice(0, 140),
+          response: String(ans).slice(0, 1200)
+        });
+      }
+
       if (data && data.suggested_pills && Array.isArray(data.suggested_pills) && data.suggested_pills.length) {
         const pillsContainer = $('#pills');
         if (pillsContainer) {

@@ -26,6 +26,7 @@
         event,
         source: details.source || "ui",
         label: details.label || "",
+        ...(details.response ? { response: String(details.response).slice(0, 1200) } : {}),
         page: window.location.pathname || "/",
         referrer: document.referrer || "",
         sessionId: getSessionId()
