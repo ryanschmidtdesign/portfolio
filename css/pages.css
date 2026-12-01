@@ -2719,26 +2719,6 @@ body:not(.is-home) main {
   color: #FCFBF9;
 }
 
-/* H4: Practical Monitor Color Bleed on Desk Scene during Card Hover */
-.desk-monitor-bleed {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    42% 38% at 50% 42%,
-    var(--bleed-color, rgba(200, 90, 50, 0.14)) 0%,
-    transparent 72%
-  );
-  mix-blend-mode: soft-light;
-  transition: opacity 420ms var(--ease-luxe), background 320ms var(--ease-luxe);
-}
-
-.desk-monitor-bleed.is-active {
-  opacity: 1;
-}
-
 /* H6: Subtle Window-Beam Ambient Dust Motes Canvas */
 .desk-dust-canvas {
   position: absolute;
@@ -2762,8 +2742,5 @@ body:not(.is-home) main {
   .about-cta-btn--primary::after,
   .desk-dust-canvas {
     display: none !important;
-  }
-  .desk-monitor-bleed {
-    transition: none !important;
   }
 }

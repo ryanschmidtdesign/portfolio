@@ -123,34 +123,6 @@
     });
   }
 
-  // H4: Practical Monitor Color Bleed per Project Card
-  const BLEED_COLORS = [
-    'rgba(216, 108, 62, 0.22)', // Dashboard: warm terracotta-amber
-    'rgba(74, 148, 132, 0.20)', // i4cp: muted sage-teal
-    'rgba(196, 142, 68, 0.22)', // Inventory: warm bronze-gold
-    'rgba(232, 168, 118, 0.20)' // Portfolio: soft ivory-peach
-  ];
-  let monitorBleedEl = null;
-  if (deskSceneEl) {
-    monitorBleedEl = deskSceneEl.querySelector('.desk-monitor-bleed');
-    if (!monitorBleedEl) {
-      monitorBleedEl = document.createElement('div');
-      monitorBleedEl.className = 'desk-monitor-bleed';
-      monitorBleedEl.setAttribute('aria-hidden', 'true');
-      deskSceneEl.appendChild(monitorBleedEl);
-    }
-  }
-
-  function syncMonitorBleed(index) {
-    if (!monitorBleedEl) return;
-    if (index === null || index === undefined) {
-      monitorBleedEl.classList.remove('is-active');
-    } else {
-      monitorBleedEl.style.setProperty('--bleed-color', BLEED_COLORS[index % BLEED_COLORS.length]);
-      monitorBleedEl.classList.add('is-active');
-    }
-  }
-
   // H6: Subtle Window-Beam Ambient Dust Motes (12 particles, paused off-screen & hidden tab)
   let dustRafId = null;
   let dustCanvas = null;
@@ -215,7 +187,6 @@
         }
       }
     });
-    syncMonitorBleed(activeCardIndex);
   }
 
   function updateCardOrigins() {
