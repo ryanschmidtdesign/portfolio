@@ -1007,11 +1007,38 @@ function reconcileContextCases(kb, cases, fallback = []) {
 // KB context builders
 // -----------------------------------------------------------------------------
 
-function defaultSuggestedPills(intent, lastUser) {
+function defaultSuggestedPills(intent, lastUser, contextCases = []) {
   const generic = [
     "Which case study should I read first?",
     "Show the strongest proof points."
   ];
+  const primaryCaseUrl = String(contextCases?.[0]?.url || "").toLowerCase();
+  if (intent === "case_detail" || (intent === "general" && primaryCaseUrl)) {
+    if (primaryCaseUrl.includes("dashboard")) {
+      return [
+        "How did he handle permissions and RBAC on the grid?",
+        "How did he design the plain-language AI summaries?"
+      ];
+    }
+    if (primaryCaseUrl.includes("inventory")) {
+      return [
+        "How did he cut dock check-in from 4 min to 28s?",
+        "How did he handle partial receiving and conflicts?"
+      ];
+    }
+    if (primaryCaseUrl.includes("member-portal")) {
+      return [
+        "How did he elevate Ahri AI into the search flow?",
+        "How did he rebuild the 10-category taxonomy into 4 pillars?"
+      ];
+    }
+    if (primaryCaseUrl.includes("ai-coding-portfolio")) {
+      return [
+        "How does he prototype in code with Cursor and AI?",
+        "Tell me about the 6 CSS layers and architecture."
+      ];
+    }
+  }
   switch (intent) {
     case 'greeting':
       return [
@@ -1267,10 +1294,26 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
       }
       const queryUser = fallbackOptions?.lastUser || "";
       const queryIntent = fallbackOptions?.intent || (queryUser ? detectIntent(queryUser) : "general");
-      const resolvedCases = reconcileContextCases(kb, pickedCases, pickedCases);
+      const linkedCaseUrls = inlineSources
+        .map(u => normalizeInternalCaseUrl(u))
+        .filter(u => /^\/pages\/(member-portal-overhaul|dashboard|inventory|ai-coding-portfolio)\.html$/i.test(u));
+      const nonCaseIntent =
+        queryIntent === "hobbies" ||
+        queryIntent === "greeting" ||
+        queryIntent === "contact" ||
+        queryIntent === "meta_qa";
+      let resolvedCases;
+      if (linkedCaseUrls.length) {
+        const linkedCandidates = linkedCaseUrls.map(url => ({ url }));
+        resolvedCases = reconcileContextCases(kb, linkedCandidates, []);
+      } else if (nonCaseIntent) {
+        resolvedCases = [];
+      } else {
+        resolvedCases = reconcileContextCases(kb, pickedCases, pickedCases);
+      }
       return {
         answer: repairedAnswer,
-        suggested_pills: footerPills.length ? footerPills : defaultSuggestedPills(queryIntent, queryUser),
+        suggested_pills: footerPills.length ? footerPills : defaultSuggestedPills(queryIntent, queryUser, resolvedCases),
         hire_intent: shouldShowHireIntent(queryIntent, queryUser, 1, isFit),
         context_cases: resolvedCases,
         sources: sanitizeSources(inlineSources.length ? inlineSources : resolvedCases.map(c => c.url)),
@@ -1317,12 +1360,15 @@ function buildFormatContract(kb, intent = "general", isFit = false, answerStyle 
       : "Structure: Default to 2-4 natural, conversational sentences that flow like a real human colleague speaking.",
     isDetailed
       ? "Length: aim for 100-180 words."
-      : shouldUseBullets
-        ? "Length: aim for 80-140 words."
-        : "Length: aim for 55-110 words.",
+      : isFit
+        ? "Length: keep it crisp and scannable at 110-190 words total (1-sentence lead + 3-4 tight bullets)."
+        : shouldUseBullets
+          ? "Length: aim for 80-140 words."
+          : "Length: aim for 55-110 words.",
     "Use bullets for fit answers, comparisons, proof-point lists, or explicit requests for detail.",
     "Do not use section labels like Strengths, Proof, Mapping, or Closing.",
-    "Grounding: cite proof points and outcomes from KB when available. If a visitor specifically asks about Ryan as a person or his life outside work (hobbies, family, real life), keep the reply genuinely warm, personal, and conversational using his public personal bio—do NOT force a professional sales pitch or stack case-study metrics. Only for unrelated out-of-KB topics (e.g. astronomy or unverified credentials), acknowledge warmly and pivot to his professional credentials."
+    "Grounding: cite proof points and outcomes from KB when available. If a visitor specifically asks about Ryan as a person or his life outside work (hobbies, family, real life), keep the reply genuinely warm, personal, and conversational using his public personal bio—do NOT force a professional sales pitch or stack case-study metrics. Only for unrelated out-of-KB topics (e.g. astronomy or unverified credentials), acknowledge warmly and pivot to his professional credentials.",
+    "Follow-ups: ALWAYS end your reply on a new line with <!--PILLS: [\"short follow-up 1\", \"short follow-up 2\"]--> tailored specifically to what you just discussed."
   ].join("\n");
 }
 
@@ -2615,10 +2661,10 @@ export default async function handler(req, res) {
     let externalJd = null;
     if (isFit) {
       const urlObj = extractFirstUrl(lastUser);
-      if (urlObj) {
-        externalJd = await fetchJobDescriptionFromUrl(urlObj);
-      } else if (pastedJd) {
+      if (pastedJd) {
         externalJd = pastedJd;
+      } else if (urlObj) {
+        externalJd = await fetchJobDescriptionFromUrl(urlObj);
       }
       if (externalJd?.error && !externalJd?.excerpt) {
         const gracefulJdNote = "I couldn't load that job posting link directly (some job boards block automated readers), so feel free to paste the role description or company name right here and I'll map Ryan's experience to it. In the meantime, Ryan typically targets **Senior, Lead, and Staff Product Designer** or **UX Engineer** roles where he can pair enterprise systems design with production code, and he's also open to **Associate or Mid-level Product Management** roles grounded in his PRD/prompt-spec authoring, roadmap prioritization at i4cp, and PM discovery partnership at D-Tools (like his [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) at **+500% AI sessions** and D-Tools [AI-Powered Dashboards](/pages/dashboard.html) at **71% multi-dashboard adoption**).";
