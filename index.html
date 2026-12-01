@@ -92,7 +92,7 @@
   </noscript>
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./styles.css?v=167">
+  <link rel="stylesheet" href="./styles.css?v=168">
 
   <!-- Icons & manifest -->
   <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -304,7 +304,7 @@
                   <span class="desk-monitor__status-pill"></span>
                 </div>
                 <div class="desk-monitor__ui-canvas" data-layout="0">
-                  <!-- Low-contrast warm interface: 7 thin 2-3px rows + one thin SVG chart line (zero gray card blocks) -->
+                  <!-- Resting low-contrast warm interface -->
                   <div class="desk-ui-rows" aria-hidden="true">
                     <span class="desk-ui-thin-row desk-ui-thin-row--1"></span>
                     <span class="desk-ui-thin-row desk-ui-thin-row--2"></span>
@@ -317,6 +317,120 @@
                   <svg class="desk-ui-linechart" viewBox="0 0 140 28" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M 2 22 Q 28 20, 48 15 T 92 12 T 138 5" class="desk-ui-linechart__stroke"/>
                   </svg>
+
+                  <!-- Case 0: Custom Dashboards & AI Reporting (Sales Cycle 4-segment gauge + KPI/AI brief) -->
+                  <div class="desk-case-preview desk-case-preview--dashboards" data-case="0" aria-hidden="true">
+                    <div class="dcp-dash-brief">
+                      <span class="dcp-dot dcp-dot--terra"></span>
+                      <span class="dcp-bar" style="width:68%"></span>
+                    </div>
+                    <div class="dcp-dash-grid">
+                      <div class="dcp-card dcp-dash-gauge-card">
+                        <div class="dcp-dash-gauge-hdr">
+                          <span class="dcp-bar dcp-bar--dark" style="width:42%"></span>
+                          <span class="dcp-bar" style="width:26%"></span>
+                        </div>
+                        <svg class="dcp-gauge-svg" viewBox="0 0 100 58" aria-hidden="true">
+                          <!-- 4 muted matte gauge segments mirroring Sales Cycle gauge -->
+                          <path d="M 14 48 A 36 36 0 0 1 25 22" fill="none" stroke="#6E9A7D" stroke-width="11" stroke-linecap="butt"/>
+                          <path d="M 28 19 A 36 36 0 0 1 48 12" fill="none" stroke="#CCA752" stroke-width="11" stroke-linecap="butt"/>
+                          <path d="M 52 12 A 36 36 0 0 1 72 19" fill="none" stroke="#C97B46" stroke-width="11" stroke-linecap="butt"/>
+                          <path d="M 75 22 A 36 36 0 0 1 86 48" fill="none" stroke="#B75B47" stroke-width="11" stroke-linecap="butt"/>
+                          <!-- Needle pointing to 14-day sage zone -->
+                          <line x1="50" y1="47" x2="29" y2="39" stroke="#38332E" stroke-width="2.4" stroke-linecap="round"/>
+                          <circle cx="50" cy="47" r="2.6" fill="#38332E"/>
+                        </svg>
+                      </div>
+                      <div class="dcp-dash-side">
+                        <div class="dcp-card dcp-kpi">
+                          <span class="dcp-bar" style="width:58%"></span>
+                          <span class="dcp-bar dcp-bar--terra" style="width:76%;height:3.5px"></span>
+                        </div>
+                        <div class="dcp-card dcp-spark">
+                          <svg viewBox="0 0 60 22" preserveAspectRatio="none" style="width:100%;height:100%;">
+                            <path d="M2 18 Q16 15, 28 11 T58 3" fill="none" stroke="rgba(176,118,92,0.75)" stroke-width="1.8" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Case 1: Member Portal & Conversational AI (4-pillar nav + Ahri prompt bubble + Key Takeaways) -->
+                  <div class="desk-case-preview desk-case-preview--portal" data-case="1" aria-hidden="true">
+                    <div class="dcp-portal-nav">
+                      <span class="dcp-bar dcp-bar--slate" style="width:20%"></span>
+                      <span class="dcp-bar" style="width:18%"></span>
+                      <span class="dcp-bar" style="width:20%"></span>
+                      <span class="dcp-bar" style="width:16%"></span>
+                    </div>
+                    <div class="dcp-ahri-bubble">
+                      <span class="dcp-bar dcp-bar--dark" style="width:86%"></span>
+                      <span class="dcp-bar" style="width:54%;margin-left:auto"></span>
+                    </div>
+                    <div class="dcp-takeaways">
+                      <span class="dcp-bar dcp-bar--dark" style="width:36%;height:3px"></span>
+                      <div class="dcp-bullet-row">
+                        <span class="dcp-dot dcp-dot--terra"></span>
+                        <span class="dcp-bar" style="width:88%"></span>
+                      </div>
+                      <div class="dcp-bullet-row">
+                        <span class="dcp-dot dcp-dot--slate"></span>
+                        <span class="dcp-bar" style="width:78%"></span>
+                      </div>
+                      <div class="dcp-bullet-row">
+                        <span class="dcp-dot dcp-dot--muted"></span>
+                        <span class="dcp-bar" style="width:66%"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Case 2: Inventory & Purchase Orders (AV receiver thumb + Part # + 5-col stock count strip) -->
+                  <div class="desk-case-preview desk-case-preview--inventory" data-case="2" aria-hidden="true">
+                    <div class="dcp-inv-top">
+                      <div class="dcp-card dcp-inv-thumb">
+                        <div class="dcp-receiver">
+                          <span class="dcp-receiver-led"></span>
+                          <span class="dcp-receiver-dial"></span>
+                        </div>
+                      </div>
+                      <div class="dcp-inv-meta">
+                        <div class="dcp-inv-title-row">
+                          <span class="dcp-bar dcp-bar--dark" style="width:54%;height:3px"></span>
+                          <span class="dcp-part-pill"></span>
+                        </div>
+                        <div class="dcp-card dcp-stock-strip">
+                          <span class="dcp-stock-col"><i class="dcp-s-lbl"></i><b style="background:#38332E"></b></span>
+                          <span class="dcp-stock-col"><i class="dcp-s-lbl"></i><b style="background:#5F89A8"></b></span>
+                          <span class="dcp-stock-col"><i class="dcp-s-lbl"></i><b style="background:#6A9C7E"></b></span>
+                          <span class="dcp-stock-col"><i class="dcp-s-lbl"></i><b style="background:#8E7EA6"></b></span>
+                          <span class="dcp-stock-col"><i class="dcp-s-lbl"></i><b style="background:#C9874E"></b></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="dcp-inv-po-bar">
+                      <span class="dcp-po-pill dcp-po-pill--sage"></span>
+                      <span class="dcp-po-pill dcp-po-pill--amber"></span>
+                      <span class="dcp-po-pill"></span>
+                    </div>
+                  </div>
+
+                  <!-- Case 3: Building My Portfolio in Code (Porcelain hero + 3 token pills + dark RAG pipeline) -->
+                  <div class="desk-case-preview desk-case-preview--portfolio" data-case="3" aria-hidden="true">
+                    <div class="dcp-card dcp-port-hero">
+                      <span class="dcp-bar dcp-bar--dark" style="width:74%;height:3px"></span>
+                      <div class="dcp-port-pills">
+                        <span class="dcp-tok-pill"></span>
+                        <span class="dcp-tok-pill"></span>
+                        <span class="dcp-tok-pill dcp-tok-pill--terra"></span>
+                      </div>
+                    </div>
+                    <div class="dcp-port-rag">
+                      <div class="dcp-rag-row"><span class="dcp-dot dcp-dot--slate"></span><span class="dcp-bar dcp-bar--light" style="width:62%"></span></div>
+                      <div class="dcp-rag-row"><span class="dcp-dot dcp-dot--violet"></span><span class="dcp-bar dcp-bar--light" style="width:54%"></span></div>
+                      <div class="dcp-rag-row"><span class="dcp-dot dcp-dot--sage"></span><span class="dcp-bar dcp-bar--light" style="width:68%"></span></div>
+                      <div class="dcp-rag-row"><span class="dcp-dot dcp-dot--terra"></span><span class="dcp-bar dcp-bar--light" style="width:58%"></span></div>
+                    </div>
+                  </div>
                 </div>
             </div>
           </div>

@@ -1280,6 +1280,286 @@ body.is-home {
   stroke-linejoin: round;
 }
 
+/* Bespoke matte mini-layouts shown on left monitor when hovering a homepage case study card */
+.desk-ui-rows,
+.desk-ui-linechart {
+  transition: opacity 200ms var(--ease-desk);
+}
+
+.desk-monitor-screen[data-active-card] .desk-ui-rows,
+.desk-monitor-screen[data-active-card] .desk-ui-linechart {
+  opacity: 0;
+}
+
+.desk-case-preview {
+  position: absolute;
+  inset: 5% 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-desk), transform 240ms var(--ease-desk);
+}
+
+.desk-monitor-screen[data-active-card="0"] .desk-case-preview[data-case="0"],
+.desk-monitor-screen[data-active-card="1"] .desk-case-preview[data-case="1"],
+.desk-monitor-screen[data-active-card="2"] .desk-case-preview[data-case="2"],
+.desk-monitor-screen[data-active-card="3"] .desk-case-preview[data-case="3"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dcp-card {
+  background: rgba(250, 246, 240, 0.64);
+  border: 1px solid rgba(56, 48, 42, 0.12);
+  border-radius: 2px;
+}
+
+.dcp-bar {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(56, 48, 42, 0.24);
+}
+.dcp-bar--dark { background: rgba(56, 48, 42, 0.56); }
+.dcp-bar--terra { background: rgba(176, 118, 92, 0.72); }
+.dcp-bar--slate { background: rgba(112, 134, 156, 0.72); }
+.dcp-bar--light { background: rgba(236, 228, 218, 0.34); }
+
+.dcp-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dcp-dot--terra { background: rgba(196, 108, 74, 0.85); }
+.dcp-dot--slate { background: rgba(112, 140, 168, 0.85); }
+.dcp-dot--sage { background: rgba(110, 154, 125, 0.85); }
+.dcp-dot--violet { background: rgba(146, 128, 172, 0.85); }
+.dcp-dot--muted { background: rgba(74, 64, 56, 0.34); }
+
+/* Case 0: Dashboards & AI Reporting */
+.dcp-dash-brief {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 4px;
+  border-radius: 2px;
+  background: rgba(176, 118, 92, 0.16);
+  border-left: 1.5px solid rgba(176, 118, 92, 0.76);
+}
+.dcp-dash-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+.dcp-dash-gauge-card {
+  padding: 3px 4px 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dcp-dash-gauge-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dcp-gauge-svg {
+  width: 100%;
+  height: auto;
+  max-height: 78%;
+  display: block;
+}
+.dcp-dash-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+.dcp-kpi {
+  padding: 3.5px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dcp-spark {
+  flex: 1;
+  padding: 3px 3px 2px;
+  min-height: 0;
+}
+
+/* Case 1: Member Portal & Ahri AI */
+.dcp-portal-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(56, 48, 42, 0.11);
+}
+.dcp-ahri-bubble {
+  align-self: flex-end;
+  width: 82%;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(250, 246, 240, 0.78);
+  border: 1px solid rgba(56, 48, 42, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.dcp-takeaways {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  flex: 1;
+  justify-content: center;
+}
+.dcp-bullet-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Case 2: Real-Time Inventory */
+.dcp-inv-top {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+.dcp-inv-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.dcp-receiver {
+  width: 100%;
+  height: 44%;
+  background: #38332E;
+  border-radius: 1.5px;
+  padding: 2px 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dcp-receiver-led {
+  width: 42%;
+  height: 2px;
+  background: rgba(236, 228, 218, 0.36);
+  border-radius: 1px;
+}
+.dcp-receiver-dial {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(236, 228, 218, 0.45);
+}
+.dcp-inv-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  min-width: 0;
+}
+.dcp-inv-title-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dcp-part-pill {
+  width: 34%;
+  height: 5px;
+  border-radius: 2px;
+  border: 1px solid rgba(56, 48, 42, 0.18);
+  background: rgba(250, 246, 240, 0.55);
+}
+.dcp-stock-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  padding: 4px 3px;
+  flex: 1;
+  align-items: center;
+}
+.dcp-stock-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5px;
+}
+.dcp-s-lbl {
+  display: block;
+  width: 78%;
+  height: 1.5px;
+  background: rgba(56, 48, 42, 0.24);
+  border-radius: 1px;
+}
+.dcp-stock-col b {
+  display: block;
+  width: 58%;
+  height: 4px;
+  border-radius: 1px;
+  opacity: 0.82;
+}
+.dcp-inv-po-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dcp-po-pill {
+  flex: 1;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(56, 48, 42, 0.14);
+}
+.dcp-po-pill--sage { background: rgba(106, 156, 126, 0.46); }
+.dcp-po-pill--amber { background: rgba(201, 135, 78, 0.48); }
+
+/* Case 3: Building My Portfolio in Code */
+.dcp-port-hero {
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+.dcp-port-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.dcp-tok-pill {
+  height: 5px;
+  border-radius: 1.5px;
+  background: rgba(56, 48, 42, 0.12);
+  border: 1px solid rgba(56, 48, 42, 0.14);
+}
+.dcp-tok-pill--terra {
+  background: rgba(188, 94, 58, 0.78);
+  border-color: rgba(188, 94, 58, 0.85);
+}
+.dcp-port-rag {
+  flex: 1;
+  background: #25211E;
+  border-radius: 2px;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5px;
+}
+.dcp-rag-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* Right half: dark code pane clipped cleanly to exact right bezel half corners */
 .desk-monitor__code-pane {
   position: relative;
