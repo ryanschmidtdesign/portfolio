@@ -1597,12 +1597,223 @@ body.is-home {
   background: var(--code-accent);
 }
 
+.desk-code-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .desk-code-scroll {
   padding: 6% 8%;
   display: flex;
   flex-direction: column;
   gap: 4.5px;
-  transition: transform 420ms var(--ease-desk);
+  transition: transform 420ms var(--ease-desk), opacity 200ms var(--ease-desk);
+}
+
+.desk-monitor-screen[data-active-card] .desk-code-scroll {
+  opacity: 0;
+}
+
+/* Combo 1 + 2: Per-case micro-code + architecture preview on right monitor */
+.desk-code-preview {
+  position: absolute;
+  inset: 5% 12% 6% 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-desk), transform 240ms var(--ease-desk);
+}
+
+.desk-monitor-screen[data-active-card="0"] .desk-code-preview[data-case="0"],
+.desk-monitor-screen[data-active-card="1"] .desk-code-preview[data-case="1"],
+.desk-monitor-screen[data-active-card="2"] .desk-code-preview[data-case="2"],
+.desk-monitor-screen[data-active-card="3"] .desk-code-preview[data-case="3"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dcr-file-hdr {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  padding-bottom: 2.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dcr-filename {
+  font-family: var(--font-mono, monospace);
+  font-size: 6px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: rgba(232, 222, 210, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dcr-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dcr-dot--terra { background: rgba(200, 108, 74, 0.82); }
+.dcr-dot--slate { background: rgba(124, 152, 178, 0.82); }
+.dcr-dot--sage { background: rgba(118, 162, 134, 0.82); }
+
+.dcr-snippet {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dcr-row {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  padding: 1px 2px;
+  border-radius: 1.5px;
+}
+.dcr-row--indent { padding-left: 8%; }
+.dcr-row--diff-add {
+  background: rgba(118, 162, 134, 0.12);
+  border-left: 1.5px solid rgba(118, 162, 134, 0.62);
+}
+
+.dcr-tok {
+  display: block;
+  height: 2.5px;
+  border-radius: 1px;
+}
+.dcr-tok--accent { background: rgba(196, 122, 92, 0.68); }
+.dcr-tok--sand { background: rgba(220, 208, 194, 0.44); }
+.dcr-tok--sage { background: rgba(124, 164, 138, 0.64); }
+.dcr-tok--slate { background: rgba(126, 154, 180, 0.64); }
+.dcr-tok--amber { background: rgba(204, 152, 86, 0.68); }
+.dcr-tok--muted { background: rgba(164, 154, 144, 0.30); }
+.dcr-tok--strike {
+  background: rgba(196, 110, 82, 0.36);
+  position: relative;
+}
+
+.dcr-swatch {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 1px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dcr-caret {
+  width: 1.5px;
+  height: 5px;
+  border-radius: 0.5px;
+  background: rgba(208, 118, 82, 0.85);
+  animation: dcr-blink 1.1s steps(1) infinite;
+}
+
+@keyframes dcr-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.12; }
+}
+
+.dcr-arch-box {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dcr-rbac-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dcr-rbac-row--muted { opacity: 0.55; }
+
+/* Case 1: 10 -> 4 taxonomy collapse */
+.dcr-tax-legacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding-bottom: 2.5px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.10);
+}
+.dcr-tax-legacy span {
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(164, 154, 144, 0.24);
+}
+.dcr-tax-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.dcr-pillar {
+  height: 5px;
+  border-radius: 1.5px;
+  background: rgba(220, 208, 194, 0.24);
+}
+.dcr-pillar--slate { background: rgba(126, 154, 180, 0.62); }
+.dcr-pillar--terra { background: rgba(196, 122, 92, 0.68); }
+
+/* Case 2: 3-node PO state machine */
+.dcr-fsm-track {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.dcr-fsm-node {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dcr-fsm-node--sage { background: rgba(118, 162, 134, 0.78); }
+.dcr-fsm-node--amber { background: rgba(204, 152, 86, 0.80); }
+.dcr-fsm-node--pulse {
+  background: rgba(196, 122, 92, 0.82);
+  box-shadow: 0 0 0 2px rgba(196, 122, 92, 0.22);
+}
+.dcr-fsm-edge {
+  flex: 1;
+  height: 1.5px;
+  background: rgba(220, 208, 194, 0.22);
+}
+
+/* Case 3: Passing Vitest bar */
+.dcr-test-checks {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+}
+.dcr-test-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.dcr-test-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: rgba(118, 162, 134, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcr-caret { animation: none !important; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

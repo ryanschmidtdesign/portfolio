@@ -92,7 +92,7 @@
   </noscript>
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./styles.css?v=168">
+  <link rel="stylesheet" href="./styles.css?v=169">
 
   <!-- Icons & manifest -->
   <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -434,7 +434,7 @@
                 </div>
             </div>
           </div>
-          <!-- Right half: abstract warm dark code pane -->
+          <!-- Right half: warm dark code pane + per-case micro-code & architecture previews -->
           <div class="desk-monitor__code-pane">
             <div class="desk-code-tabs">
               <span class="desk-code-tab is-active"></span>
@@ -442,23 +442,112 @@
               <span class="desk-code-tab"></span>
               <span class="desk-code-tab"></span>
             </div>
-            <div class="desk-code-scroll" id="desk-code-scroll">
-              <div class="desk-code-line" style="--w: 62%; --w2: 24%; --indent: 0; --c: var(--code-accent); --c2: var(--code-sand)"></div>
-              <div class="desk-code-line" style="--w: 76%; --w2: 18%; --indent: 1; --c: var(--code-sand); --c2: var(--code-sage)"></div>
-              <div class="desk-code-line" style="--w: 48%; --w2: 28%; --indent: 2; --c: var(--code-muted); --c2: var(--code-accent)"></div>
-              <div class="desk-code-line" style="--w: 84%; --w2: 14%; --indent: 2; --c: var(--code-sage); --c2: var(--code-sand)"></div>
-              <div class="desk-code-line" style="--w: 66%; --w2: 22%; --indent: 1; --c: var(--code-sand); --c2: var(--code-muted)"></div>
-              <div class="desk-code-line" style="--w: 40%; --w2: 30%; --indent: 0; --c: var(--code-muted); --c2: var(--code-sage)"></div>
-              <div class="desk-code-line" style="--w: 70%; --w2: 20%; --indent: 1; --c: var(--code-accent); --c2: var(--code-sand)"></div>
-              <div class="desk-code-line" style="--w: 80%; --w2: 16%; --indent: 2; --c: var(--code-sand); --c2: var(--code-accent)"></div>
-              <div class="desk-code-line" style="--w: 54%; --w2: 26%; --indent: 2; --c: var(--code-sage); --c2: var(--code-sand)"></div>
-              <div class="desk-code-line" style="--w: 44%; --w2: 24%; --indent: 1; --c: var(--code-muted); --c2: var(--code-sage)"></div>
-              <div class="desk-code-line" style="--w: 64%; --w2: 22%; --indent: 0; --c: var(--code-accent); --c2: var(--code-sand)"></div>
-              <div class="desk-code-line" style="--w: 72%; --w2: 18%; --indent: 1; --c: var(--code-sand); --c2: var(--code-sage)"></div>
-              <div class="desk-code-line" style="--w: 50%; --w2: 28%; --indent: 2; --c: var(--code-sage); --c2: var(--code-accent)"></div>
-              <div class="desk-code-line" style="--w: 86%; --w2: 12%; --indent: 2; --c: var(--code-muted); --c2: var(--code-sand)"></div>
-              <div class="desk-code-line" style="--w: 58%; --w2: 24%; --indent: 1; --c: var(--code-sand); --c2: var(--code-sage)"></div>
-              <div class="desk-code-line" style="--w: 36%; --w2: 20%; --indent: 0; --c: var(--code-muted); --c2: var(--code-accent)"></div>
+            <div class="desk-code-stage">
+              <div class="desk-code-scroll" id="desk-code-scroll">
+                <div class="desk-code-line" style="--w: 62%; --w2: 24%; --indent: 0; --c: var(--code-accent); --c2: var(--code-sand)"></div>
+                <div class="desk-code-line" style="--w: 76%; --w2: 18%; --indent: 1; --c: var(--code-sand); --c2: var(--code-sage)"></div>
+                <div class="desk-code-line" style="--w: 48%; --w2: 28%; --indent: 2; --c: var(--code-muted); --c2: var(--code-accent)"></div>
+                <div class="desk-code-line" style="--w: 84%; --w2: 14%; --indent: 2; --c: var(--code-sage); --c2: var(--code-sand)"></div>
+                <div class="desk-code-line" style="--w: 66%; --w2: 22%; --indent: 1; --c: var(--code-sand); --c2: var(--code-muted)"></div>
+                <div class="desk-code-line" style="--w: 40%; --w2: 30%; --indent: 0; --c: var(--code-muted); --c2: var(--code-sage)"></div>
+                <div class="desk-code-line" style="--w: 70%; --w2: 20%; --indent: 1; --c: var(--code-accent); --c2: var(--code-sand)"></div>
+                <div class="desk-code-line" style="--w: 80%; --w2: 16%; --indent: 2; --c: var(--code-sand); --c2: var(--code-accent)"></div>
+                <div class="desk-code-line" style="--w: 54%; --w2: 26%; --indent: 2; --c: var(--code-sage); --c2: var(--code-sand)"></div>
+                <div class="desk-code-line" style="--w: 44%; --w2: 24%; --indent: 1; --c: var(--code-muted); --c2: var(--code-sage)"></div>
+                <div class="desk-code-line" style="--w: 64%; --w2: 22%; --indent: 0; --c: var(--code-accent); --c2: var(--code-sand)"></div>
+                <div class="desk-code-line" style="--w: 72%; --w2: 18%; --indent: 1; --c: var(--code-sand); --c2: var(--code-sage)"></div>
+                <div class="desk-code-line" style="--w: 50%; --w2: 28%; --indent: 2; --c: var(--code-sage); --c2: var(--code-accent)"></div>
+                <div class="desk-code-line" style="--w: 86%; --w2: 12%; --indent: 2; --c: var(--code-muted); --c2: var(--code-sand)"></div>
+                <div class="desk-code-line" style="--w: 58%; --w2: 24%; --indent: 1; --c: var(--code-sand); --c2: var(--code-sage)"></div>
+                <div class="desk-code-line" style="--w: 36%; --w2: 20%; --indent: 0; --c: var(--code-muted); --c2: var(--code-accent)"></div>
+              </div>
+
+              <!-- Case 0 Right: dashboard.json + RBAC guard -> AI JSON context -->
+              <div class="desk-code-preview" data-case="0" aria-hidden="true">
+                <div class="dcr-file-hdr">
+                  <span class="dcr-dot dcr-dot--terra"></span>
+                  <span class="dcr-filename">dashboard.json</span>
+                </div>
+                <div class="dcr-snippet">
+                  <div class="dcr-row"><span class="dcr-tok dcr-tok--accent" style="width:26%"></span><span class="dcr-tok dcr-tok--sand" style="width:42%"></span></div>
+                  <div class="dcr-row dcr-row--diff-add"><span class="dcr-tok dcr-tok--sage" style="width:52%"></span><span class="dcr-caret"></span></div>
+                  <div class="dcr-row dcr-row--indent"><span class="dcr-tok dcr-tok--muted" style="width:34%"></span><span class="dcr-tok dcr-tok--sand" style="width:28%"></span></div>
+                </div>
+                <div class="dcr-arch-box">
+                  <div class="dcr-rbac-row"><span class="dcr-dot dcr-dot--sage"></span><span class="dcr-tok dcr-tok--sand" style="width:58%"></span></div>
+                  <div class="dcr-rbac-row dcr-rbac-row--muted"><span class="dcr-dot dcr-dot--terra"></span><span class="dcr-tok dcr-tok--strike" style="width:46%"></span></div>
+                  <div class="dcr-rbac-row"><span class="dcr-dot dcr-dot--sage"></span><span class="dcr-tok dcr-tok--accent" style="width:50%"></span></div>
+                </div>
+              </div>
+
+              <!-- Case 1 Right: ahri-stream.ts + 10 -> 4 taxonomy collapse -->
+              <div class="desk-code-preview" data-case="1" aria-hidden="true">
+                <div class="dcr-file-hdr">
+                  <span class="dcr-dot dcr-dot--slate"></span>
+                  <span class="dcr-filename">ahri-stream.ts</span>
+                </div>
+                <div class="dcr-snippet">
+                  <div class="dcr-row"><span class="dcr-tok dcr-tok--slate" style="width:32%"></span><span class="dcr-tok dcr-tok--sand" style="width:38%"></span></div>
+                  <div class="dcr-row dcr-row--indent"><span class="dcr-tok dcr-tok--accent" style="width:44%"></span><span class="dcr-caret"></span></div>
+                  <div class="dcr-row dcr-row--diff-add"><span class="dcr-tok dcr-tok--sage" style="width:48%"></span></div>
+                </div>
+                <div class="dcr-arch-box dcr-tax-box">
+                  <div class="dcr-tax-legacy">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="dcr-tax-pillars">
+                    <span class="dcr-pillar dcr-pillar--slate"></span>
+                    <span class="dcr-pillar"></span>
+                    <span class="dcr-pillar"></span>
+                    <span class="dcr-pillar dcr-pillar--terra"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Case 2 Right: po-sync.ts + 3-node PO state machine -->
+              <div class="desk-code-preview" data-case="2" aria-hidden="true">
+                <div class="dcr-file-hdr">
+                  <span class="dcr-dot dcr-dot--sage"></span>
+                  <span class="dcr-filename">po-sync.ts</span>
+                </div>
+                <div class="dcr-snippet">
+                  <div class="dcr-row"><span class="dcr-tok dcr-tok--sage" style="width:28%"></span><span class="dcr-tok dcr-tok--sand" style="width:44%"></span></div>
+                  <div class="dcr-row dcr-row--indent dcr-row--diff-add"><span class="dcr-tok dcr-tok--amber" style="width:48%"></span><span class="dcr-caret"></span></div>
+                  <div class="dcr-row dcr-row--indent"><span class="dcr-tok dcr-tok--muted" style="width:38%"></span><span class="dcr-tok dcr-tok--sage" style="width:24%"></span></div>
+                </div>
+                <div class="dcr-arch-box dcr-fsm-box">
+                  <div class="dcr-fsm-track">
+                    <span class="dcr-fsm-node dcr-fsm-node--sage"></span>
+                    <span class="dcr-fsm-edge"></span>
+                    <span class="dcr-fsm-node dcr-fsm-node--amber"></span>
+                    <span class="dcr-fsm-edge"></span>
+                    <span class="dcr-fsm-node dcr-fsm-node--pulse"></span>
+                  </div>
+                  <div class="dcr-row"><span class="dcr-tok dcr-tok--sage" style="width:40%"></span><span class="dcr-tok dcr-tok--muted" style="width:26%"></span></div>
+                </div>
+              </div>
+
+              <!-- Case 3 Right: tokens.css + color token swatches + 82/82 test strip -->
+              <div class="desk-code-preview" data-case="3" aria-hidden="true">
+                <div class="dcr-file-hdr">
+                  <span class="dcr-dot dcr-dot--terra"></span>
+                  <span class="dcr-filename">tokens.css</span>
+                </div>
+                <div class="dcr-snippet">
+                  <div class="dcr-row"><span class="dcr-swatch" style="background:#F7F5F0"></span><span class="dcr-tok dcr-tok--sand" style="width:52%"></span></div>
+                  <div class="dcr-row dcr-row--diff-add"><span class="dcr-swatch" style="background:#C85A32"></span><span class="dcr-tok dcr-tok--accent" style="width:46%"></span><span class="dcr-caret"></span></div>
+                  <div class="dcr-row"><span class="dcr-swatch" style="background:#6E9A7D"></span><span class="dcr-tok dcr-tok--sage" style="width:42%"></span></div>
+                </div>
+                <div class="dcr-arch-box dcr-test-box">
+                  <div class="dcr-test-checks">
+                    <span class="dcr-dot dcr-dot--sage"></span>
+                    <span class="dcr-dot dcr-dot--sage"></span>
+                    <span class="dcr-dot dcr-dot--sage"></span>
+                    <span class="dcr-tok dcr-tok--sage" style="width:48%;margin-left:2px"></span>
+                  </div>
+                  <div class="dcr-test-bar"><span></span></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
