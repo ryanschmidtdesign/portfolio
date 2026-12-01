@@ -2067,10 +2067,10 @@ if (savedHist.length > 0) {
 
         // Helper to parse SSE events from the buffer
         function processSseBuffer() {
-          const parts = buf.split('\n\n');
+          const parts = buf.split(/\r?\n\r?\n/);
           buf = parts.pop() || '';
           for (const part of parts) {
-            for (const line of part.split('\n')) {
+            for (const line of part.split(/\r?\n/)) {
               if (!line.startsWith('data: ')) continue;
               try {
                 const parsed = JSON.parse(line.slice(6).trim());

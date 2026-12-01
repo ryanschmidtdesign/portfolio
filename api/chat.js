@@ -1742,7 +1742,21 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, retrievedChunks = [], 
     });
   }
 
-  // 5. Out-of-KB / personal / off-topic questions (e.g. "Does Ryan like astronomy?")
+  // 5. Personal / off-hours / hobbies questions (warm, human fallback without sales pitch)
+  if (intent === "hobbies") {
+    return assistantPayload({
+      answer: "Outside of work, Ryan lives in Austin with his wife, their toddler son, and two cats named Pickles and Pesto. Most weekends are built around parks, swimming, and \"It's pizza time!\" with his son. When he gets free time, he captains a beer-league ice hockey team twice a week, tries to learn guitar solos slightly above his skill level, dials in his morning espresso, and cooks recipes inspired by their travels. He grew up in Pittsburgh, so he's still a loyal Steelers fan. You can see a bit more of that side of him on his [About page](/pages/about.html).",
+      suggested_pills: [
+        "What kind of roles is Ryan looking for?",
+        "Walk me through the i4cp Member Portal overhaul"
+      ],
+      hire_intent: false,
+      context_cases: [],
+      sources: []
+    });
+  }
+
+  // 6. Out-of-KB / personal / off-topic questions (e.g. "Does Ryan like astronomy?")
   const topicSubject = extractTopicSubject(rawText);
   if (topicSubject) {
     return assistantPayload({
@@ -2289,7 +2303,7 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
         const candidate = data?.candidates?.[0]?.content;
         const parts = candidate?.parts;
         const textRaw = Array.isArray(parts)
-          ? parts.map(p => p && p.text).filter(Boolean).join("\n")
+          ? parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("\n")
           : (candidate?.parts?.[0]?.text || "");
 
         const result = parseGeminiOutput(textRaw, pickedCases, kb, isFit, fallbackOptions);
@@ -2322,6 +2336,37 @@ async function readGeminiStream(resp, streamChunk) {
   let buf = "";
   let fullText = "";
 
+  function processEventBlock(part) {
+    if (!part) return;
+    for (const rawLine of part.split(/\r?\n/)) {
+      const line = rawLine.trimEnd();
+      if (!line.startsWith("data:")) continue;
+      const jsonStr = line.slice(5).trim();
+      if (!jsonStr || jsonStr === "[DONE]") continue;
+      try {
+        const parsed = JSON.parse(jsonStr);
+        const contentParts = parsed?.candidates?.[0]?.content?.parts;
+        // Skip Gemini 2.5 thought parts (p.thought === true) so internal reasoning never streams to users
+        const text = Array.isArray(contentParts)
+          ? contentParts.filter(p => p && !p.thought && p.text).map(p => p.text).join("\n")
+          : "";
+        if (text) {
+          let delta = "";
+          if (fullText && text.startsWith(fullText)) {
+            delta = text.slice(fullText.length);
+            fullText = text;
+          } else {
+            delta = text;
+            fullText += text;
+          }
+          if (delta && typeof streamChunk === "function") streamChunk(delta);
+        }
+      } catch {
+        // Partial JSON chunk: skip, next frame will fill it
+      }
+    }
+  }
+
   try {
     while (true) {
       const { done, value } = await reader.read();
@@ -2329,38 +2374,20 @@ async function readGeminiStream(resp, streamChunk) {
 
       buf += decoder.decode(value, { stream: true });
 
-      // SSE format: data: {...}\n\n: split on double newline
-      const parts = buf.split("\n\n");
+      // Gemini SSE uses \r\n\r\n (CRLF) between events; handle both CRLF and LF
+      const parts = buf.split(/\r?\n\r?\n/);
       // Keep the last (potentially incomplete) chunk in buf
       buf = parts.pop() || "";
 
       for (const part of parts) {
-        // Each part is "data: {json}\n...": extract the JSON line
-        for (const line of part.split("\n")) {
-          if (!line.startsWith("data: ")) continue;
-          const jsonStr = line.slice(6).trim();
-          if (!jsonStr || jsonStr === "[DONE]") continue;
-          try {
-            const parsed = JSON.parse(jsonStr);
-            const parts = parsed?.candidates?.[0]?.content?.parts;
-            const text = Array.isArray(parts)
-              ? parts.map(p => p.text || "").filter(Boolean).join("\n")
-              : "";
-            if (text) {
-              let delta = "";
-              if (fullText && text.startsWith(fullText)) {
-                delta = text.slice(fullText.length);
-                fullText = text;
-              } else {
-                delta = text;
-                fullText += text;
-              }
-              if (delta && typeof streamChunk === "function") streamChunk(delta);
-            }
-          } catch {
-            // Partial JSON chunk: skip, next frame will fill it
-          }
-        }
+        processEventBlock(part);
+      }
+    }
+    // Flush any trailing bytes & final SSE block at EOF
+    buf += decoder.decode();
+    if (buf.trim()) {
+      for (const part of buf.split(/\r?\n\r?\n/)) {
+        processEventBlock(part);
       }
     }
   } finally {
