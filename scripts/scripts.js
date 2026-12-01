@@ -1271,3 +1271,99 @@ setTimeout(() => {
     }
   }
 })();
+
+// ============================================================================
+// Return-Visit Case Study "Read" Continuity & Per-Case-Study Tinted SVG Favicon
+// ============================================================================
+(function () {
+  const READ_KEY = 'rs_read_cases_v1';
+  const CASE_THEMES = {
+    'dashboard': { back: '#E07844', front: '#C85A32' },
+    'member-portal-overhaul': { back: '#7E9EB8', front: '#5A7D9A' },
+    'inventory': { back: '#7CA88D', front: '#568368' },
+    'ai-coding-portfolio': { back: '#B89882', front: '#8C4B32' }
+  };
+
+  function getCaseSlugFromPath(pathname) {
+    const clean = String(pathname || '').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '');
+    const seg = clean.split('/').pop() || '';
+    return Object.prototype.hasOwnProperty.call(CASE_THEMES, seg) ? seg : null;
+  }
+
+  function readSet() {
+    try {
+      const raw = localStorage.getItem(READ_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function markSlugRead(slug) {
+    try {
+      const set = readSet();
+      if (set.has(slug)) return;
+      set.add(slug);
+      localStorage.setItem(READ_KEY, JSON.stringify(Array.from(set)));
+    } catch (_) {}
+  }
+
+  const currentSlug = getCaseSlugFromPath(window.location.pathname);
+
+  // 1. Per-case-study tinted SVG favicon (exact brand mark geometry, case-matched matte palette)
+  if (currentSlug && CASE_THEMES[currentSlug]) {
+    const { back, front } = CASE_THEMES[currentSlug];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="bloom" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F5E6DF" stop-opacity="0.30"/><stop offset="100%" stop-color="#F5E6DF" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="14.08" fill="#131211"/><circle cx="32" cy="32" r="28.8" fill="url(#bloom)"/><path d="M27.968 51.2L44.596 41.6V22.4L27.968 12.8L11.34 22.4V41.6Z" fill="${back}" stroke="${back}" stroke-width="5.376" stroke-linejoin="round" opacity="0.85"/><path d="M36.032 51.2L52.66 41.6V22.4L36.032 12.8L19.404 22.4V41.6Z" fill="${front}" stroke="${front}" stroke-width="5.376" stroke-linejoin="round"/></svg>`;
+    const dataUri = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    const iconLink = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+    if (iconLink) {
+      iconLink.setAttribute('href', dataUri);
+    }
+  }
+
+  // 2. Track case study completion (>= 72% scroll depth)
+  if (currentSlug && document.querySelector('article.case-study')) {
+    if (!readSet().has(currentSlug)) {
+      let checkRaf = false;
+      const checkReadDepth = () => {
+        checkRaf = false;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = (window.scrollY || window.pageYOffset || 0) / maxScroll;
+        if (progress >= 0.72) {
+          markSlugRead(currentSlug);
+          window.removeEventListener('scroll', onScroll);
+        }
+      };
+      const onScroll = () => {
+        if (!checkRaf) {
+          checkRaf = true;
+          requestAnimationFrame(checkReadDepth);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  }
+
+  // 3. Surface understated "Read" continuity indicator on homepage cards on return visits
+  if (document.body.classList.contains('is-home')) {
+    const completed = readSet();
+    if (completed.size > 0) {
+      document.querySelectorAll('.home-project-card').forEach((card) => {
+        const link = card.querySelector('.home-project-card__link');
+        const row = card.querySelector('.home-project-card__eyebrow-row');
+        if (!link || !row) return;
+        const slug = getCaseSlugFromPath(link.getAttribute('href'));
+        if (!slug || !completed.has(slug)) return;
+        if (row.querySelector('.home-project-card__read-badge')) return;
+
+        card.classList.add('is-read');
+        const badge = document.createElement('span');
+        badge.className = 'home-project-card__read-badge';
+        badge.setAttribute('aria-label', 'Previously read');
+        badge.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.2 8.5 6.5 11.8 12.8 4.6"/></svg><span>Read</span>';
+        row.appendChild(badge);
+      });
+    }
+  }
+})();

@@ -2131,6 +2131,39 @@ body.is-omnibar-focused .desk-monitor__thinking {
     box-shadow 180ms var(--ease-out-strong);
 }
 
+/* Kinetic sunlight specular hairline along 1px chamfered limestone border */
+.home-project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 4;
+  opacity: var(--spec-o, 0);
+  background: radial-gradient(
+    240px circle at var(--spec-x, -240px) var(--spec-y, -240px),
+    rgba(255, 252, 245, 0.95) 0%,
+    rgba(200, 90, 50, 0.42) 38%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 260ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .home-project-card::before {
+    display: none;
+  }
+}
+
 /* Desktop straight card row: equal rest height & aligned bottoms, no arc offset, no rotation.
    Warm umber shadows offset right & down matching the left window light. */
 @media (min-width: 1024px) {
@@ -2362,6 +2395,27 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-project-metric {
   color: var(--accent);
   font-weight: var(--weight-semibold, 600);
+}
+
+.home-project-card__read-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.60rem;
+  font-weight: var(--weight-medium, 500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4D6B58;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.home-project-card__read-badge svg {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
 }
 
 .home-project-card__title {

@@ -123,7 +123,7 @@
     });
   }
 
-  // H6: Subtle Window-Beam Ambient Dust Motes (12 particles, paused off-screen & hidden tab)
+  // H6: Subtle Window-Beam Ambient Dust Motes (12 particles, laminar cursor wake, paused off-screen & hidden tab)
   let dustRafId = null;
   let dustCanvas = null;
   let dustCtx = null;
@@ -133,8 +133,75 @@
     r: 1.1 + (i % 3) * 0.55,
     vx: 0.000018 + (i % 4) * 0.000006,
     vy: 0.000012 + (i % 3) * 0.000005,
+    vxWake: 0,
+    vyWake: 0,
     phase: i * 1.1
   }));
+
+  // Shared passive pointer state for laminar dust wake & limestone specular card hairline
+  const pointerState = {
+    x: -9999,
+    y: -9999,
+    prevX: null,
+    prevY: null,
+    vx: 0,
+    vy: 0,
+    lastMoveAt: 0,
+    specRaf: false
+  };
+
+  function updateCardSpecular() {
+    pointerState.specRaf = false;
+    if (!cards.length || prefersReducedMotion || !finePointerQuery.matches) return;
+    const px = pointerState.x;
+    const py = pointerState.y;
+    const proximity = 150;
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const localX = px - rect.left;
+      const localY = py - rect.top;
+      const dx = Math.max(rect.left - px, 0, px - rect.right);
+      const dy = Math.max(rect.top - py, 0, py - rect.bottom);
+      const dist = Math.hypot(dx, dy);
+      if (dist <= proximity) {
+        const strength = dist === 0 ? 1 : Math.max(0, 1 - dist / proximity);
+        card.style.setProperty('--spec-x', `${localX.toFixed(1)}px`);
+        card.style.setProperty('--spec-y', `${localY.toFixed(1)}px`);
+        card.style.setProperty('--spec-o', (strength * 0.92).toFixed(3));
+      } else if (card.style.getPropertyValue('--spec-o') !== '0') {
+        card.style.setProperty('--spec-o', '0');
+      }
+    });
+  }
+
+  if (finePointerQuery.matches) {
+    document.addEventListener('pointermove', (e) => {
+      if (prefersReducedMotion || isTabHidden) return;
+      const now = performance.now();
+      if (pointerState.prevX !== null) {
+        pointerState.vx = Math.max(-42, Math.min(42, e.clientX - pointerState.prevX));
+        pointerState.vy = Math.max(-42, Math.min(42, e.clientY - pointerState.prevY));
+      }
+      pointerState.prevX = e.clientX;
+      pointerState.prevY = e.clientY;
+      pointerState.x = e.clientX;
+      pointerState.y = e.clientY;
+      pointerState.lastMoveAt = now;
+
+      if (!pointerState.specRaf && !isHeroOutOfView) {
+        pointerState.specRaf = true;
+        requestAnimationFrame(updateCardSpecular);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      pointerState.x = -9999;
+      pointerState.y = -9999;
+      pointerState.prevX = null;
+      pointerState.prevY = null;
+      cards.forEach((card) => card.style.setProperty('--spec-o', '0'));
+    }, { passive: true });
+  }
 
   if (deskSceneEl) {
     // Subtle time-of-day ambient warmth (morning / afternoon / evening)
@@ -182,11 +249,43 @@
       }
       const isEvening = deskSceneEl && deskSceneEl.getAttribute('data-time-of-day') === 'evening';
       const moteRgb = isEvening ? '255, 224, 178' : '255, 246, 230';
+      const hasRecentCursor = finePointerQuery.matches && (now - pointerState.lastMoveAt) < 180;
+      let cursorNormX = -1;
+      let cursorNormY = -1;
+      if (hasRecentCursor) {
+        const rect = dustCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          cursorNormX = (pointerState.x - rect.left) / rect.width;
+          cursorNormY = (pointerState.y - rect.top) / rect.height;
+        }
+      }
+
       dustCtx.clearRect(0, 0, w, h);
       dustParticles.forEach((p) => {
-        p.x = (p.x + p.vx * 16) % 0.48;
-        p.y = (p.y + p.vy * 16);
+        // Laminar cursor wake: soft velocity-damped swirl when pointer sweeps through sunbeam
+        if (hasRecentCursor && cursorNormX >= 0 && cursorNormX <= 0.62 && cursorNormY >= 0 && cursorNormY <= 1) {
+          const dx = p.x - cursorNormX;
+          const dy = p.y - cursorNormY;
+          const dist = Math.hypot(dx, dy);
+          const radius = 0.14;
+          if (dist < radius) {
+            const falloff = (1 - dist / radius) * (1 - dist / radius);
+            p.vxWake += (pointerState.vx / Math.max(w, 1)) * falloff * 0.14;
+            p.vyWake += (pointerState.vy / Math.max(h, 1)) * falloff * 0.14;
+            // Subtle laminar curl perpendicular to cursor travel
+            p.vxWake += (-dy * 0.0022) * falloff;
+            p.vyWake += (dx * 0.0022) * falloff;
+          }
+        }
+        p.vxWake *= 0.94;
+        p.vyWake *= 0.94;
+
+        p.x = p.x + p.vx * 16 + p.vxWake;
+        p.y = p.y + p.vy * 16 + p.vyWake;
+        if (p.x > 0.48) p.x -= 0.44;
+        if (p.x < 0.02) p.x += 0.44;
         if (p.y > 0.82) p.y = 0.08;
+        if (p.y < 0.05) p.y = 0.78;
         const driftX = p.x + Math.sin(now * 0.00045 + p.phase) * 0.012;
         const alpha = (isEvening ? 0.10 : 0.08) + 0.09 * (0.5 + 0.5 * Math.sin(now * 0.0008 + p.phase));
         dustCtx.beginPath();
