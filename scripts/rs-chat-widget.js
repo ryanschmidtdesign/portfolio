@@ -59,7 +59,7 @@
         right: 0;
         bottom: 0;
         left: auto;
-        width: min(440px, 100vw);
+        width: min(520px, 100vw);
         height: 100vh;
         height: 100dvh;
         max-height: 100dvh;
@@ -423,9 +423,79 @@
       }
       .msg p { margin: 0; }
       .msg p + p { margin-top: 0.55em; }
-      .msg ul { margin: 0.4em 0 0; padding-left: 1.25em; }
+      .msg h2,
+      .msg h3,
+      .msg h4 {
+        margin: 0.75em 0 0.35em;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        color: #F7F5F2;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+      }
+      .msg h2:first-child,
+      .msg h3:first-child,
+      .msg h4:first-child { margin-top: 0; }
+      .msg h2 { font-size: 1.04em; }
+      .msg h3 { font-size: 0.98em; }
+      .msg h4 { font-size: 0.94em; color: #D6D3D1; }
+      .msg ul,
+      .msg ol { margin: 0.4em 0 0; padding-left: 1.35em; }
+      .msg ol { list-style-type: decimal; }
       .msg li { margin-bottom: 0.35em; }
       .msg li:last-child { margin-bottom: 0; }
+      .msg code {
+        font-family: var(--font-mono);
+        font-size: 0.87em;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 3px;
+        padding: 1px 5px;
+        color: #F7F5F2;
+      }
+      .msg pre {
+        margin: 0.55em 0;
+        padding: 10px 12px;
+        background: #141110;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 4px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.5;
+        color: #E7E5E4;
+      }
+      .msg pre code {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: inherit;
+      }
+      .msg blockquote {
+        margin: 0.5em 0;
+        padding: 4px 0 4px 12px;
+        border-left: 2px solid var(--accent, #C85A32);
+        color: #D6D3D1;
+      }
+      .msg-stream-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+      .msg-stream-body.is-streaming > :last-child::after {
+        content: "";
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        margin-left: 3px;
+        vertical-align: -0.14em;
+        background: var(--accent, #C85A32);
+        animation: rs-caret-blink 0.9s steps(1) infinite;
+      }
+      @keyframes rs-caret-blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
 
       .msg.bot[data-seeded="true"] {
         background: #1A1614;
@@ -483,7 +553,10 @@
         border-radius: 2px;
         padding: 5px 10px;
         cursor: pointer;
-        white-space: nowrap;
+        white-space: normal;
+        text-align: left;
+        line-height: 1.35;
+        max-width: 100%;
         opacity: 0;
         transform: translateY(8px) scale(0.98);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -529,7 +602,7 @@
       /* Input & Send */
       .inp {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         gap: 0;
         padding: 10px 16px 14px;
         background: rgba(18, 15, 13, 0.65);
@@ -540,6 +613,7 @@
       .inp-prompt {
         position: absolute;
         left: 28px;
+        top: 21px;
         font-family: var(--font-mono);
         font-size: 13px;
         font-weight: 700;
@@ -551,15 +625,18 @@
         flex: 1;
         font: inherit;
         font-size: 13.5px;
+        line-height: 1.45;
         background: rgba(28, 24, 21, 0.85);
         border: 1px solid rgba(255, 255, 255, 0.14);
         color: #F7F5F2;
         border-radius: 2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        padding: 0 3.25rem 0 2.1rem;
-        height: 42px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-y: auto;
+        resize: none;
+        padding: 10px 3.25rem 10px 2.1rem;
+        min-height: 42px;
+        max-height: 150px;
         box-sizing: border-box;
         -webkit-appearance: none;
         box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -597,7 +674,8 @@
       }
       .send {
         position: absolute;
-        right: 20px;
+        right: 22px;
+        bottom: 20px;
         border-radius: 2px;
         width: 30px;
         height: 30px;
@@ -882,8 +960,8 @@
         <div class="inp">
           <span class="inp-prompt" aria-hidden="true">❯</span>
           <label for="input" class="visually-hidden">Ask Ryan's portfolio assistant</label>
-          <span id="rs-chat-hint" class="visually-hidden">Press Enter to send, Esc to dismiss</span>
-          <input type="text" class="text" id="input" placeholder="Paste a job link or ask about Ryan's work..." aria-label="Ask a question about Ryan" aria-describedby="rs-chat-hint" autocomplete="off" />
+          <span id="rs-chat-hint" class="visually-hidden">Press Enter to send, Shift+Enter for a new line, Esc to dismiss</span>
+          <textarea rows="1" class="text" id="input" placeholder="Paste a job description or ask about Ryan's work..." aria-label="Ask a question about Ryan" aria-describedby="rs-chat-hint" autocomplete="off"></textarea>
           <button class="send" id="send" type="button" aria-label="Send message">→</button>
         </div>
       </div>
@@ -1410,16 +1488,31 @@ if (savedHist.length > 0) {
       }
     );
 
-    // Step 2: Escape the full string (links are now placeholder tokens, safe).
-    let html = escapeHtml(tokenized);
+    // Step 2: Tokenize inline `code` spans so percentages or markdown inside code
+    // aren't altered by bold/italic/KPI badge transforms.
+    const codeTokens = [];
+    const withCodeTokens = tokenized.replace(/`([^`]+)`/g, (match, code) => {
+      const idx = codeTokens.length;
+      codeTokens.push(code);
+      return `\u0000CODE${idx}\u0000`;
+    });
 
-    // Step 3: Bold, Italic, Code & KPI badges.
+    // Step 3: Escape the full string (links & code are placeholder tokens, safe).
+    let html = escapeHtml(withCodeTokens);
+
+    // Step 4: Bold, Italic & KPI badges.
     html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     html = html.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
-    html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
     html = html.replace(/(\+?\d+(?:\.\d+)?%)/g, '<span class="chat-kpi-badge">$1</span>');
 
-    // Step 4: Restore links, escaping label and href independently.
+    // Step 5: Restore inline code spans.
+    html = html.replace(/\u0000CODE(\d+)\u0000/g, (match, idx) => {
+      const code = codeTokens[Number(idx)];
+      if (code === undefined) return match;
+      return `<code>${escapeHtml(code)}</code>`;
+    });
+
+    // Step 6: Restore links, escaping label and href independently.
     // Defensive: if a stray token appears with no matching entry (rare, but
     // possible if the model echoes the placeholder string), preserve the raw
     // match instead of throwing.
@@ -1458,6 +1551,10 @@ if (savedHist.length > 0) {
     const blocks = [];
     let paragraph = [];
     let listItems = [];
+    let listTag = null; // 'ul' | 'ol'
+    let quoteLines = [];
+    let inCodeBlock = false;
+    let codeLines = [];
   
     function flushParagraph() {
       if (!paragraph.length) return;
@@ -1476,37 +1573,107 @@ if (savedHist.length > 0) {
       const items = listItems
         .map(item => `<li>${renderInlineMarkdown(item)}</li>`)
         .join('');
+      const tag = listTag === 'ol' ? 'ol' : 'ul';
   
-      blocks.push(`<ul>${items}</ul>`);
+      blocks.push(`<${tag}>${items}</${tag}>`);
       listItems = [];
+      listTag = null;
+    }
+
+    function flushQuote() {
+      if (!quoteLines.length) return;
+      const html = quoteLines.join(' ').trim();
+      if (html) {
+        blocks.push(`<blockquote>${renderInlineMarkdown(html)}</blockquote>`);
+      }
+      quoteLines = [];
+    }
+
+    function flushCode() {
+      blocks.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+      codeLines = [];
+      inCodeBlock = false;
     }
   
     for (const rawLine of lines) {
-      const line = rawLine.trim();
-  
-      if (!line) {
-        flushParagraph();
-        flushList();
+      const trimmed = rawLine.trim();
+
+      if (trimmed.startsWith('```')) {
+        if (inCodeBlock) {
+          flushCode();
+        } else {
+          flushParagraph();
+          flushList();
+          flushQuote();
+          inCodeBlock = true;
+          codeLines = [];
+        }
+        continue;
+      }
+
+      if (inCodeBlock) {
+        codeLines.push(rawLine);
         continue;
       }
   
-      // Support both bullet (-, *, •) and numbered (1., 2., 3.) list syntax.
-      const bullet = line.match(/^[-*•]\s+(.+)$/);
-      const numbered = line.match(/^\d+[.)]\s+(.+)$/);
-      const listMatch = bullet || numbered;
-
-      if (listMatch) {
+      if (!trimmed) {
         flushParagraph();
-        listItems.push(listMatch[1]);
+        flushList();
+        flushQuote();
+        continue;
+      }
+
+      // Headings: ##, ###, ####
+      const headingMatch = trimmed.match(/^(#{2,4})\s+(.+)$/);
+      if (headingMatch) {
+        flushParagraph();
+        flushList();
+        flushQuote();
+        const level = Math.min(4, Math.max(2, headingMatch[1].length));
+        blocks.push(`<h${level}>${renderInlineMarkdown(headingMatch[2].trim())}</h${level}>`);
+        continue;
+      }
+
+      // Blockquotes: > text
+      const quoteMatch = trimmed.match(/^>\s?(.*)$/);
+      if (quoteMatch) {
+        flushParagraph();
+        flushList();
+        if (quoteMatch[1]) quoteLines.push(quoteMatch[1]);
+        continue;
+      }
+      flushQuote();
+  
+      // Support both bullet (-, *, •) and numbered (1., 2., 3.) list syntax distinctly.
+      const bullet = trimmed.match(/^[-*•]\s+(.+)$/);
+      const numbered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+      if (bullet) {
+        flushParagraph();
+        if (listTag && listTag !== 'ul') flushList();
+        listTag = 'ul';
+        listItems.push(bullet[1]);
+        continue;
+      }
+
+      if (numbered) {
+        flushParagraph();
+        if (listTag && listTag !== 'ol') flushList();
+        listTag = 'ol';
+        listItems.push(numbered[1]);
         continue;
       }
   
       flushList();
-      paragraph.push(line);
+      paragraph.push(trimmed);
     }
-  
+
+    if (inCodeBlock) {
+      flushCode();
+    }
     flushParagraph();
     flushList();
+    flushQuote();
   
     return blocks.join('');
   }
@@ -1517,6 +1684,8 @@ if (savedHist.length > 0) {
     s = s.replace(/^\s*\{\s*"answer"\s*:\s*"/, '');
     s = s.replace(/"\s*,?\s*"suggested_pills"[\s\S]*$/, '');
     s = s.replace(/"\s*\}\s*$/, '');
+    // Strip trailing <!--PILLS:...--> metadata footer if any leaked
+    s = s.replace(/\s*<!--\s*PILLS\s*:[\s\S]*?(?:-->|$)/gi, '');
     // Unescape JSON string escapes that may have leaked through
     s = s.replace(/\\n/g, '\n').replace(/\\t/g, ' ').replace(/\\"/g, '"');
     // Remove trailing comma from bullet lines: "- Some text," → "- Some text."
@@ -1753,6 +1922,7 @@ if (savedHist.length > 0) {
 
     if (typeof optionalText !== 'string') {
       inputEl.value = '';
+      inputEl.style.height = 'auto';
     }
 
     // Any real interaction should clear the seeded intro.
@@ -1811,6 +1981,8 @@ if (savedHist.length > 0) {
     }, 1500);
 
     let timeoutTimer = null;
+    let liveAccumulatedText = '';
+    let streamRenderRaf = null;
 
     try {
       // Fetch KB in background if not already cached (non-blocking)
@@ -1851,13 +2023,47 @@ if (savedHist.length > 0) {
       const contentType = (res.headers.get('content-type') || '').toLowerCase();
 
       let data;
+      let streamedLive = false;
+      let streamBodyEl = null;
+
+      function ensureStreamContainer() {
+        if (streamBodyEl) return streamBodyEl;
+        clearInterval(phraseInterval);
+        thinking.innerHTML = `
+          <div class="msg-stream-body is-streaming"></div>
+          <div class="msg-stream-footer">
+            <button type="button" class="stop-btn" aria-label="Stop generating">Stop</button>
+          </div>
+        `;
+        streamBodyEl = thinking.querySelector('.msg-stream-body');
+        const stopBtn = thinking.querySelector('.stop-btn');
+        if (stopBtn) {
+          stopBtn.addEventListener('click', () => {
+            if (currentController) {
+              streamAborted = true;
+              currentController.abort();
+            }
+          });
+        }
+        return streamBodyEl;
+      }
+
+      function scheduleStreamPaint() {
+        if (streamRenderRaf) return;
+        streamRenderRaf = requestAnimationFrame(() => {
+          streamRenderRaf = null;
+          const body = ensureStreamContainer();
+          const nearBottom = (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 140;
+          body.innerHTML = parseMarkdown(sanitizeAnswer(liveAccumulatedText));
+          if (nearBottom) scrollToBottom(false);
+        });
+      }
 
       if (contentType.includes('text/event-stream')) {
-        // ---- SSE streaming path ----
+        // ---- True live SSE streaming path ----
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buf = '';
-        let accumulatedText = '';
 
         // Helper to parse SSE events from the buffer
         function processSseBuffer() {
@@ -1869,12 +2075,16 @@ if (savedHist.length > 0) {
               try {
                 const parsed = JSON.parse(line.slice(6).trim());
                 if (parsed.type === 'chunk') {
-                  accumulatedText += parsed.text || '';
+                  const piece = parsed.text || '';
+                  if (piece) {
+                    liveAccumulatedText += piece;
+                    streamedLive = true;
+                    scheduleStreamPaint();
+                  }
                 } else if (parsed.type === 'done') {
                   data = parsed.data || {};
-                  // Ensure data.answer uses the polished version from the server
-                  if (!data.answer && accumulatedText) {
-                    data.answer = accumulatedText;
+                  if (!data.answer && liveAccumulatedText) {
+                    data.answer = liveAccumulatedText;
                   }
                 }
               } catch {}
@@ -1896,13 +2106,17 @@ if (savedHist.length > 0) {
           if (!data) processSseBuffer();
         } finally {
           clearTimeout(timeoutTimer);
+          if (streamRenderRaf) {
+            cancelAnimationFrame(streamRenderRaf);
+            streamRenderRaf = null;
+          }
           try { reader.releaseLock(); } catch {}
         }
 
-        if (!data && accumulatedText) {
-          let fallbackAnswer = sanitizeAnswer(accumulatedText);
+        if (!data && liveAccumulatedText) {
+          let fallbackAnswer = sanitizeAnswer(liveAccumulatedText);
           try {
-            const jsonFallback = JSON.parse(accumulatedText);
+            const jsonFallback = JSON.parse(liveAccumulatedText);
             if (jsonFallback && jsonFallback.answer) fallbackAnswer = jsonFallback.answer;
           } catch (_) {}
           data = { answer: fallbackAnswer };
@@ -1955,14 +2169,17 @@ if (savedHist.length > 0) {
       // Fallback to grounded KB synthesis if network or serverless function is unavailable
       if (!ans || ans.includes("I didn't get enough to answer that well") || ans.includes("Chat is not configured") || ans.includes("having trouble reaching")) {
         ans = synthesizeClientFallback(text);
+        streamedLive = false;
       }
 
+      const cleanAns = sanitizeAnswer(ans);
+
       // Log generated AI response paired with the user prompt (privacy-safe, capped at 1200 chars)
-      if (ans && typeof window.rsTrack === 'function') {
+      if (cleanAns && typeof window.rsTrack === 'function') {
         window.rsTrack('cli_response', {
           source: 'assistant',
           label: String(text || '').slice(0, 140),
-          response: String(ans).slice(0, 1200)
+          response: String(cleanAns).slice(0, 1200)
         });
       }
 
@@ -1980,15 +2197,23 @@ if (savedHist.length > 0) {
       lastInteraction = Date.now();
       idlePillsReset = false;
 
-      const html = parseMarkdown(sanitizeAnswer(ans));
+      const html = parseMarkdown(cleanAns);
       clearInterval(phraseInterval);
 
-      try {
-        await renderProgressive(thinking, html, ans);
-      } catch (e) {
-        console.warn('Portfolio Chat: Progressive rendering failed, falling back to instant render', e);
+      if (streamedLive) {
+        // Tokens already streamed live into the bubble; swap cleanly to the final polished HTML.
         thinking.innerHTML = html;
-        scrollToBottom(true);
+        if ((msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 140) {
+          scrollToBottom(false);
+        }
+      } else {
+        try {
+          await renderProgressive(thinking, html, cleanAns);
+        } catch (e) {
+          console.warn('Portfolio Chat: Progressive rendering failed, falling back to instant render', e);
+          thinking.innerHTML = html;
+          scrollToBottom(true);
+        }
       }
 
       // Action bar with 1-click Copy
@@ -2009,7 +2234,7 @@ if (savedHist.length > 0) {
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
           try {
-            await navigator.clipboard.writeText(ans);
+            await navigator.clipboard.writeText(cleanAns);
             copyBtn.classList.add('is-copied');
             if (copyLbl) copyLbl.textContent = 'Copied!';
             setTimeout(() => {
@@ -2078,12 +2303,21 @@ if (savedHist.length > 0) {
         } catch(e) {}
       }
 
-      state.history.push({ role:'assistant', content: ans });
+      state.history.push({ role:'assistant', content: cleanAns });
       saveHistory();
     } catch (e) {
       if (timeoutTimer) clearTimeout(timeoutTimer);
       if (e.name === 'AbortError') {
-        thinking.remove();
+        clearInterval(phraseInterval);
+        const partial = sanitizeAnswer(liveAccumulatedText || '');
+        if (partial) {
+          thinking.innerHTML = parseMarkdown(partial);
+          state.history.push({ role: 'assistant', content: partial });
+          saveHistory();
+          scrollToBottom(false);
+        } else {
+          thinking.remove();
+        }
       } else {
         clearInterval(phraseInterval);
         const fallbackAns = (function () {
@@ -2122,6 +2356,14 @@ if (savedHist.length > 0) {
     send();
   });
 
+  function autoResizeInput() {
+    if (!inputEl) return;
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 150) + 'px';
+  }
+
+  inputEl.addEventListener('input', autoResizeInput);
+
   inputEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -2143,6 +2385,7 @@ if (savedHist.length > 0) {
       // If it contains a bracketed placeholder, populate input and highlight it
       if (prompt.includes('[') && prompt.includes(']')) {
         inputEl.value = prompt;
+        autoResizeInput();
         inputEl.focus();
 
         // Select the bracketed text so the user can easily type over it

@@ -41,8 +41,8 @@ const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const RATE_LIMIT_MAX = 25; // max requests per window per client
 
-function cacheKey(message, intent, isFit, pageUrl = "", prevTurnContext = "") {
-  const str = `${String(message || "").trim().toLowerCase()}|${intent}|${isFit}|${String(pageUrl || "").toLowerCase()}|${String(prevTurnContext || "").slice(0, 120).toLowerCase()}`;
+function cacheKey(message, intent, isFit, pageUrl = "", prevTurnContext = "", answerStyle = "concise") {
+  const str = `${String(message || "").trim().toLowerCase()}|${intent}|${isFit}|${String(answerStyle || "concise").toLowerCase()}|${String(pageUrl || "").toLowerCase()}|${String(prevTurnContext || "").slice(0, 120).toLowerCase()}`;
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = ((hash << 5) - hash) + str.charCodeAt(i);
@@ -51,8 +51,8 @@ function cacheKey(message, intent, isFit, pageUrl = "", prevTurnContext = "") {
   return hash.toString();
 }
 
-function getCachedResponse(message, intent, isFit, pageUrl = "", prevTurnContext = "") {
-  const key = cacheKey(message, intent, isFit, pageUrl, prevTurnContext);
+function getCachedResponse(message, intent, isFit, pageUrl = "", prevTurnContext = "", answerStyle = "concise") {
+  const key = cacheKey(message, intent, isFit, pageUrl, prevTurnContext, answerStyle);
   const entry = RESPONSE_CACHE.get(key);
   if (!entry) return null;
   if (Date.now() - entry.timestamp > CACHE_TTL_MS) {
@@ -62,12 +62,12 @@ function getCachedResponse(message, intent, isFit, pageUrl = "", prevTurnContext
   return entry.output;
 }
 
-function setCachedResponse(message, intent, isFit, output, pageUrl = "", prevTurnContext = "") {
+function setCachedResponse(message, intent, isFit, output, pageUrl = "", prevTurnContext = "", answerStyle = "concise") {
   if (RESPONSE_CACHE.size >= 500) {
     const oldest = RESPONSE_CACHE.keys().next().value;
     if (oldest) RESPONSE_CACHE.delete(oldest);
   }
-  const key = cacheKey(message, intent, isFit, pageUrl, prevTurnContext);
+  const key = cacheKey(message, intent, isFit, pageUrl, prevTurnContext, answerStyle);
   RESPONSE_CACHE.set(key, { output, timestamp: Date.now() });
 }
 
@@ -183,11 +183,19 @@ function polishAnswerText(text = "") {
     [/\bspearheaded\b/gi, "led"]
   ];
   for (const [re, replacement] of bannedReplacements) {
-    s = s.replace(re, replacement);
+    s = s.replace(re, (match) => {
+      if (!replacement) return "";
+      return match[0] === match[0].toUpperCase() && match[0] !== match[0].toLowerCase()
+        ? replacement[0].toUpperCase() + replacement.slice(1)
+        : replacement;
+    });
   }
-  s = s.replace(/\s{2,}/g, " ");
-  s = s.replace(/\s+,/g, ",");
-  s = s.replace(/,\s*,/g, ",");
+  // Preserve paragraph breaks (\n\n) and bullet newlines while normalizing horizontal spaces
+  s = s.replace(/[ \t]{2,}/g, " ");
+  s = s.replace(/[ \t]+\n/g, "\n");
+  s = s.replace(/\n{3,}/g, "\n\n");
+  s = s.replace(/[ \t]+,/g, ",");
+  s = s.replace(/,[ \t]*,/g, ",");
   return s.trim();
 }
 
@@ -635,7 +643,8 @@ function getDeterministicAnswer(intent, kb) {
 function extractPastedJobDescription(text = "") {
   const s = String(text || "").trim();
   if (s.length < 350) return null;
-  if (extractFirstUrl(s)) return null;
+  // Allow pasted JDs even if they contain a company/apply URL inside a long multi-sentence paste
+  if (s.length < 500 && extractFirstUrl(s)) return null;
   const jdSignals =
     /\b(responsibilities|requirements|qualifications|what you'll do|what you will do|about the role|job description|must have|nice to have|years of experience|we are looking for|you will|role overview)\b/i;
   if (!jdSignals.test(s)) return null;
@@ -697,27 +706,37 @@ function caseIdFromPageUrl(kb, pageUrl = "") {
 
 function chooseCaseIdsFromText(kb, messagesArray, fallbackText, max = 2, pageUrl = "", intent = "general", isFit = false) {
   const picked = [];
-  // Always prioritize the case study page the visitor is actively viewing
   const pageCaseId = caseIdFromPageUrl(kb, pageUrl);
-  if (pageCaseId && !picked.includes(pageCaseId)) {
-    picked.push(pageCaseId);
-  }
   const recentUserText = Array.isArray(messagesArray)
-    ? messagesArray.filter(m => m.role === "user").map(m => m.content).join(" ")
+    ? messagesArray.filter(m => m.role === "user").slice(-3).map(m => m.content).join(" ")
     : fallbackText;
   const t = normalizeText(recentUserText).toLowerCase();
   const router = kb?.router || {};
   const map = router.keyword_to_case || router.keywordToCase || {};
+
+  // First check if the visitor explicitly asked about a specific case study by keyword
+  const keywordMatches = [];
   for (const [keyword, caseIds] of Object.entries(map)) {
     if (!keyword) continue;
     if (!t.includes(String(keyword).toLowerCase())) continue;
     const ids = Array.isArray(caseIds) ? caseIds : [caseIds];
     for (const id of ids) {
-      if (!id || picked.includes(id)) continue;
+      if (!id || keywordMatches.includes(id)) continue;
       if (isComingSoonCase(kb, id) && !userExplicitlyAskedForCase(kb, recentUserText, id)) continue;
-      picked.push(id);
-      if (picked.length >= max) return picked;
+      keywordMatches.push(id);
     }
+  }
+
+  // Prioritize active page on general/open queries; prioritize explicit user-mentioned cases when asking about a different project
+  if (pageCaseId && (intent === "general" || !keywordMatches.length || keywordMatches.includes(pageCaseId))) {
+    picked.push(pageCaseId);
+  }
+  for (const id of keywordMatches) {
+    if (!picked.includes(id)) picked.push(id);
+    if (picked.length >= max) return picked.slice(0, max);
+  }
+  if (pageCaseId && !picked.includes(pageCaseId)) {
+    picked.push(pageCaseId);
   }
   const fallback = router.fallback_case_order || router.fallbackCaseOrder || [];
   for (const id of fallback) {
@@ -857,7 +876,7 @@ function validateAnswerMetrics(answer = "", allowlist) {
   if (!allowlist || !allowlist.size) return answer;
   return String(answer).replace(/\*\*([^*]+)\*\*/g, (full, inner) => {
     if (!/\d/.test(inner)) return full;
-    if (/\b(interviews?|weeks?|users?|engineers?|rounds?|pm|designers?|years?|months?|days?|hours?|minutes?|seconds?|sessions?|platforms?|modules?|components?|tiers?|levels?|pillars?|columns?|categories|category|grids?|fortune\s*500|0-to-1|0\s+to\s+1|developers?|teams?|projects?|cases?|studies|steps?|phases?|workflows?|surfaces?|quarters?|rules?|tests?|tokens?|patterns?|views?|widgets?|accounts?|clients?|members?|leaders?|execs?|executives?|2x|2×|300ms|40kb|69\s+vitest|63\s+vitest)\b/i.test(inner)) {
+    if (/\b(interviews?|weeks?|users?|engineers?|rounds?|pm|designers?|years?|months?|days?|hours?|minutes?|seconds?|sessions?|platforms?|modules?|components?|tiers?|levels?|pillars?|columns?|categories|category|grids?|fortune\s*500|0-to-1|0\s+to\s+1|developers?|teams?|projects?|cases?|studies|steps?|phases?|workflows?|surfaces?|quarters?|rules?|tests?|tokens?|patterns?|views?|widgets?|accounts?|clients?|members?|leaders?|execs?|executives?|prospects?|sprints?|layers?|2x|2×|28s|300ms|800ms|40kb|42,?000|4\/5|5\/5|12-col|74\s+vitest|82\s+vitest|69\s+vitest|63\s+vitest)\b/i.test(inner)) {
       return full;
     }
     if (!/[%$+]/.test(inner) && /^\d+\s*-\s*[a-z]+/i.test(inner.trim())) {
@@ -1147,15 +1166,24 @@ function repairFitAnswer(answer, isFit, kb) {
   if (!isFit || !answer) return answer;
   let s = String(answer);
   s = s.replace(/^(Strengths|Proof|Mapping|Closing):\s*/gim, "");
-  s = s.replace(/^(\s*[-*•]\s+.+)(?<![.!?])$/gm, "$1.");
-  const lines = s.split('\n');
-  const bulletLines = lines.filter(l => /^\s*[-*•]\s+/.test(l));
-  if (bulletLines.length > 4) {
-    const nonBulletLines = lines.filter(l => !/^\s*[-*•]\s+/.test(l));
-    const keptBullets = bulletLines.slice(0, 4);
-    s = [...nonBulletLines, ...keptBullets].join('\n');
-  }
   return s.trim();
+}
+
+function extractPillsFooter(rawText = "") {
+  const s = String(rawText || "");
+  const match = s.match(/<!--\s*PILLS\s*:\s*(\[[\s\S]*?\])\s*-->/i);
+  if (!match) return { text: s.trim(), pills: [] };
+  let pills = [];
+  try {
+    const parsed = JSON.parse(match[1]);
+    if (Array.isArray(parsed)) {
+      pills = parsed.map(x => String(x || "").trim()).filter(Boolean).slice(0, 2);
+    }
+  } catch {}
+  return {
+    text: s.replace(match[0], "").trim(),
+    pills
+  };
 }
 
 function extractJsonFromText(text) {
@@ -1226,11 +1254,29 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
       }
     }
 
-    // If Gemini output direct prose or markdown (not JSON and not HTML error), use it directly
-    const rawTrimmed = String(text || "").trim();
+    // Primary streaming path: direct natural Markdown prose + optional <!--PILLS:[...]--> footer
+    const { text: strippedText, pills: footerPills } = extractPillsFooter(text);
+    const rawTrimmed = String(strippedText || "").trim();
     if (!rawTrimmed.startsWith("{") && !rawTrimmed.startsWith("<") && rawTrimmed.length > 15) {
-      const repairedAnswer = repairFitAnswer(rawTrimmed, isFit, kb);
-      return { answer: sanitize(polishAnswerText(repairedAnswer)), ...empty };
+      const repairedAnswer = sanitize(polishAnswerText(repairFitAnswer(rawTrimmed, isFit, kb)));
+      const inlineSources = [];
+      const linkRe = /\[[^\]]+\]\(([^)]+)\)/g;
+      let lm;
+      while ((lm = linkRe.exec(repairedAnswer)) !== null) {
+        if (lm[1]) inlineSources.push(lm[1]);
+      }
+      const queryUser = fallbackOptions?.lastUser || "";
+      const queryIntent = fallbackOptions?.intent || (queryUser ? detectIntent(queryUser) : "general");
+      const resolvedCases = reconcileContextCases(kb, pickedCases, pickedCases);
+      return {
+        answer: repairedAnswer,
+        suggested_pills: footerPills.length ? footerPills : defaultSuggestedPills(queryIntent, queryUser),
+        hire_intent: shouldShowHireIntent(queryIntent, queryUser, 1, isFit),
+        context_cases: resolvedCases,
+        sources: sanitizeSources(inlineSources.length ? inlineSources : resolvedCases.map(c => c.url)),
+        action_scroll_to: "",
+        action_highlight: ""
+      };
     }
 
     // Dynamic query-aware fallback synthesized from KB
@@ -1822,11 +1868,12 @@ function retrieveLocalKbChunks(kb, userText = "", matchCount = 4) {
   const all = buildAllKbChunks(kb);
   if (!all.length || !userText) return [];
   const stopWords = new Set(["what", "when", "where", "which", "who", "whom", "whose", "why", "how", "does", "did", "has", "have", "had", "ryan", "schmidt", "his", "him", "the", "and", "for", "with", "about", "from", "that", "this", "are", "was", "were", "can", "could", "would", "should", "tell", "more", "into", "over", "like"]);
+  const shortDomainTokens = new Set(["ai", "ux", "ui", "ia", "pm", "po", "qa", "bi", "hr", "av", "jd", "2x", "8%"]);
   const tokens = String(userText || "")
     .toLowerCase()
     .replace(/[^a-z0-9+%-\s]/g, " ")
     .split(/\s+/)
-    .filter(w => w.length >= 3 && !stopWords.has(w));
+    .filter(w => (w.length >= 3 || shortDomainTokens.has(w)) && !stopWords.has(w));
   if (!tokens.length) return [];
 
   const scored = [];
@@ -2112,24 +2159,29 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
 
   // Normalize conversation history so turns alternate cleanly between "user" and "model"
   const contents = [];
+  // Keep CURRENT PAGE CONTEXT in systemInstruction instead of polluting the user's message turn
+  if (options.pageContext && (options.pageContext.title || options.pageContext.description || options.pageContext.url)) {
+    const pParts = [
+      options.pageContext.title ? `Title: ${options.pageContext.title}` : "",
+      options.pageContext.description ? `Description: ${options.pageContext.description}` : "",
+      options.pageContext.url ? `URL: ${options.pageContext.url}` : ""
+    ].filter(Boolean).join(" | ");
+    if (pParts) {
+      systemContextBlocks.push(`### CURRENT PAGE CONTEXT\n${normalizeText(pParts)}`);
+    }
+  }
+
   for (const m of (messages || [])) {
     const role = m.role === "assistant" ? "model" : "user";
     const text = String(m.content || "").trim();
     if (!text) continue;
-    let turnText = text;
-    if (role === "model" && !text.startsWith("{")) {
-      turnText = JSON.stringify({
-        answer: text,
-        suggested_pills: [],
-        hire_intent: false
-      });
-    }
+    // Pass natural markdown conversation history directly (no artificial JSON wrapping)
     if (contents.length > 0 && contents[contents.length - 1].role === role) {
-      contents[contents.length - 1].parts[0].text += `\n\n${turnText}`;
+      contents[contents.length - 1].parts[0].text += `\n\n${text}`;
     } else {
       contents.push({
         role,
-        parts: [{ text: turnText }]
+        parts: [{ text }]
       });
     }
   }
@@ -2142,33 +2194,13 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
 
   const isDetailed = String(answerStyle || "").toLowerCase() === "detailed";
   const maxOutputTokens = useFitModel ? 2600 : (isDetailed ? 2800 : 2400);
-  const temperature = useFitModel ? 0.35 : (isDetailed ? 0.35 : 0.3);
+  const temperature = (useFitModel || isDetailed) ? 0.68 : 0.62;
 
-  const body = {
-    systemInstruction: {
-      parts: [{ text: systemContextBlocks.join("\n\n") }]
-    },
-    contents,
-    generationConfig: {
-      temperature,
-      topP: 0.9,
-      topK: 32,
-      maxOutputTokens,
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: "OBJECT",
-        properties: {
-          answer: { type: "STRING", description: "The warm, natural, human-sounding response to the user, strictly following voice rules." },
-          suggested_pills: { type: "ARRAY", items: { type: "STRING" }, description: "2 short, natural follow-up questions the user might want to ask next." },
-          hire_intent: { type: "BOOLEAN", description: "Set to true ONLY if the user is asking about contacting Ryan, availability, or scheduling." },
-          context_cases: { type: "ARRAY", items: { type: "STRING" }, description: "IDs or titles of up to 2 case studies mentioned (e.g. 'case-dashboard', 'case-member-portal')." },
-          sources: { type: "ARRAY", items: { type: "STRING" }, description: "Canonical URLs to the case studies referenced." },
-          action_scroll_to: { type: "STRING", description: "Optional section ID to scroll to on the current page." },
-          action_highlight: { type: "STRING", description: "Optional CSS selector to highlight on the current page." }
-        },
-        required: ["answer", "suggested_pills", "hire_intent"]
-      }
-    }
+  const baseGenConfig = {
+    temperature,
+    topP: 0.92,
+    topK: 40,
+    maxOutputTokens
   };
 
   // Build ordered list of models to try
@@ -2185,8 +2217,24 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
       ? `${endpointBase}:streamGenerateContent?alt=sse&key=${encodeURIComponent(GEMINI_API_KEY)}`
       : `${endpointBase}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
+    const generationConfig = { ...baseGenConfig };
+    // Disable/cap internal thinking budget on Gemini 2.5 models for instant TTFT
+    if (/^gemini-2\.5/.test(model)) {
+      generationConfig.thinkingConfig = {
+        thinkingBudget: useFitModel ? 256 : 0
+      };
+    }
+
+    const body = {
+      systemInstruction: {
+        parts: [{ text: systemContextBlocks.join("\n\n") }]
+      },
+      contents,
+      generationConfig
+    };
+
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const resp = await fetch(endpoint, {
         signal: controller.signal,
@@ -2199,17 +2247,41 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
       if (resp.ok) {
         const fallbackOptions = { intent, lastUser: lastUserMsg };
         if (streamChunk) {
-          const fullText = await readGeminiStream(resp, null);
-          const result = parseGeminiOutput(fullText, pickedCases, kb, isFit, fallbackOptions);
-          if (typeof result.answer === "string" && result.answer.trim().startsWith("{") && result.answer.includes('"answer"')) {
-            const extracted = safeExtractAnswer(fullText);
-            if (extracted) {
-              result.answer = extracted;
+          // True token-by-token live SSE streaming: forward deltas immediately, holding back only a trailing <!--PILLS:...--> tag
+          let emittedLen = 0;
+          let rawAccum = "";
+          let hitFooter = false;
+          const liveFilter = (delta) => {
+            if (!delta || hitFooter) return;
+            rawAccum += delta;
+            const commentIdx = rawAccum.indexOf("<!--");
+            if (commentIdx !== -1) {
+              const safeChunk = rawAccum.slice(emittedLen, commentIdx);
+              if (safeChunk) streamChunk(safeChunk);
+              emittedLen = commentIdx;
+              hitFooter = true;
+              return;
             }
+            // Hold back up to 3 trailing chars if they could be the start of "<!--"
+            let safeEnd = rawAccum.length;
+            for (let k = 1; k <= 3 && k <= rawAccum.length; k++) {
+              if ("<!--".startsWith(rawAccum.slice(-k))) {
+                safeEnd = rawAccum.length - k;
+                break;
+              }
+            }
+            if (safeEnd > emittedLen) {
+              streamChunk(rawAccum.slice(emittedLen, safeEnd));
+              emittedLen = safeEnd;
+            }
+          };
+
+          const fullText = await readGeminiStream(resp, liveFilter);
+          // Flush any held trailing characters if no <!-- footer appeared
+          if (!hitFooter && rawAccum.length > emittedLen) {
+            streamChunk(rawAccum.slice(emittedLen));
           }
-          if (result.answer) {
-            streamChunk(result.answer);
-          }
+          const result = parseGeminiOutput(fullText, pickedCases, kb, isFit, fallbackOptions);
           return result;
         }
 
@@ -2221,12 +2293,6 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
           : (candidate?.parts?.[0]?.text || "");
 
         const result = parseGeminiOutput(textRaw, pickedCases, kb, isFit, fallbackOptions);
-        if (typeof result.answer === "string" && result.answer.trim().startsWith("{") && result.answer.includes('"answer"')) {
-          const extracted = safeExtractAnswer(textRaw);
-          if (extracted) {
-            result.answer = extracted;
-          }
-        }
         return result;
       }
 
@@ -2346,11 +2412,10 @@ CORE PHILOSOPHY & POSITIONING
 - Building designs in code as well as Figma is the modern standard for product design. Ryan bridges system architecture in Figma with production HTML, CSS, JavaScript, and React in code.
 - Target roles: Senior Product Designer, Lead Product Designer, Staff Product Designer, and UX Engineer. He is also open to Associate or Mid-level Product Management roles, grounded in his experience authoring PRDs and prompt specs and shaping roadmap priorities at i4cp, partnering with PMs on discovery and delivery across five Cloud modules at D-Tools, and validating product requirements early with coded Cursor prototypes.
 
-LENGTH & SUBSTANCE
-- For simple greetings (e.g. "Hello", "Hi", "Hey there"), reply warmly and conversationally in 1-2 sentences, inviting them to explore Ryan's case studies, UX engineering background, or role fit.
-- For general questions (including out-of-KB or off-topic questions), deliver 2 to 4 natural, well-paced sentences (roughly 55-110 words) that feel effortless to read and leave the visitor with clear proof points.
-- For deep questions, case breakdowns, or fit-for-company queries: start with one clear takeaway sentence, followed by 3-4 flowing bullets.
-- Detailed mode: up to ~200 words.
+MULTI-TURN CONTINUITY & ADAPTIVE DEPTH
+- Read the entire conversation history carefully. Never re-introduce Ryan or repeat headline metrics/case summaries you already shared earlier in the thread; build directly on the user's latest question.
+- Match depth naturally to what the visitor asked: 1-2 crisp sentences for quick factual questions or greetings; relaxed conversational prose for design craft, process, or personal topics; structured bullets or short headings when breaking down a full job description, comparing projects, or walking through multi-step tradeoffs.
+- Use natural paragraph breaks (blank lines) so longer answers breathe and scan effortlessly.
 
 PRIVACY
 - Allowed: public career details, hobbies, interests, city/state (Austin, TX).
@@ -2361,7 +2426,6 @@ CTA RULES
 - Primary CTA: https://www.linkedin.com/in/ryanschmidt1989/
 - Surface CTA only at natural moments (strong fit answer, 2+ substantive turns, contact/availability questions, high-intent phrasing).
 - Do NOT append CTA to every reply.
-- Set hire_intent: true ONLY on contact/availability/scheduling questions.
 
 BYTEMARK RULE
 - Do NOT mention Bytemark unless visitor explicitly asks about Bytemark, transit ticketing, mobile ticketing, Swiftly, or earlier work history.
@@ -2369,27 +2433,13 @@ BYTEMARK RULE
 FIT ANSWERS
 - Start with one strong takeaway sentence.
 - Then 3-4 flowing bullets covering strengths, concrete proof points, and role/company mapping.
-- Integrate the closing naturally into the last bullet.
 - NEVER prefix bullets with "Strengths:", "Proof:", "Mapping:", "Closing:".
-- Each bullet ends with a period.
 
 OUTPUT FORMAT (REQUIRED)
-Return ONLY valid JSON with these fields:
-{
-  "answer": "...",
-  "suggested_pills": ["...", "..."],
-  "hire_intent": false,
-  "context_cases": ["case-member-portal", "case-dashboard"],
-  "sources": ["/pages/member-portal-overhaul.html"],
-  "action_scroll_to": "",
-  "action_highlight": ""
-}
-
-Field rules:
-- answer: Markdown bolding (**text**) for emphasis. Inline links [Text](url). Never markdown headers. Never section labels.
-- suggested_pills: Exactly 2 specific, natural follow-up questions that invite the visitor deeper into Ryan's work.
-- context_cases: Up to 2 case study IDs or titles cited.
-- sources: Up to 3 canonical URLs cited.
+Reply directly in clean, natural Markdown (NOT JSON).
+- Use **bold** sparingly for genuine emphasis and inline links like [Custom Dashboards & AI Reporting](/pages/dashboard.html).
+- At the very end of your reply, on its own final line, append exactly 2 short, specific follow-up prompts inside an HTML comment:
+<!--PILLS: ["First natural follow-up?", "Second natural follow-up?"]-->
 `;
 
 // -----------------------------------------------------------------------------
@@ -2560,7 +2610,8 @@ export default async function handler(req, res) {
         });
       }
 
-      if (!externalJd && !fitQuestionHasContext(lastUser)) {
+      const recentUserWindow = messages.filter(m => m.role === "user").slice(-3).map(m => m.content).join(" ");
+      if (!externalJd && !fitQuestionHasContext(recentUserWindow)) {
         const askForRole = "I'd love to map Ryan's background to your team: if you share the company name, role title, or paste the job description, I can tailor the breakdown to your exact stack. Broadly, Ryan is strongest in **Senior, Lead, or Staff Product Designer** and **UX Engineer** roles involving complex B2B workflows, AI product experiences, and design systems, and he is also open to **Associate or Mid-level Product Management** roles grounded in authoring PRDs/prompt specs and roadmap prioritization at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements with coded Cursor prototypes. Shipped outcomes include **+500% AI sessions at i4cp** and **92% engineer adoption** on his **100+ component design system at D-Tools**.";
         return sendChatResponse(res, wantsStream, {
           answer: askForRole,
@@ -2571,13 +2622,14 @@ export default async function handler(req, res) {
           hire_intent: false,
           context_cases: [
             { title: "i4cp Member Portal Overhaul", url: "/pages/member-portal-overhaul.html" },
-            { title: "AI-Powered Dashboards (D-Tools)", url: "/pages/dashboard.html" }
+            { title: "Custom Dashboards & AI Reporting", url: "/pages/dashboard.html" }
           ],
           sources: []
         });
       }
     }
 
+    const recentUserQuery = messages.filter(m => m.role === "user").slice(-2).map(m => m.content).join(" ");
     const shouldWebSearch =
       isFit ||
       intent === "role_fit" ||
@@ -2586,25 +2638,13 @@ export default async function handler(req, res) {
 
     const [webSnippets, retrievedChunks] = await Promise.all([
       shouldWebSearch ? maybeSearchCompanyFit(lastUser) : Promise.resolve(null),
-      retrieveKbChunks(lastUser, { matchCount: 6, similarityThreshold: 0.68 }, kb).catch((e) => {
+      retrieveKbChunks(recentUserQuery || lastUser, { matchCount: 6, similarityThreshold: 0.68 }, kb).catch((e) => {
         console.warn(`Retrieval error: ${e?.message || "unknown"}`);
         return [];
       })
     ]);
 
     const augmentedMessages = Array.isArray(messages) ? [...messages] : [];
-    if (pageContext && (pageContext.title || pageContext.description || pageContext.url)) {
-      const parts = [
-        pageContext.title ? `Title: ${pageContext.title}` : "",
-        pageContext.description ? `Description: ${pageContext.description}` : "",
-        pageContext.url ? `URL: ${pageContext.url}` : ""
-      ].filter(Boolean).join(" | ");
-      augmentedMessages.push({
-        role: "user",
-        content: `Page context: ${normalizeText(parts)}`
-      });
-    }
-
     if (externalJd?.excerpt) {
       const sourceLine = externalJd.url
         ? `SOURCE: ${externalJd.url}`
@@ -2621,8 +2661,10 @@ export default async function handler(req, res) {
     let streamOpened = false;
     const pageUrl = pageContext?.url || "";
     const prevAssistantMsg = [...messages].slice(0, -1).reverse().find(m => m.role === "assistant")?.content || "";
+    const isMultiTurn = messages.filter(m => m.role === "user").length > 1;
     const baseOptions = {
       pageUrl,
+      pageContext,
       sectionContext,
       useFitModel: isFit,
       lastUserOverride: lastUser
@@ -2641,15 +2683,16 @@ export default async function handler(req, res) {
       });
     };
 
-    const cached = getCachedResponse(lastUser, intent, isFit, pageUrl, prevAssistantMsg);
+    const cached = isMultiTurn ? null : getCachedResponse(lastUser, intent, isFit, pageUrl, prevAssistantMsg, answerStyle);
     if (cached) {
       modelOutput = cached;
     } else {
       if (wantsStream) {
         res.writeHead(200, {
           "Content-Type": "text/event-stream",
-          "Cache-Control": "no-cache",
-          "Connection": "keep-alive"
+          "Cache-Control": "no-cache, no-transform",
+          "Connection": "keep-alive",
+          "X-Accel-Buffering": "no"
         });
         streamOpened = true;
 
@@ -2681,8 +2724,8 @@ export default async function handler(req, res) {
       }
     }
 
-    if (!usedFallback && modelOutput && !cached && !modelOutput.isFallback) {
-      setCachedResponse(lastUser, intent, isFit, modelOutput, pageUrl, prevAssistantMsg);
+    if (!isMultiTurn && !usedFallback && modelOutput && !cached && !modelOutput.isFallback) {
+      setCachedResponse(lastUser, intent, isFit, modelOutput, pageUrl, prevAssistantMsg, answerStyle);
     }
 
     const metricAllowlist = buildMetricAllowlist(kb);

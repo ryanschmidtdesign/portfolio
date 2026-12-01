@@ -306,9 +306,14 @@
         "dates": "2025"
       },
       {
-        "degree": "UX Academy Certification",
+        "degree": "Design Systems Certification",
+        "school": "Memorisely",
+        "dates": "2022"
+      },
+      {
+        "degree": "UX/UI Design Certification (UX Academy)",
         "school": "Designlab",
-        "dates": "2020"
+        "dates": "2019–2020"
       }
     ],
     "skills_primary": [
@@ -461,11 +466,10 @@
         "No mature design system",
         "Executive push for AI vs User need for trust"
       ],
-      "role": "Senior Product Designer (Design Lead alongside PM and delivery triad)",
+      "role": "Product Design Lead (with 1 PM and 4 full-stack engineers)",
       "team": [
         "PM",
-        "DS/Analytics",
-        "Eng"
+        "4 Full-Stack Engineers"
       ],
       "timeline": "5 months",
       "methods": [
@@ -474,16 +478,16 @@
         "Usability tests"
       ],
       "components": [
-        "Tiles",
-        "Alerts",
-        "Drill-down panels"
+        "12-column widget grid (Small 3-col, Medium 6-col, Large 12-col)",
+        "Role-permission progressive disclosure",
+        "Widget-JSON-scoped AI executive report"
       ],
-      "summary_short": "Turned an ignored dashboard feature into the main way teams track their work, driving 71% multi-dashboard adoption.",
+      "summary_short": "Turned an ignored dashboard feature into a daily morning workspace with 12-column role-based widgets and grounded AI reporting, driving 71% multi-dashboard adoption and +64% sustained views.",
       "outcomes": [
         {
           "metric": "**Multi-dashboard adoption**",
           "value": "**71%**",
-          "note": "Active accounts maintaining multiple custom dashboards"
+          "note": "Active integrator accounts creating and maintaining multiple custom dashboards at 30 days post-launch"
         },
         {
           "metric": "**Sustained dashboard views**",
@@ -496,52 +500,52 @@
           "note": "Average rules per card"
         }
       ],
-      "impact_narrative": "Drove 71% multi-dashboard adoption and a +64% rise in sustained weekly views across consecutive quarters, transforming static reporting into daily habit and establishing a trusted foundation for AI features.",
+      "impact_narrative": "Measured at 30 days post-launch, 71% of active integrator accounts created and maintained multiple custom dashboards, and weekly views rose 64% across consecutive quarters. Charts peaked 6:45–8:15 AM for crew routing while AI reports surged at month-end and quarter-close, also giving Sales a concrete story to lead enterprise demos.",
       "sections": [
         {
           "id": "problem",
           "heading": "Problem",
-          "summary": "Teams ignored default dashboards, relying on ad-hoc report requests and spreadsheet exports instead of self-serve reporting."
+          "summary": "Because one static dashboard tried to serve owners, ops managers, and sales reps, managers defaulted to exporting raw tables into spreadsheets every week."
         },
         {
           "id": "research",
           "heading": "Research & Insights",
-          "summary": "10 user interviews showed users skipped dashboards and went straight to exports. They wanted familiar KPIs as quick-scan, role-based views. Sales needed demo-ready dashboards immediately."
+          "summary": "10 interviews (6 power users + 4 internal stakeholders) revealed that 3 static department layouts broke down between 10-person residential shops and 50+ person commercial firms, and integrators froze at a blank chat box at 7:00 AM."
         },
         {
           "id": "design-approach",
           "heading": "Design Approach & Decisions",
-          "summary": "Scoped MVP to a 12-column widget grid and role-based templates. Limited AI to verifiable dashboard metrics after testing showed low trust in black-box outputs."
+          "summary": "Built a responsive 12-column widget grid (Small 3-col, Medium 6-col, Large 12-col) and scoped AI strictly to structured JSON from active on-screen widgets so it could connect cross-card trends verifiably next to source charts."
         },
         {
           "id": "defining-decision",
           "heading": "Defining Decision: Dashboards Before AI",
-          "summary": "Pushed back on AI-first based on interviews. Users needed familiar KPIs for orientation before exploring AI insights. Hybrid model: dashboards as foundation, AI layered for summarization."
+          "summary": "Pushed back on leadership's AI-chatbot-first pitch using usability tests showing operators need deterministic visual scanning at 7:00 AM, positioning AI as an on-demand executive report writer for month-end reviews."
         },
         {
           "id": "execution",
-          "heading": "Execution & System Design",
-          "summary": "Built a modular widget system with drag-and-drop customization, multi-dashboard management, and query-based report generation."
+          "heading": "Execution Constraints: Role Permissions & Progressive Disclosure",
+          "summary": "Omitted restricted financial widgets and historical trend customization cleanly for non-privileged roles (Operations, Sales Rep) so the 12-column grid reflowed with zero blank gaps and restricted margin figures stayed out of AI report JSON."
         },
         {
           "id": "prototyping",
           "heading": "Prototyping & Validation",
-          "summary": "Usability tests validated template selection, customization flows, and AI report generation with real KPI data."
+          "summary": "Power users rejected early wireframes until compact Small stat cards and drag-and-drop reordering were added. In follow-up validation with 5 users, 4/5 said role templates matched their week and 5/5 customized and saved a dashboard unprompted."
         },
         {
           "id": "impact",
           "heading": "Impact",
-          "summary": "71% multi-dashboard adoption and +64% sustained dashboard views across consecutive quarters. Teams shifted toward self-serve reporting."
+          "summary": "71% multi-dashboard adoption at 30 days, +64% sustained weekly views, 2.4 custom filters per card, 6:45–8:15 AM chart peaks vs. month-end AI surges, and Sales led enterprise demos with the AI report."
         },
         {
           "id": "lessons",
           "heading": "Lessons",
-          "summary": "AI amplifies structured workflows rather than replacing them. Familiar visual scanning builds trust before automated generation."
+          "summary": "Under morning time pressure, deterministic visual scanning beats open-ended prompting every time; AI earns trust when it steps in later to summarize verified numbers for stakeholder reviews."
         },
         {
           "id": "next-steps",
           "heading": "Next Steps",
-          "summary": "Expand customizable widget library, introduce collaborative dashboard sharing, and surface predictive alerts."
+          "summary": "Scoped automated scheduled email digests and margin-threshold alerts so owners could receive month-end summary briefs without logging in."
         }
       ]
     },
@@ -569,19 +573,19 @@
       "audience": "Ops managers overseeing stock across locations",
       "problem": "Customers managed inventory in external spreadsheets, causing tracking errors and blocking enterprise sales deals.",
       "proof_points": [
-        "Designed a unified inventory model across purchasing, projects, and locations. Prioritized data accuracy over complex automation for the MVP.",
-        "Fought for a dual-track UX: Quantity-first by default for smaller teams, but included a detailed power-user layer for asset-level tracking.",
-        "Unblocked larger enterprise clients who required asset-level tracking before purchasing.",
-        "Compromised with engineering to ship a manual \"refresh/sync\" button instead of websockets to get the feature out and capture revenue faster."
+        "Designed a unified 0-to-1 inventory ledger across purchasing, receiving, warehouse bins, service vans, and active job schedules with 3 sequential lifecycle stages (On Order, Available, Allocated) plus an independent Threshold Warning.",
+        "Designed a dual-track receiving flow using desktop intake terminals and USB/Bluetooth wedge barcode scanners: fast quantity stepper by default for residential bulk parts, optional serial-capture drawer for commercial high-value gear (deferring mobile camera scanning post-MVP).",
+        "Cut median dock receiving time from over 4 minutes to 28 seconds across 3 prototype rounds and unblocked 5 frozen enterprise prospects.",
+        "Partnered with the lead engineer to hit a 12-week Q4 deadline by updating the UI immediately for the active user, polling in the background instead of building websockets, and adding a conflict dialog with a 1-click PO request."
       ],
       "constraints": [
-        "Engineering timeline prevented real-time websockets",
-        "Conflicting needs of small vs enterprise users"
+        "12-week Q4 deadline prevented persistent websocket infrastructure on spotty warehouse Wi-Fi",
+        "Conflicting needs of fast residential bulk receiving vs. commercial serialized compliance audits"
       ],
-      "role": "Product Designer (Design Lead in squad of 3)",
+      "role": "Product Design Lead in team of 3 (with PM and lead engineer)",
       "team": [
         "PM",
-        "3 Engineers"
+        "Lead Engineer"
       ],
       "timeline": "12 weeks (MVP)",
       "methods": [
@@ -590,31 +594,26 @@
         "Clickable prototypes"
       ],
       "components": [
-        "Table view",
-        "Filters",
-        "Status chips"
+        "Connected inventory ledger",
+        "Dual-track receiving flow",
+        "Partially Received backorder & automation controls"
       ],
-      "summary_short": "Connected purchasing, receiving, and stock tracking in one workflow, contributing to an 8% increase in recurring revenue and 8% YoY adoption growth.",
+      "summary_short": "Connected purchasing, receiving, and stock tracking in one 0-to-1 ledger, unblocking 5 enterprise prospects and contributing to an 8% lift in platform ARR and 8% YoY adoption growth.",
       "outcomes": [
         {
           "metric": "**Platform ARR**",
           "value": "**+8%**",
-          "note": "Platform ARR lift contributing to enterprise deal closes"
-        },
-        {
-          "metric": "**Recurring Revenue**",
-          "value": "**+8%**",
-          "note": "Company-wide MRR increase over the following year"
+          "note": "Contributed to an 8% platform ARR lift and unblocked enterprise pilot deals"
         },
         {
           "metric": "**Dock Check-In**",
           "value": "**28s**",
-          "note": "Median dock receiving time for shipments"
+          "note": "Cut median dock receiving time from over 4 minutes to 28 seconds"
         },
         {
           "metric": "**Time Saved**",
           "value": "**10–15h**",
-          "note": "Saved weekly per operations lead"
+          "note": "Saved weekly per operations lead previously reconciling spreadsheets"
         },
         {
           "metric": "**YoY Adoption**",
@@ -622,37 +621,37 @@
           "note": "Year-over-year adoption lift across active accounts"
         }
       ],
-      "impact_narrative": "The release removed a recurring blocker in enterprise sales conversations and contributed to an 8% increase in company-wide MRR over the following year.",
+      "impact_narrative": "The release contributed to an 8% lift in platform ARR and 8% YoY adoption growth, saved ops leads 10–15 hours per week, and helped one pilot contractor uncover over $42,000 in untracked equipment sitting on overflow racks.",
       "sections": [
         {
           "id": "problem",
           "heading": "Problem",
-          "summary": "Teams spent 2 to 3 hours per day reconciling spreadsheets with 15 to 20% error rates. Enterprise prospects expected integrated inventory before signing."
+          "summary": "Teams spent 2 to 3 hours per day reconciling spreadsheets (one power user maintained a 14-tab master sheet) with 15 to 20% count errors, while 5 large enterprise prospects stayed frozen until post-PO staging visibility shipped."
         },
         {
           "id": "research",
           "heading": "Research & Insights",
-          "summary": "6 user interviews revealed small teams needed quantity confidence while larger teams needed asset-level traceability. Integrated inventory was table stakes in enterprise deals."
+          "summary": "6 operations lead interviews revealed a sharp workflow split: residential shops needed 10-second bulk check-ins while commercial contractors needed serial numbers tied to warranties."
         },
         {
           "id": "system-model",
           "heading": "System Model & Tradeoffs",
-          "summary": "Designed a connected ledger tying purchase orders, stock counts, and project schedules in real time, balancing quick-receipt workflows with serialized asset tracking."
+          "summary": "Modeled 3 lifecycle stages (On Order, Available, Allocated) plus Threshold Warning, reused D-Tools components to save 2 sprints for partial shipments ('Partially Received') and backorders, and used immediate local UI updates + background polling + conflict dialogs instead of websockets."
         },
         {
           "id": "validation",
           "heading": "Validation",
-          "summary": "Three rounds of high-fidelity prototype testing validated receiving flows, stock alerts, and multi-location transfers across both small and enterprise AV integrators."
+          "summary": "Round 1 forced serial scans on every item and took 4+ minutes for an 8-item delivery; separating bulk items from serialized gear by Round 3 cut median receiving time to 28 seconds."
         },
         {
           "id": "impact",
           "heading": "Impact",
-          "summary": "93% mobile scanning adoption, zero lost equipment reports in Q4, and contributed to +8% company-wide recurring revenue growth."
+          "summary": "Contributed to +8% platform ARR and +8% YoY adoption, recovered 10–15 hours/week per ops lead, and uncovered $42,000 in 'missing' overflow-rack gear during pilot rollout."
         },
         {
           "id": "lessons",
           "heading": "Lessons",
-          "summary": "Designing for dual scales requires progressive disclosure: keep primary actions rapid for high-velocity teams while exposing granular controls for enterprise audits."
+          "summary": "In warehouse software, trust is binary: every count must explain its history. Mobile camera barcode scanning and auto-reorder POs were intentionally held back post-MVP until baseline counts were rock-solid."
         }
       ]
     },
@@ -740,17 +739,17 @@
         {
           "id": "key-decisions",
           "heading": "Key Decisions & Tradeoffs",
-          "summary": "Started in code instead of Figma, established strict design tokens and rules, and avoided heavyweight JS frameworks for pure web standards."
+          "summary": "Started in code instead of Figma, split CSS into 6 explicit layers (tokens, base, layout, components, pages, utilities), and cut dark mode and a retro Windows 95 theme because maintaining 3 palettes tripled token upkeep."
         },
         {
           "id": "implementation-highlights",
           "heading": "Implementation Highlights",
-          "summary": "Custom case study system, reusable layouts, integrated AI chat widget, and SEO/metadata structure built into templates."
+          "summary": "Custom case study system, reusable layouts, integrated AI chat widget, and hand-refined editorial components where AI output fell short."
         },
         {
           "id": "assistant-architecture",
           "heading": "Making the AI Assistant Useful",
-          "summary": "Migrated from 40KB monolithic JSON payload to in-memory chunked KB retrieval and streaming Gemini generation with 74 Vitest tests."
+          "summary": "Migrated from a 40KB monolithic JSON payload to in-memory chunked KB retrieval and streaming Gemini generation backed by 74 chat guardrail Vitest tests (82 total across the repo)."
         },
         {
           "id": "impact",
@@ -1620,7 +1619,7 @@
     {
       "intent": "ux_engineer_proof",
       "prompt": "What proof is there that Ryan can work as a UX Engineer?",
-      "answer": "The strongest proof is that Ryan already works at the design-engineering seam: coded prototypes, HTML/CSS/JS/React fundamentals, and daily AI-assisted building with Cursor and Claude. The AI-Coding my Portfolio case is probably the best first read. Want the case link?"
+      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Cursor and Claude Code daily to validate interactions in real browsers. The [Building My Portfolio in Code](/pages/ai-coding-portfolio.html) case study walks through his 6-layer CSS architecture and 74 automated Vitest tests for the Gemini assistant."
     },
     {
       "intent": "risk_or_gap",
@@ -1630,47 +1629,47 @@
     {
       "intent": "about_hobbies",
       "prompt": "What are Ryan's hobbies?",
-      "answer": "Guitar, hockey, and chasing a toddler around the park. Want the longer answer, or is that enough to confirm he's a real human?"
+      "answer": "Outside work in Austin, most of Ryan's time revolves around his toddler son (parks, swimming, and 'It's pizza time!'), his wife, and their two cats, Pickles and Pesto. He also captains a beer-league ice hockey team twice a week, tries to learn guitar solos above his skill level, and cooks recipes from their travels."
     },
     {
       "intent": "about_short",
       "prompt": "Give me a 3-sentence bio of Ryan.",
-      "answer": "Ryan Schmidt is a Senior Product Designer at i4cp focused on research-heavy IA, design systems, and AI-augmented product UX. He works at the seam of design and engineering, prototyping in code and partnering tightly with engineers. Recent wins include **+500% AI feature activation** from the i4cp member portal overhaul and **92% engineer adoption** on a 100+ component design system. Want a longer version or a tailored fit for a specific role?"
+      "answer": "Ryan Schmidt is a Senior Product Designer at i4cp focused on research-heavy information architecture, design systems, and AI-augmented product UX. He bridges design and engineering by prototyping in real HTML, CSS, and JavaScript alongside developers. Recent wins include **+500% Ahri AI sessions** from the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) and **92% engineer adoption** on a 100+ component design system at D-Tools."
     },
     {
       "intent": "company_fit",
       "prompt": "Why would Ryan be a good fit at Acme Analytics?",
-      "answer": "Short version: Ryan makes complex products feel coherent and fast to use, which is the job at an analytics company. Long version is a few proof points and a mapping to your stack. Want me to go deeper?"
+      "answer": "Ryan's strongest fit at an analytics product is turning dense operational data into calm, scannable daily workflows.\n- **AI on verifiable data:** On [Custom Dashboards & AI Reporting](/pages/dashboard.html), he scoped LLM briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**.\n- **Research-led IA:** On the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html), he replaced org-chart navigation with a 4-tier progressive disclosure system that lifted Ahri sessions **+500%**.\n- **Design-to-code execution:** [Building My Portfolio in Code](/pages/ai-coding-portfolio.html) shows he ships tokenized front-end systems and tested AI tooling directly in the browser."
     },
     {
       "intent": "company_fit_expanded",
       "prompt": "Yes, go deeper on Acme Analytics.",
-      "answer": "Ryan's strongest fit at an analytics product is making the right thing scannable and the next action obvious.\n- **Research-led IA** that untangles navigation and taxonomy so people find answers fast.\n- **Design-to-code execution**: https://ryanschmidt.design/pages/ai-coding-portfolio shows he can ship custom front-end work with AI-augmented workflows.\n- **AI on verifiable data**: https://ryanschmidt.design/pages/dashboard drove **71%** multi-dashboard adoption and a **+64%** sustained view increase by layering AI on familiar KPIs, not replacing them.\n- **Mapping**: for Acme, that probably looks like clearer 'what matters now' views, predictable filtering, and fewer one-off patterns. If that lines up, https://www.linkedin.com/in/ryanschmidt1989/ is the fastest way to start a real conversation."
+      "answer": "For an analytics team like Acme, Ryan's biggest lever is pairing role-based progressive disclosure with verifiable AI.\n- **Role-scoped layouts:** At D-Tools, he built a 12-column widget grid that omitted restricted financial cards cleanly without blank gaps and kept restricted margin data out of AI summaries.\n- **Testing before engineering:** He validates keyboard flows, density, and responsive breakpoints in code first, cutting staging back-and-forth with engineers.\n- **Enterprise trust:** Across both [Custom Dashboards](/pages/dashboard.html) and [Inventory](/pages/inventory.html), he earned adoption by keeping raw underlying numbers visible right beside automated summaries."
     },
     {
       "intent": "ux_engineer_fit",
       "prompt": "Is Ryan a fit for a UX Engineer role?",
-      "answer": "Yes, this is the role he's most actively targeting. He codes (HTML, CSS, JS, React fundamentals), prototypes in the browser, and uses Cursor and Claude daily to compress design cycles. Want the longer story on how he works with engineers?"
+      "answer": "Yes, UX Engineer is one of his primary targets. He writes semantic HTML, modular CSS token systems, and JavaScript, builds browser prototypes with Cursor and Claude Code to catch edge cases before engineering starts, and maintains a live Gemini assistant backed by 74 automated tests on [this portfolio](/pages/ai-coding-portfolio.html)."
     },
     {
       "intent": "ai_adept_fit",
       "prompt": "Why is Ryan a good fit for an AI product design role?",
-      "answer": "Because he treats AI as a layer on workflows users already trust, not a chatbox bolted onto a product. On https://ryanschmidt.design/pages/dashboard, he pushed back on an AI-first approach after research, then layered AI summarization on **verifiable metrics** and drove **71%** multi-dashboard adoption with a **+64%** sustained view increase. Want the deeper version with tradeoffs?"
+      "answer": "Because he treats AI as a layer on workflows users already trust, not a blank chatbox bolted onto a product. On [Custom Dashboards & AI Reporting](/pages/dashboard.html), usability tests showed operators froze at a blank prompt at 7:00 AM, so he anchored the morning workspace on visual KPIs and scoped AI briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**."
     },
     {
       "intent": "case_select",
       "prompt": "Which case study best fits a team building real-time ops tooling?",
-      "answer": "Start with https://ryanschmidt.design/pages/inventory. The release contributed to an **+8% increase in company-wide MRR** over the following year. Want me to pull out the key decisions, or compare it to the AI dashboard work?"
+      "answer": "Start with [Inventory & Purchase Orders](/pages/inventory.html). Ryan designed a 0-to-1 ledger connecting POs, warehouse bins, and install schedules that cut median dock check-in from over 4 minutes to **28 seconds**, unblocked 5 enterprise prospects, and contributed to **+8% platform ARR**."
     },
     {
       "intent": "case_detail",
       "prompt": "Why ship an MVP first on the inventory project?",
-      "answer": "To establish trust in stock counts before adding automation complexity. The engineering timeline couldn't support real-time streaming, so he compromised on a manual refresh trigger to get the feature out and capture revenue faster, directly unblocking enterprise deals. Want the full set of tradeoffs?"
+      "answer": "To hit a 12-week Q4 deadline and establish trust in baseline stock counts before layering on heavier automation. Instead of building persistent websockets on spotty warehouse Wi-Fi, he partnered with the lead engineer on immediate local UI updates, background polling, and a conflict dialog with a 1-click PO request, holding mobile camera scanning for post-MVP."
     },
     {
       "intent": "resume_proof",
       "prompt": "What are Ryan's top 3 proof points?",
-      "answer": "**+500% Ahri sessions and doubled daily activity** after an IA overhaul at i4cp, **+8% company-wide MRR** unblocking enterprise deals with the inventory system, and a **71% multi-dashboard adoption with +64% sustained views** on Custom Dashboards. Want context on any of them?"
+      "answer": "**+500% Ahri sessions and doubled daily active users** after overhauling the [i4cp Member Portal](/pages/member-portal-overhaul.html), **+8% platform ARR** and **28s dock check-ins** on [Inventory & Purchase Orders](/pages/inventory.html), and **71% multi-dashboard adoption with +64% sustained views** on [Custom Dashboards & AI Reporting](/pages/dashboard.html)."
     },
     {
       "intent": "looking_for",
