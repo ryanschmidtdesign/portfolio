@@ -209,19 +209,34 @@ function extractFirstUrl(text = "") {
   }
 }
 
+function isPrivateIPv4(ip) {
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return false;
+  const [a, b] = ip.split(".").map(n => parseInt(n, 10));
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 169 && b === 254) return true; // Link-local / Cloud metadata (169.254.169.254)
+  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT RFC 6598
+  if (a === 192 && b === 168) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  return false;
+}
+
 function isPrivateHostname(hostname = "") {
   const h = String(hostname || "").toLowerCase().trim().replace(/^\[|\]$/g, "");
   if (!h) return true;
   if (h === "localhost" || h.endsWith(".local") || h.endsWith(".internal")) return true;
-  if (h === "::1" || h === "0:0:0:0:0:0:0:1" || h === "0.0.0.0" || h.startsWith("fe80:") || h.startsWith("fc00:") || h.startsWith("fd00:") || h.startsWith("::ffff:127.") || h.startsWith("::ffff:10.") || h.startsWith("::ffff:192.168.")) return true;
+  if (h === "::1" || h === "0:0:0:0:0:0:0:1" || h === "::" || h === "0.0.0.0") return true;
+  if (/^(?:fe[89ab][0-9a-f]|f[cd][0-9a-f]{2}):/.test(h)) return true;
+  const v4MappedDotted = h.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/);
+  if (v4MappedDotted) return isPrivateIPv4(v4MappedDotted[1]);
+  const v4MappedHex = h.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (v4MappedHex) {
+    const hi = parseInt(v4MappedHex[1], 16);
+    const lo = parseInt(v4MappedHex[2], 16);
+    const ip = `${(hi >> 8) & 255}.${hi & 255}.${(lo >> 8) & 255}.${lo & 255}`;
+    return isPrivateIPv4(ip);
+  }
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) {
-    const [a, b] = h.split(".").map(n => parseInt(n, 10));
-    if (a === 0 || a === 10 || a === 127) return true;
-    if (a === 169 && b === 254) return true; // Link-local / Cloud metadata (169.254.169.254)
-    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT RFC 6598
-    if (a === 192 && b === 168) return true;
-    if (a === 172 && b >= 16 && b <= 31) return true;
-    return false;
+    return isPrivateIPv4(h);
   }
   return false;
 }
@@ -308,29 +323,41 @@ async function fetchJobDescriptionFromUrl(urlObj) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5500);
   try {
-    const resp = await fetch(urlObj.toString(), {
-      method: "GET",
-      redirect: "follow",
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "ryanschmidt-portfolio-bot/1.0",
-        "Accept": "text/html,text/plain;q=0.9,*/*;q=0.1",
-      }
-    });
-    if (resp.url) {
-      let blockedRedirect = false;
-      try {
-        const finalHost = new URL(resp.url).hostname;
-        if (isPrivateHostname(finalHost)) {
-          blockedRedirect = true;
+    const MAX_REDIRECTS = 5;
+    let currentUrl = urlObj;
+    let resp = null;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      resp = await fetch(currentUrl.toString(), {
+        method: "GET",
+        redirect: "manual",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "ryanschmidt-portfolio-bot/1.0",
+          "Accept": "text/html,text/plain;q=0.9,*/*;q=0.1",
         }
-      } catch {}
-      if (blockedRedirect) {
-        return { error: "Destination host is not permitted. Paste the job description text instead." };
+      });
+      if (resp.status >= 300 && resp.status < 400) {
+        const loc = resp.headers.get("location");
+        if (!loc) break;
+        if (hop === MAX_REDIRECTS) {
+          return { error: "That link redirected too many times. Paste the job description text instead." };
+        }
+        let nextUrl;
+        try {
+          nextUrl = new URL(loc, currentUrl);
+        } catch {
+          return { error: "Destination host is not permitted. Paste the job description text instead." };
+        }
+        if ((nextUrl.protocol !== "http:" && nextUrl.protocol !== "https:") || isPrivateHostname(nextUrl.hostname) || !allowedExternalHost(nextUrl)) {
+          return { error: "Destination host is not permitted. Paste the job description text instead." };
+        }
+        currentUrl = nextUrl;
+        continue;
       }
+      break;
     }
     if (!resp.ok) {
-      const jina = await fetchReadableTextViaJina(urlObj);
+      const jina = await fetchReadableTextViaJina(currentUrl);
       if (jina) return { url: jina.url, excerpt: jina.excerpt, via: "jina" };
       return { error: `I couldn\u2019t fetch that link (HTTP ${resp.status}). Paste the job description text instead.` };
     }
@@ -345,11 +372,11 @@ async function fetchJobDescriptionFromUrl(urlObj) {
     const text = ct.includes("text/plain") ? raw : stripHtmlToText(raw);
     const excerpt = compactExcerpt(text, MAX_LINK_CHARS);
     if (!excerpt || excerpt.length < 200) {
-      const jina = await fetchReadableTextViaJina(urlObj);
+      const jina = await fetchReadableTextViaJina(currentUrl);
       if (jina) return { url: jina.url, excerpt: jina.excerpt, via: "jina" };
       return { error: "I fetched the page but couldn\u2019t extract enough readable job description text (often due to JS-rendered pages). Paste the JD text instead." };
     }
-    return { url: urlObj.toString(), excerpt };
+    return { url: currentUrl.toString(), excerpt };
   } catch (e) {
     const msg = e?.name === "AbortError"
       ? "That link took too long to load. Paste the job description text instead."
@@ -370,13 +397,21 @@ async function maybeSearchCompanyFit(userText) {
   url.searchParams.set("cx", CSE_ID);
   url.searchParams.set("q", q);
   url.searchParams.set("num", "5");
-  const resp = await fetch(url);
-  if (!resp.ok) return null;
-  const data = await resp.json();
-  if (!data.items || !Array.isArray(data.items)) return null;
-  return data.items.slice(0, 3).map(it => ({
-    title: it.title, link: it.link, snippet: it.snippet
-  }));
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const resp = await fetch(url, { signal: controller.signal });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (!data.items || !Array.isArray(data.items)) return null;
+    return data.items.slice(0, 3).map(it => ({
+      title: it.title, link: it.link, snippet: it.snippet
+    }));
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -595,7 +630,6 @@ function getDeterministicAnswer(intent, kb) {
     return curated[aliasKey].trim();
   }
   const about = kb.about || {};
-  const resume = kb.resume || {};
   const links = kb.links || {};
   const lookingFor = kb.looking_for || {};
   const metaQa = Array.isArray(kb.meta_qa) ? kb.meta_qa : [];
@@ -704,7 +738,7 @@ function caseIdFromPageUrl(kb, pageUrl = "") {
   return id || null;
 }
 
-function chooseCaseIdsFromText(kb, messagesArray, fallbackText, max = 2, pageUrl = "", intent = "general", isFit = false) {
+function chooseCaseIdsFromText(kb, messagesArray, fallbackText, max = 2, pageUrl = "", intent = "general") {
   const picked = [];
   const pageCaseId = caseIdFromPageUrl(kb, pageUrl);
   const recentUserText = Array.isArray(messagesArray)
@@ -1007,7 +1041,7 @@ function reconcileContextCases(kb, cases, fallback = []) {
 // KB context builders
 // -----------------------------------------------------------------------------
 
-function defaultSuggestedPills(intent, lastUser, contextCases = []) {
+function defaultSuggestedPills(intent, contextCases = []) {
   const generic = [
     "Which case study should I read first?",
     "Show the strongest proof points."
@@ -1112,7 +1146,7 @@ function dedupeSuggestedPills(pills, messages, intent, lastUser) {
   }
 
   const backupPool = [
-    ...defaultSuggestedPills(intent, lastUser),
+    ...defaultSuggestedPills(intent),
     "How did Ryan lift AI adoption by 500% at i4cp?",
     "Walk me through the real-time inventory MVP (+8% ARR)",
     "How did Ryan drive 71% multi-dashboard adoption at D-Tools?",
@@ -1189,7 +1223,7 @@ function pickRelevantExamples(kb, intent, lastUserMsg = "", max = 4) {
     .slice(0, max);
 }
 
-function repairFitAnswer(answer, isFit, kb) {
+function repairFitAnswer(answer, isFit) {
   if (!isFit || !answer) return answer;
   let s = String(answer);
   s = s.replace(/^(Strengths|Proof|Mapping|Closing):\s*/gim, "");
@@ -1237,7 +1271,7 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
   function normalizeAssistantPayload(payload, pickedCases, kb, isFit) {
     const safe = payload && typeof payload === "object" ? payload : {};
     const rawAnswer = String(safe.answer || "");
-    const repairedAnswer = repairFitAnswer(rawAnswer, isFit, kb);
+    const repairedAnswer = repairFitAnswer(rawAnswer, isFit);
     return {
       answer: sanitize(polishAnswerText(repairedAnswer)),
       suggested_pills: Array.isArray(safe.suggested_pills)
@@ -1267,7 +1301,7 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
     if (m) {
       try {
         const answer = JSON.parse(`"${m[1]}"`);
-        const repairedAnswer = repairFitAnswer(answer, isFit, kb);
+        const repairedAnswer = repairFitAnswer(answer, isFit);
         return { answer: sanitize(String(repairedAnswer)), ...empty };
       } catch {}
     }
@@ -1276,7 +1310,7 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
     if (truncMatch) {
       const answer = truncMatch[1];
       if (answer && answer.length > 3) {
-        const repairedAnswer = repairFitAnswer(answer, isFit, kb);
+        const repairedAnswer = repairFitAnswer(answer, isFit);
         return { answer: sanitize(String(repairedAnswer)), ...empty };
       }
     }
@@ -1285,7 +1319,7 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
     const { text: strippedText, pills: footerPills } = extractPillsFooter(text);
     const rawTrimmed = String(strippedText || "").trim();
     if (!rawTrimmed.startsWith("{") && !rawTrimmed.startsWith("<") && rawTrimmed.length > 15) {
-      const repairedAnswer = sanitize(polishAnswerText(repairFitAnswer(rawTrimmed, isFit, kb)));
+      const repairedAnswer = sanitize(polishAnswerText(repairFitAnswer(rawTrimmed, isFit)));
       const inlineSources = [];
       const linkRe = /\[[^\]]+\]\(([^)]+)\)/g;
       let lm;
@@ -1327,7 +1361,7 @@ function parseGeminiOutput(text, pickedCases, kb, isFit = false, fallbackOptions
       }
       return {
         answer: repairedAnswer,
-        suggested_pills: footerPills.length ? footerPills : defaultSuggestedPills(queryIntent, queryUser, resolvedCases),
+        suggested_pills: footerPills.length ? footerPills : defaultSuggestedPills(queryIntent, resolvedCases),
         hire_intent: shouldShowHireIntent(queryIntent, queryUser, 1, isFit),
         context_cases: resolvedCases,
         sources: sanitizeSources(inlineSources.length ? inlineSources : resolvedCases.map(c => c.url)),
@@ -1602,12 +1636,12 @@ function extractTopicSubject(userText = "") {
   return "";
 }
 
-function buildLocalFallbackAnswer({ intent, lastUser, kb, retrievedChunks = [], contextCases = [] }) {
+function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
   const deterministic = getDeterministicAnswer(intent, kb);
   if (deterministic) {
     return assistantPayload({
       answer: deterministic,
-      suggested_pills: defaultSuggestedPills(intent, lastUser),
+      suggested_pills: defaultSuggestedPills(intent),
       hire_intent: intent === "contact",
       context_cases: contextCases
     });
@@ -1622,7 +1656,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, retrievedChunks = [], 
       if (item.q && item.a && t === String(item.q).toLowerCase().trim()) {
         return assistantPayload({
           answer: item.a,
-          suggested_pills: defaultSuggestedPills(intent, lastUser),
+          suggested_pills: defaultSuggestedPills(intent),
           hire_intent: intent === "contact",
           context_cases: contextCases
         });
@@ -1634,7 +1668,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, retrievedChunks = [], 
       if (ex.prompt && ex.answer && t === String(ex.prompt).toLowerCase().trim()) {
         return assistantPayload({
           answer: ex.answer,
-          suggested_pills: defaultSuggestedPills(intent, lastUser),
+          suggested_pills: defaultSuggestedPills(intent),
           hire_intent: intent === "contact",
           context_cases: contextCases
         });
@@ -1854,11 +1888,11 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, retrievedChunks = [], 
 // In-memory KB chunk retrieval
 // -----------------------------------------------------------------------------
 
-let LOCAL_CHUNKS_CACHE = null;
+const LOCAL_CHUNKS_CACHE = new WeakMap();
 
 function buildAllKbChunks(kb) {
-  if (!kb) return [];
-  if (LOCAL_CHUNKS_CACHE) return LOCAL_CHUNKS_CACHE;
+  if (!kb || typeof kb !== "object") return [];
+  if (LOCAL_CHUNKS_CACHE.has(kb)) return LOCAL_CHUNKS_CACHE.get(kb);
   const chunks = [];
 
   if (Array.isArray(kb.cases)) {
@@ -1934,7 +1968,7 @@ function buildAllKbChunks(kb) {
     }
   }
 
-  LOCAL_CHUNKS_CACHE = chunks;
+  LOCAL_CHUNKS_CACHE.set(kb, chunks);
   return chunks;
 }
 
@@ -2010,23 +2044,6 @@ function buildRetrievedKbContext(chunks = []) {
     .join("\n\n");
 
   return `### RETRIEVED KB CONTEXT\nUse these retrieved chunks as high-signal grounding. Do not invent facts beyond this or the structured KB.\n\n${formatted}`;
-}
-
-function safeExtractAnswer(raw) {
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.trim();
-  if (!trimmed.startsWith("{") || !trimmed.includes('"answer"')) return null;
-  try {
-    const parsed = JSON.parse(trimmed);
-    if (parsed && typeof parsed.answer === "string") return parsed.answer;
-    return null;
-  } catch {
-    const m = trimmed.match(/"answer"\s*:\s*"((?:\\.|[^"\\])*)/);
-    if (m) {
-      try { return JSON.parse(`"${m[1]}"`); } catch {}
-    }
-    return null;
-  }
 }
 
 // -----------------------------------------------------------------------------
@@ -2197,7 +2214,7 @@ async function callGemini(systemPrompt, messages, webSnippets, kb, answerStyle, 
   let pickedCases = [];
   if (kb?.cases?.length) {
     const max = (intent === "case_select" || intent === "general") ? 2 : (isFit ? 2 : 1);
-    const caseIds = chooseCaseIdsFromText(kb, messages, lastUserMsg, max, pageUrl, intent, isFit);
+    const caseIds = chooseCaseIdsFromText(kb, messages, lastUserMsg, max, pageUrl, intent);
     pickedCases = summarizePickedCases(kb, caseIds).slice(0, 2);
     const focused = buildFocusedCaseContext(kb, caseIds);
     if (focused) {
@@ -2292,8 +2309,8 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
       : `${endpointBase}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
     const generationConfig = { ...baseGenConfig };
-    // Disable/cap internal thinking budget on Gemini 2.5 models for instant TTFT
-    if (/^gemini-2\.5/.test(model)) {
+    // Disable/cap internal thinking budget on Gemini 2.5 models for instant TTFT (gemini-2.5-pro requires thinking enabled)
+    if (/^gemini-2\.5/.test(model) && (useFitModel || model !== "gemini-2.5-pro")) {
       generationConfig.thinkingConfig = {
         thinkingBudget: useFitModel ? 256 : 0
       };
@@ -2541,7 +2558,7 @@ async function logIfEnabled(payload) {
       const isBlock = payload.type === "policy_block_out" || payload.type === "policy_refusal";
       bodyObj = {
         embeds: [{
-          title: isBlock ? "\u26a0\ufe0f Blocked Chat Query" : "\U0001f4ac New Chat Query",
+          title: isBlock ? "\u26a0\ufe0f Blocked Chat Query" : "\u{1f4ac} New Chat Query",
           color: isBlock ? 16711680 : 3447003,
           fields: [
             { name: "User Asked", value: String(payload.user || payload.lastUser || "*empty*").substring(0, 1024) },
@@ -2653,7 +2670,7 @@ export default async function handler(req, res) {
       await logIfEnabled({ type: "policy_refusal", lastUser, time: Date.now() });
       return sendChatResponse(res, wantsStream, {
         answer: politeRedirectAnswer,
-        suggested_pills: defaultSuggestedPills("general", lastUser),
+        suggested_pills: defaultSuggestedPills("general"),
         hire_intent: false,
         context_cases: [{ title: "i4cp Member Portal Overhaul", url: "/pages/member-portal-overhaul.html" }],
         sources: []
@@ -2662,7 +2679,7 @@ export default async function handler(req, res) {
 
     if (intent === "greeting") {
       const greetingAnswer = getDeterministicAnswer("greeting", kb) || "Hey there! Happy to walk you through Ryan's case studies, his work bridging Figma and front-end code, or how his experience maps to an open role on your team. What would you like to explore?";
-      const greetingPills = defaultSuggestedPills("greeting", lastUser);
+      const greetingPills = defaultSuggestedPills("greeting");
       return sendChatResponse(res, wantsStream, {
         answer: greetingAnswer,
         suggested_pills: greetingPills,
@@ -2724,8 +2741,8 @@ export default async function handler(req, res) {
       /\bcompany\b/i.test(lastUser);
 
     const [webSnippets, retrievedChunks] = await Promise.all([
-      shouldWebSearch ? maybeSearchCompanyFit(lastUser) : Promise.resolve(null),
-      retrieveKbChunks(recentUserQuery || lastUser, { matchCount: 6, similarityThreshold: 0.68 }, kb).catch((e) => {
+      shouldWebSearch ? maybeSearchCompanyFit(lastUser).catch(() => null) : Promise.resolve(null),
+      retrieveKbChunks(recentUserQuery || lastUser, { matchCount: 6 }, kb).catch((e) => {
         console.warn(`Retrieval error: ${e?.message || "unknown"}`);
         return [];
       })
@@ -2765,7 +2782,6 @@ export default async function handler(req, res) {
         intent,
         lastUser,
         kb,
-        retrievedChunks,
         contextCases: fallbackContextCases
       });
     };
@@ -2819,7 +2835,7 @@ export default async function handler(req, res) {
     let answer = polishAnswerText(validateAnswerMetrics(modelOutput.answer, metricAllowlist));
     let rawPills = Array.isArray(modelOutput.suggested_pills) && modelOutput.suggested_pills.length
       ? modelOutput.suggested_pills.slice(0, 2)
-      : defaultSuggestedPills(intent, lastUser);
+      : defaultSuggestedPills(intent);
     let suggested_pills = dedupeSuggestedPills(rawPills, messages, intent, lastUser);
     const messageCount = messages.filter(m => m.role === "user").length;
     const selectiveHireIntent = shouldShowHireIntent(intent, lastUser, messageCount, isFit);
@@ -2833,7 +2849,7 @@ export default async function handler(req, res) {
 
     if (violatesOutputPolicy(answer)) {
       logIfEnabled({ type: "policy_block_out", lastUser, answer, time: Date.now() }).catch(() => {});
-      const safeFallback = buildLocalFallbackAnswer({ intent, lastUser, kb, retrievedChunks, contextCases: context_cases });
+      const safeFallback = buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases: context_cases });
       answer = safeFallback.answer;
       suggested_pills = dedupeSuggestedPills(safeFallback.suggested_pills, messages, intent, lastUser);
       hire_intent = false;

@@ -787,7 +787,7 @@
 
                 row.style.setProperty('--row-idx', String(Math.min(idx, 10)));
                 row.addEventListener('click', () => {
-                    this.runCommandItem(item, 'click');
+                    this.runCommandItem(item);
                 });
 
                 row.addEventListener('mouseenter', () => {

@@ -977,7 +977,7 @@ export function initDeskScene3D(options = {}) {
 
   const neckSpring = makeSpring(11.6, 0.95);
   const headSpring = makeSpring(9.8, 0.92);
-  const crownSpring = makeSpring(8.6, 0.84);
+  const crownSpring = makeSpring(8.6, 0.95);
   let lastPhysicsTime = performance.now();
   let currentCardKey = 'rest';
   let ambientGaze = 0.0;
@@ -1042,18 +1042,21 @@ export function initDeskScene3D(options = {}) {
   let catHoverFlickAt = -10000;
   let catWakeStartAt = -10000;
 
+  const onCatPointerEnter = () => {
+    if (prefersReducedMotion || isPaused) return;
+    catHoverFlickAt = performance.now();
+    ensureRunning();
+  };
+  const onCatClick = () => {
+    if (prefersReducedMotion || isPaused) return;
+    catWakeStartAt = performance.now();
+    catHoverFlickAt = performance.now();
+    ensureRunning();
+  };
+
   if (catCanvas) {
-    catCanvas.addEventListener('pointerenter', () => {
-      if (prefersReducedMotion || isPaused) return;
-      catHoverFlickAt = performance.now();
-      ensureRunning();
-    });
-    catCanvas.addEventListener('click', () => {
-      if (prefersReducedMotion || isPaused) return;
-      catWakeStartAt = performance.now();
-      catHoverFlickAt = performance.now();
-      ensureRunning();
-    });
+    catCanvas.addEventListener('pointerenter', onCatPointerEnter);
+    catCanvas.addEventListener('click', onCatClick);
   }
 
   // Natural snoozing ribcage breathing (~4.3s) + ear twitch (~9.6s) + H7 interactive wake on 1:1 cropped 436x200 cat sprite
@@ -1111,15 +1114,34 @@ export function initDeskScene3D(options = {}) {
     }
   }
 
+  let lastIdleFrameAt = 0;
+
+  function isSceneInteractive(now) {
+    return (
+      isSpringActive(neckSpring) ||
+      isSpringActive(headSpring) ||
+      isSpringActive(crownSpring) ||
+      (now - catHoverFlickAt) < 380 ||
+      (now - catWakeStartAt) < 2100
+    );
+  }
+
   function tick(now) {
     if (isPaused || destroyed) {
       rafId = null;
       return;
     }
-    applyPoseAtTime(now);
-    if (webglDirty) {
-      renderWebGL();
+
+    // Throttle idle-only ambient breathing/cat frames to ~28fps; jump immediately to 60/120fps on interaction
+    const interactive = isSceneInteractive(now);
+    if (interactive || (now - lastIdleFrameAt) >= 36) {
+      lastIdleFrameAt = now;
+      applyPoseAtTime(now);
+      if (webglDirty) {
+        renderWebGL();
+      }
     }
+
     if (!prefersReducedMotion) {
       rafId = requestAnimationFrame(tick);
     } else {
@@ -1250,6 +1272,10 @@ export function initDeskScene3D(options = {}) {
     }
     window.removeEventListener('resize', onResize);
     charCanvas.removeEventListener('webglcontextlost', onContextLost);
+    if (catCanvas) {
+      catCanvas.removeEventListener('pointerenter', onCatPointerEnter);
+      catCanvas.removeEventListener('click', onCatClick);
+    }
 
     if (gl) {
       Object.values(textures).forEach((tex) => {

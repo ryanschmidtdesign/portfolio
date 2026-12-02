@@ -3233,115 +3233,6 @@ body:not(.is-home) main {
   text-decoration-color: currentColor;
 }
 
-/* Closing CTA Band on About page */
-.about-cta-section {
-  max-width: var(--max-width-container, 1140px);
-  margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(4.5rem, 8vw, 6.5rem);
-}
-
-.about-cta-band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-4, 20px);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: var(--radius-lg, 14px);
-  border: 1px solid var(--border);
-  background: var(--surface-elevated-strong, #FCFBF9);
-  box-shadow: var(--shadow-card);
-}
-
-.about-cta-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.about-cta-title {
-  margin: 0;
-  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.about-cta-sub {
-  margin: 0;
-  font-size: var(--fs-sm, 0.95rem);
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.about-cta-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.about-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 18px;
-  border-radius: var(--radius-md, 10px);
-  border: 1px solid var(--border);
-  background: var(--surface-elevated, #FAF7F2);
-  color: var(--text);
-  font-size: var(--fs-sm, 0.9rem);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 100ms ease;
-}
-
-.about-cta-btn:hover,
-.about-cta-btn:focus-visible {
-  border-color: var(--accent, #B8522E);
-  color: var(--accent-text, var(--accent, #B8522E));
-}
-
-.about-cta-btn:active {
-  transform: scale(0.98);
-}
-
-.about-cta-btn--primary {
-  position: relative;
-  overflow: hidden;
-  background: var(--text, #1C1612);
-  border-color: var(--text, #1C1612);
-  color: var(--surface-elevated-strong, #FCFBF9);
-}
-
-/* A3: Quiet 600ms diagonal highlight shimmer across primary CTA on hover */
-.about-cta-btn--primary::after {
-  content: "";
-  position: absolute;
-  inset: -40% -60%;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 250, 242, 0.24) 50%,
-    transparent 65%
-  );
-  transform: translateX(-120%);
-  pointer-events: none;
-}
-
-.about-cta-btn--primary:hover::after,
-.about-cta-btn--primary:focus-visible::after {
-  transform: translateX(120%);
-  transition: transform 620ms var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.about-cta-btn--primary:hover,
-.about-cta-btn--primary:focus-visible {
-  background: var(--accent, #B8522E);
-  border-color: var(--accent, #B8522E);
-  color: #FCFBF9;
-}
-
 /* H6: Subtle Window-Beam Ambient Dust Motes Canvas */
 .desk-dust-canvas {
   position: absolute;
@@ -3362,7 +3253,6 @@ body:not(.is-home) main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-cta-btn--primary::after,
   .desk-dust-canvas {
     display: none !important;
   }

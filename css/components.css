@@ -113,52 +113,6 @@
   font-weight: var(--weight-semibold);
 }
 
-
-
-/* -------------------------------------------------------
-   Section dividers (case study)
-   --------------------------------------------------------*/
-.section-divider {
-  position: relative;
-  margin-top: var(--space-7);
-  margin-bottom: var(--space-5);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border);
-}
-
-.section-divider::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: var(--divider-accent-width);
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-}
-
-.section-divider h2 {
-  margin-top: 0;
-}
-
-/* Case studies: section-divider stripped to a no-op container */
-.case-study .section-divider {
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.case-study .section-divider::before {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .section-divider {
-    margin-top: var(--space-6);
-    margin-bottom: var(--space-4);
-    padding-top: var(--space-4);
-  }
-}
-
 .research-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -211,10 +165,6 @@
 /* Borders (outline tone) */
 .case-study section>h2:first-child,
 .case-study section>h3:first-child {
-  margin-top: 0;
-}
-
-.case-study section>.section-divider {
   margin-top: 0;
 }
 
@@ -384,7 +334,6 @@
 /* Body text inside case study (supporting prose) */
 .case-study section p,
 .case-study .impact-lede,
-.case-study dl.meta dd,
 .case-study section li {
   font-size: var(--fs-body);
   line-height: var(--lh-prose);
@@ -745,64 +694,6 @@
   max-width: 32ch;
   margin-inline: auto;
   text-wrap: balance;
-}
-
-.case-study dl.meta {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-3) var(--space-5);
-  margin: var(--space-6) 0;
-  padding: var(--space-5) var(--space-6);
-  background: var(--surface-elevated, #FAF7F2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  max-width: var(--prose);
-}
-
-.tldr-meta dl.meta {
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  max-width: none;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
-}
-
-.tldr-meta dl.meta dt,
-.tldr-meta dl.meta dd {
-  margin: 0;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-
-.tldr-meta dl.meta dd {
-  min-width: 0;
-}
-
-
-@media (max-width: 640px) {
-  .case-study dl.meta {
-    grid-template-columns: 1fr;
-    gap: var(--space-1) var(--space-4);
-    padding: var(--space-4);
-  }
-
-  .case-study dl.meta dt {
-    margin-top: var(--space-2);
-  }
-}
-
-.case-study dl.meta dt {
-  font-weight: var(--weight-semibold);
-  color: var(--text);
-}
-
-.case-study dl.meta dd {
-  color: var(--text);
 }
 
 .case-study figure {
@@ -2161,8 +2052,7 @@ figure.case-study-media[data-reveal].is-revealed {
   margin-bottom: var(--space-4);
 }
 
-.sim-grid.is-switching .sim-cell,
-.sim-grid.is-switching .sim-card {
+.sim-grid.is-switching .sim-cell {
   animation: atelierFadeIn 180ms var(--ease-out) both;
 }
 
@@ -2314,8 +2204,7 @@ figure.case-study-media[data-reveal].is-revealed {
 
 @media (prefers-reduced-motion: reduce) {
   .dual-panel.is-active,
-  .sim-grid.is-switching .sim-cell,
-  .sim-grid.is-switching .sim-card {
+  .sim-grid.is-switching .sim-cell {
     animation: none;
   }
 }

@@ -375,6 +375,12 @@ describe('api/chat serverless helpers', () => {
     expect(isPrivateHostname('::1')).toBe(true);
     expect(isPrivateHostname('[::1]')).toBe(true);
     expect(isPrivateHostname('::ffff:127.0.0.1')).toBe(true);
+    expect(isPrivateHostname(new URL('http://[::ffff:127.0.0.1]').hostname)).toBe(true);
+    expect(isPrivateHostname(new URL('http://[::ffff:169.254.169.254]').hostname)).toBe(true);
+    expect(isPrivateHostname(new URL('http://[::ffff:172.16.0.1]').hostname)).toBe(true);
+    expect(isPrivateHostname(new URL('http://[::ffff:100.64.0.1]').hostname)).toBe(true);
+    expect(isPrivateHostname(new URL('http://[::ffff:0.0.0.0]').hostname)).toBe(true);
+    expect(isPrivateHostname(new URL('http://[::ffff:8.8.8.8]').hostname)).toBe(false);
     expect(isPrivateHostname('fe80::1')).toBe(true);
     expect(isPrivateHostname('0.0.0.0')).toBe(true);
     expect(isPrivateHostname('100.64.0.1')).toBe(true);

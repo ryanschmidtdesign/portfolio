@@ -278,7 +278,6 @@ code {
   .desk-floor-shadow,
   .desk-foot-shadow,
   .reading-progress-hairline,
-  .subpage-ambient-glow,
   .skip-link,
   button,
   video {
@@ -312,10 +311,6 @@ code {
     background-image: none !important;
   }
 
-  .container {
-    max-width: 100%;
-  }
-
   .site-main {
     padding: 0 !important;
   }
@@ -335,8 +330,7 @@ code {
     break-inside: avoid;
   }
 
-  .case-study figure img,
-  .case-study figure video {
+  .case-study figure img {
     max-width: 100%;
     border: 1px solid #ddd;
   }

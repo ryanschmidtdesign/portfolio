@@ -15,7 +15,6 @@
   --page-gutter: clamp(var(--space-4), 4vw, var(--space-6));
   --page-margin: var(--page-gutter);
   /* 16 → 32px */
-  --container-max: 72.5rem; /* 1160px macro container */
   --container-macro: 72.5rem; /* 1160px */
   --impact-callout-max: 48.75rem;
   /* 780px / 16 */
@@ -31,11 +30,8 @@
   --space-6: 2.25rem;     /* 36px */
   --space-7: 3.375rem;    /* 54px */
   --space-8: 5.0625rem;   /* 81px */
-  --space-9: 7.6rem;      /* 121px */
 
   /* Fluid section padding: use instead of bespoke clamps */
-  --space-section-md: clamp(4rem, 7vw, 6rem);
-  /* 64 -> 96px: default */
   --space-section-lg: clamp(5rem, 10vw, 8rem);
   /* 80 -> 128px: hero, anchor sections */
 
@@ -114,7 +110,6 @@
   --ease-desk: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --spring-subtle: linear(
     0, 0.006, 0.025 2.1%, 0.101 4.8%, 0.533 13.9%,
     0.732 18.2%, 0.882 22.7%, 0.976 27.2%, 1.036 31.8%,
@@ -127,7 +122,6 @@
   --dur-3: 280ms;
   --dur-4: 420ms;
   --dur-5: 560ms;
-  --dur-6: 860ms;
 
   /* === The Daytime Desert Canvas & Obsidian Hotel System === */
   --bg-sandstone-day: #F2EBE3;
@@ -196,8 +190,6 @@
     0 0 0 1px rgba(200, 90, 50, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  --divider-accent-width: 48px;
-  
   /* Terracotta Ember Glows for interactive states */
   --glow-accent: 0 4px 18px rgba(200, 90, 50, 0.28);
 
@@ -219,7 +211,6 @@
   --accent-text-hover: #732F16; /* 8.8:1 AAA on #F3E8DF */
   --accent-btn-fill: #AC4925;   /* 5.6:1 contrast with white text */
   --accent-soft: rgba(200, 90, 50, 0.08);
-  --accent-strong: rgba(200, 90, 50, 0.24);
 
   /* === Status colors (WCAG 2.2 AA compliant contrast) === */
   --green: #166534;
@@ -252,24 +243,13 @@
 /* Optimizations for 1440px (important breakpoint) */
 @media (min-width: 1440px) and (max-width: 1599px) {
   :root {
-    --container-max: 90rem;
-    --space-9: 6.5rem;
     --page-gutter: clamp(2rem, 3vw, 3rem);
-  }
-}
-
-/* Large screens (1600px) - enhanced */
-@media (min-width: 1600px) and (max-width: 1919px) {
-  :root {
-    --space-9: 7rem;
   }
 }
 
 /* Optimizations for ultra-wide 1920px+ viewports */
 @media (min-width: 1920px) {
   :root {
-    --container-max: 100rem;
-    --space-9: 7.5rem;
     --kpi-gap: 4rem;
     --page-gutter: clamp(2rem, 4vw, 3rem);
   }
@@ -280,7 +260,6 @@
    ===================================================== */
 @media (max-width: 767px) {
   :root {
-    --container-max: 100%;
     --page-gutter: 1rem;
   }
 }
@@ -290,7 +269,6 @@
    ===================================================== */
 @media (min-width: 768px) and (max-width: 1023px) {
   :root {
-    --container-max: 100%;
     --page-gutter: 1.5rem;
   }
 }

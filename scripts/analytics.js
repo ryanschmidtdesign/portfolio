@@ -220,7 +220,7 @@ async function main() {
       incrementCount(devices, row.detail.device || "unknown");
       if (row.detail.response) {
         responses.push({
-          ts: row.detail.ts || row.date || "",
+          ts: row.detail.ts || row.parsed?.date || "",
           question: row.detail.label || "",
           response: row.detail.response
         });

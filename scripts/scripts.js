@@ -69,7 +69,7 @@
     if (card) {
       window.rsTrack("case_study_click", {
         source: "home_grid",
-        label: card.getAttribute("href") || ""
+        label: card.querySelector(".home-project-card__link")?.getAttribute("href") || ""
       });
     }
   });
@@ -352,28 +352,7 @@
   [...document.querySelectorAll("[data-compare]")].forEach((wrapper) => {
     const buttons = [...wrapper.querySelectorAll("[data-compare-button]")];
     const panels = [...wrapper.querySelectorAll("[data-compare-state]")];
-    if (!panels.length) return;
-
-    // Auto-generate buttons from panels when .compare-tabs is empty
-    if (!buttons.length) {
-      const tabs = wrapper.querySelector(".compare-tabs");
-      if (tabs) {
-        panels.forEach((panel) => {
-          const state = panel.dataset.compareState;
-          const heading = panel.querySelector("h3");
-          const label = heading ? heading.textContent.trim() : state.charAt(0).toUpperCase() + state.slice(1);
-          const btn = document.createElement("button");
-          btn.setAttribute("data-compare-button", state);
-          btn.setAttribute("aria-pressed", "false");
-          btn.textContent = label;
-          tabs.appendChild(btn);
-        });
-        // Re-collect buttons now that they exist
-        buttons.push(...tabs.querySelectorAll("[data-compare-button]"));
-      }
-    }
-
-    if (!buttons.length) return;
+    if (!panels.length || !buttons.length) return;
 
     const initial = wrapper.dataset.compareDefault || buttons[0].dataset.compareButton;
     const stateButtons = buttons;
@@ -878,7 +857,6 @@
   const allNavItems = Array.from(nav.querySelectorAll(".site-header__link"));
   if (!underlineTargets.length) return;
 
-  const BASE_WIDTH = 100;
   let activePreviewTarget = null;
   let returnTimer = null;
   let baselineOffsetCache = new WeakMap();
@@ -919,10 +897,8 @@
     const right = navRect.width - (left + wordRect.width);
 
     return {
-      x: left,
       left,
       right,
-      scaleX: wordRect.width / BASE_WIDTH,
       y: baselineY + 8
     };
   }

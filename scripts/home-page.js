@@ -560,16 +560,16 @@
     activeCardIndex = null;
 
     syncConnectorHighlight();
-    if (monitorScreenEl) {
-      monitorScreenEl.removeAttribute('data-active-card');
-    }
-    applyMonitorWorkspace(uiStep % 4, false);
 
-    // Return to rest only after 220ms with no card hovered
+    // Return head & monitor to rest together after 220ms with no card hovered
     if (headResetTimeout) clearTimeout(headResetTimeout);
     headResetTimeout = setTimeout(() => {
       headResetTimeout = null;
       if (activeCardIndex === null) {
+        if (monitorScreenEl) {
+          monitorScreenEl.removeAttribute('data-active-card');
+        }
+        applyMonitorWorkspace(uiStep % 4, false);
         if (scene3DController) {
           scene3DController.setCardTarget('rest');
         }
@@ -590,13 +590,13 @@
   });
 
   // =========================================================================
-  // 6. Monitor Idle Loop (Cycles 4 Distinct Workspaces Every 2.4s)
+  // 6. Monitor Idle Loop (Cycles 4 Distinct Workspaces Every 4.5s)
   // =========================================================================
   let uiStep = 0;
   let monitorIntervalId = null;
 
   function stepMonitorWorkLoop() {
-    if (isScenePaused() || activeCardIndex !== null) return;
+    if (isScenePaused() || activeCardIndex !== null || headResetTimeout !== null) return;
     uiStep = (uiStep + 1) % 4;
     applyMonitorWorkspace(uiStep, false);
   }
@@ -604,7 +604,7 @@
   function startMonitorLoop() {
     if (monitorIntervalId) clearInterval(monitorIntervalId);
     if (!isScenePaused()) {
-      monitorIntervalId = setInterval(stepMonitorWorkLoop, 2400);
+      monitorIntervalId = setInterval(stepMonitorWorkLoop, 4500);
     }
   }
 
@@ -643,6 +643,10 @@
         if (headResetTimeout) {
           clearTimeout(headResetTimeout);
           headResetTimeout = null;
+          if (monitorScreenEl) {
+            monitorScreenEl.removeAttribute('data-active-card');
+          }
+          applyMonitorWorkspace(uiStep % 4, false);
         }
         if (scene3DController && typeof scene3DController.setAmbientGaze === 'function') {
           scene3DController.setAmbientGaze(0);
@@ -665,42 +669,15 @@
   }
 
   // =========================================================================
-  // 8. Subtle Horizontal Mouse-Move Parallax on Cards
+  // 8. Ambient Desk-Model Gaze Tracking (Cards stay rock-solid; model owns cursor response)
   // =========================================================================
-  let targetMouseX = 0;
-  let currentMouseX = 0;
-  let parallaxRafId = null;
-
-  function updateParallaxFrame() {
-    if (isScenePaused() || window.innerWidth < 1024 || !finePointerQuery.matches) {
-      parallaxRafId = null;
-      return;
-    }
-
-    currentMouseX += (targetMouseX - currentMouseX) * 0.08;
-    const cardPx = (currentMouseX * 2.5).toFixed(2);
-
-    cards.forEach((card) => {
-      card.style.setProperty('--card-px', `${cardPx}px`);
-    });
-
-    if (Math.abs(targetMouseX - currentMouseX) > 0.002) {
-      parallaxRafId = requestAnimationFrame(updateParallaxFrame);
-    } else {
-      parallaxRafId = null;
-    }
-  }
-
   window.addEventListener(
     'pointermove',
     (e) => {
       if (isScenePaused() || window.innerWidth < 1024 || !finePointerQuery.matches) return;
-      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      const targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
       if (activeCardIndex === null && scene3DController && typeof scene3DController.setAmbientGaze === 'function') {
         scene3DController.setAmbientGaze(targetMouseX);
-      }
-      if (!parallaxRafId) {
-        parallaxRafId = requestAnimationFrame(updateParallaxFrame);
       }
     },
     { passive: true }
@@ -724,10 +701,6 @@
         clearInterval(monitorIntervalId);
         monitorIntervalId = null;
       }
-      if (parallaxRafId) {
-        cancelAnimationFrame(parallaxRafId);
-        parallaxRafId = null;
-      }
       if (dustRafId) {
         cancelAnimationFrame(dustRafId);
         dustRafId = null;
@@ -742,12 +715,6 @@
     if (scene3DController) {
       scene3DController.setPaused(isTabHidden || isHeroOutOfView);
       scene3DController.setReducedMotion(prefersReducedMotion);
-    }
-
-    if (prefersReducedMotion) {
-      cards.forEach((card) => {
-        card.style.setProperty('--card-px', '0px');
-      });
     }
   }
 
@@ -811,7 +778,7 @@
       return;
     }
 
-    import('./desk-scene.js?v=164')
+    import('./desk-scene.js?v=165')
       .then((mod) => {
         if (mod && typeof mod.initDeskScene3D === 'function') {
           scene3DController = mod.initDeskScene3D({
