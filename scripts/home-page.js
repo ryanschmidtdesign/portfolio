@@ -778,7 +778,7 @@
       return;
     }
 
-    import('./desk-scene.js?v=165')
+    import('./desk-scene.js?v=166')
       .then((mod) => {
         if (mod && typeof mod.initDeskScene3D === 'function') {
           scene3DController = mod.initDeskScene3D({

@@ -1,24 +1,24 @@
 /**
- * Ryan Schmidt Portfolio: "Desk Scene" 2.5D Vanilla WebGL Runtime
- * Zero-dependency WebGL renderer (no Three.js) with two-stage progressive loading,
- * tight-cropped 2x Retina sprites, mobile 2D fast path, and idle GPU gating.
+ * Ryan Schmidt Portfolio: "Desk Scene" Editorial Stillness WebGL Runtime
+ * Zero-dependency WebGL renderer (no Three.js) with tight-cropped 2x Retina sprites,
+ * unified thoracic breathing, interactive snoozing cat, mobile 2D fast path, and idle GPU gating.
  *
  * Architecture:
  * - Master Studio Coordinate Space (1480 x 1180):
  *   - Monitor screen, coffee mug rim, and cat overlays synced via CSS custom properties.
  * - Static background pass (#desk-bg-canvas, z-index: 1):
- *   Renders `assets/desk-scene/scene-bg.webp?v=156` (2220x1770 1.5x master).
- *   On mobile (<1024px), composites Stage 1 character layers directly in 2D (no WebGL/Stage 2).
+ *   Renders `assets/desk-scene/scene-bg.webp?v=157` (2220x1770 1.5x master).
+ *   On mobile (<1024px), composites character layers directly in 2D (no WebGL overhead).
  * - Live HTML monitor layer (#desk-monitor-screen, z-index: 2):
  *   Dynamically synced via `--mon-left`, `--mon-top`, `--mon-width`, `--mon-height`.
  * - Dynamic WebGL foreground pass (#desk-char-canvas, z-index: 3, desktop >=1024px):
- *   1. `neckBed` (`ryan-neck-bed.webp?v=156`, 320x168, 38% cervical hinge, premultiplied alpha)
- *   2. `head` (Stage 1 `ryan-head.webp?v=156` -> Stage 2 5-pose optical-flow morph + soft Sandstone rolloff)
- *   3. `chinShadow` (elliptical contact AO with right-turn jaw-lift scaling & opacity rolloff)
- *   4. `body` (`ryan-body.webp?v=156`, 766x848, locked stationary collar/arm/chair, premultiplied alpha)
+ *   1. `neckBed` (`ryan-neck-bed.webp?v=157`, 320x168, premultiplied alpha)
+ *   2. `head` (`ryan-head.webp?v=157`, cleaned silhouette + studio desk-lamp lighting match)
+ *   3. `chinShadow` (soft elliptical contact AO)
+ *   4. `body` (`ryan-body.webp?v=157`, 766x848, subtle thoracic breathing + warm desk-lamp rim)
  */
 
-const ASSET_V = '156';
+const ASSET_V = '157';
 const SCENE_W = 1480;
 const SCENE_H = 1180;
 
@@ -37,10 +37,9 @@ const BODY_BOUNDS = { x0: 585, y0: 594, x1: 968, y1: 1018 };
 const HEAD_BOUNDS = { x0: 656, y0: 428, x1: 884, y1: 660 };
 const CHIN_BOUNDS = { x0: 704, y0: 604, x1: 742, y1: 626 };
 
-// Cervical & cranial pivots in master space
+// Anatomical pivots in master space
 const NECK_BASE_PIVOT = { x: 754, y: 626 };
 const HEAD_ATLAS_PIVOT = { x: 754, y: 584 };
-const HEAD_CENTER = { x: 754, y: 533 };
 const BODY_PIVOT = { x: 760, y: 840 };
 const CHIN_PIVOT = { x: 722, y: 615 };
 
@@ -76,12 +75,6 @@ function loadImage(src) {
   });
 }
 
-async function loadFlowAtlasBytes(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed loading flow atlas: ${res.status}`);
-  return new Uint8Array(await res.arrayBuffer());
-}
-
 function makeChinShadowCanvas() {
   const c = document.createElement('canvas');
   c.width = 96;
@@ -103,7 +96,7 @@ function makeChinShadowCanvas() {
 }
 
 // =========================================================================
-// Minimal 4x4 Column-Major Matrix Math (Matches THREE.PerspectiveCamera & Euler 'XYZ')
+// Minimal 4x4 Column-Major Matrix Math
 // =========================================================================
 function mat4Mul(a, b, out = new Float32Array(16)) {
   for (let col = 0; col < 4; col++) {
@@ -137,34 +130,17 @@ function mat4PerspectiveView(fovDeg, aspect, near, far, camZ) {
   return mat4Mul(proj, view);
 }
 
-// T(tx, ty, tz) * Rx(rx) * Ry(ry) * Rz(rz) * S(sx, sy, 1) — exact Three.js Euler('XYZ')
-function mat4TRS(tx, ty, tz, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1) {
-  const cx = Math.cos(rx), sxr = Math.sin(rx);
-  const cy = Math.cos(ry), syr = Math.sin(ry);
-  const cz = Math.cos(rz), szr = Math.sin(rz);
-
-  const ae = cy * cz;
-  const af = -cy * szr;
-  const ag = syr;
-
-  const be = sxr * syr * cz + cx * szr;
-  const bf = -sxr * syr * szr + cx * cz;
-  const bg = -sxr * cy;
-
-  const ce = -cx * syr * cz + sxr * szr;
-  const cf = cx * syr * szr + sxr * cz;
-  const cg = cx * cy;
-
+function mat4Translate(tx, ty, tz) {
   return new Float32Array([
-    ae * sx, be * sx, ce * sx, 0,
-    af * sy, bf * sy, cf * sy, 0,
-    ag,      bg,      cg,      0,
-    tx,      ty,      tz,      1
+    1, 0, 0, 0,
+    0, 1, 0, 0,
+    0, 0, 1, 0,
+    tx, ty, tz, 1
   ]);
 }
 
 // =========================================================================
-// Shaders (Basic Premultiplied Plane + Bidirectional Optical-Flow Head)
+// Shaders (Premultiplied Studio Plane + Studio-Matched Editorial Head)
 // =========================================================================
 const BASIC_VS = `
   attribute vec3 aPos;
@@ -204,79 +180,22 @@ const BASIC_FS = `
   }
 `;
 
-const HEAD_VS = `
-  attribute vec3 aPos;
-  attribute vec2 aUv;
-  attribute float aCrownMask;
-  uniform mat4 uMvp;
-  uniform float uCrownLag;
-  varying vec2 vUv;
-  varying vec2 vFlowLocal;
-  void main() {
-    vUv = aUv;
-    vFlowLocal = aUv;
-    vec3 p = aPos;
-    p.x += aCrownMask * uCrownLag * 0.0025;
-    gl_Position = uMvp * vec4(p, 1.0);
-  }
-`;
-
 const HEAD_FS = `
   precision highp float;
-  uniform sampler2D uMapC0;
-  uniform sampler2D uMapC1;
-  uniform sampler2D uMapRest;
-  uniform sampler2D uMapC2;
-  uniform sampler2D uMapC3;
-  uniform sampler2D uFlowAtlas;
-  uniform float uAngle;
-  uniform float uHoverReady;
+  uniform sampler2D uMap;
   varying vec2 vUv;
-  varying vec2 vFlowLocal;
-
-  vec4 sampleMorph(sampler2D texA, sampler2D texB, vec2 qOrigin, float t) {
-    float wt = clamp(t, 0.0, 1.0);
-    vec2 qCoord = vec2(vFlowLocal.x, 1.0 - vFlowLocal.y);
-    vec2 atlasUv = qOrigin + clamp(qCoord, 0.004, 0.996) * 0.5;
-    vec4 fl = texture2D(uFlowAtlas, atlasUv);
-    vec2 fAB = (fl.rg - 128.0 / 255.0) * (255.0 / 127.0) * 0.16;
-    vec2 fBA = (fl.ba - 128.0 / 255.0) * (255.0 / 127.0) * 0.16;
-
-    vec4 a = texture2D(texA, clamp(vUv + fBA * wt, 0.0, 1.0));
-    vec4 b = texture2D(texB, clamp(vUv + fAB * (1.0 - wt), 0.0, 1.0));
-    float wA = a.a * (1.0 - wt);
-    float wB = b.a * wt;
-    float outA = mix(a.a, b.a, wt);
-    vec3 straightRgb = (a.rgb * wA + b.rgb * wB) / max(wA + wB, 1e-4);
-    return vec4(straightRgb, outA);
-  }
-
   void main() {
-    vec4 outCol;
-    if (uHoverReady < 0.5) {
-      outCol = texture2D(uMapRest, vUv);
-    } else if (uAngle <= -0.48) {
-      outCol = sampleMorph(uMapC0, uMapC1, vec2(0.0, 0.0), (uAngle + 1.0) / 0.52);
-    } else if (uAngle <= 0.0) {
-      outCol = sampleMorph(uMapC1, uMapRest, vec2(0.5, 0.0), (uAngle + 0.48) / 0.48);
-    } else if (uAngle <= 0.48) {
-      outCol = sampleMorph(uMapRest, uMapC2, vec2(0.0, 0.5), uAngle / 0.48);
-    } else {
-      outCol = sampleMorph(uMapC2, uMapC3, vec2(0.5, 0.5), (uAngle - 0.48) / 0.52);
-    }
-
-    if (outCol.a < 0.004) discard;
-
-    // Soft Sandstone daylight highlight rolloff + subtle right-side desk lamp rim & monitor bounce
-    float sideGrad = clamp((0.5 - vFlowLocal.x) * 1.6, -1.0, 1.0);
-    float lightShift = clamp(-uAngle, -1.0, 1.0) * sideGrad * 0.022;
-    vec3 warmShift = vec3(1.04, 0.98, 0.92) * lightShift;
-    float headLampRim = smoothstep(0.64, 0.96, vFlowLocal.x) * smoothstep(0.22, 0.78, vFlowLocal.y) * 0.028;
-    float headMonBounce = smoothstep(0.28, 0.72, vFlowLocal.x) * smoothstep(0.10, 0.55, vFlowLocal.y) * 0.012;
-    vec3 studioWarmth = warmShift + vec3(1.0, 0.88, 0.72) * headLampRim + vec3(0.96, 0.92, 0.86) * headMonBounce;
-    outCol.rgb = clamp(outCol.rgb + studioWarmth * (1.0 - outCol.rgb), 0.0, 1.0);
-
-    gl_FragColor = vec4(outCol.rgb * outCol.a, outCol.a);
+    vec4 col = texture2D(uMap, vUv);
+    if (col.a < 0.004) discard;
+    vec3 rgb = col.rgb;
+    // Match studio directional lighting: subtle cool-left falloff, warm right desk-lamp rim
+    float leftFalloff = smoothstep(0.62, 0.12, vUv.x) * 0.045;
+    rgb *= (1.0 - leftFalloff);
+    float headLampRim = smoothstep(0.60, 0.96, vUv.x) * smoothstep(0.20, 0.82, vUv.y) * 0.036;
+    float headMonBounce = smoothstep(0.28, 0.72, vUv.x) * smoothstep(0.10, 0.55, vUv.y) * 0.014;
+    vec3 studioWarmth = vec3(1.0, 0.88, 0.72) * headLampRim + vec3(0.96, 0.92, 0.86) * headMonBounce;
+    rgb = clamp(rgb + studioWarmth * (1.0 - rgb), 0.0, 1.0);
+    gl_FragColor = vec4(rgb * col.a, col.a);
   }
 `;
 
@@ -314,8 +233,6 @@ function buildGridData(bounds, cols, rows, pivot, optionsGrid = {}) {
   const vertCount = (cols + 1) * (rows + 1);
   const baseSX = new Float32Array(vertCount);
   const baseSY = new Float32Array(vertCount);
-  const reliefZ = new Float32Array(vertCount);
-  const crownMask = new Float32Array(vertCount);
   const breathMask = new Float32Array(vertCount);
   const uvs = new Float32Array(vertCount * 2);
   const positions = new Float32Array(vertCount * 3);
@@ -332,16 +249,11 @@ function buildGridData(bounds, cols, rows, pivot, optionsGrid = {}) {
       uvs[vi * 2] = u;
       uvs[vi * 2 + 1] = v;
 
-      if (optionsGrid.isCranial) {
-        const dx = (sx - HEAD_CENTER.x) / 86;
-        const dy = (sy - HEAD_CENTER.y) / 86;
-        const r2 = Math.min(1, dx * dx + dy * dy);
-        reliefZ[vi] = Math.sqrt(Math.max(0, 1 - r2)) * 0.052;
-        crownMask[vi] = smoothstep(545, 442, sy);
-      }
       if (optionsGrid.isTorso) {
         // Upper shoulders/collar lift gently with breathing; lower chair/desk stays 100% locked
         breathMask[vi] = smoothstep(860, 620, sy);
+      } else if (optionsGrid.fullBreath) {
+        breathMask[vi] = 1.0;
       }
       vi++;
     }
@@ -371,15 +283,12 @@ function buildGridData(bounds, cols, rows, pivot, optionsGrid = {}) {
     vertCount,
     baseSX,
     baseSY,
-    reliefZ,
-    crownMask,
     breathMask,
     uvs,
     positions,
     indices,
     posBuf: null,
     uvBuf: null,
-    crownBuf: null,
     breathBuf: null,
     idxBuf: null
   };
@@ -411,8 +320,6 @@ export function initDeskScene3D(options = {}) {
   let headRestImg = null;
 
   let stage1Ready = false;
-  let stage2Started = false;
-  let hoverReady = false;
 
   // WebGL state (lazily created on desktop >= 1024px)
   let gl = null;
@@ -430,18 +337,13 @@ export function initDeskScene3D(options = {}) {
     neckBed: null,
     body: null,
     chinShadow: null,
-    rest: null,
-    c0: null,
-    c1: null,
-    c2: null,
-    c3: null,
-    flowAtlas: null
+    rest: null
   };
 
-  const neckBedGrid = buildGridData(NECK_BOUNDS, 12, 10, NECK_BASE_PIVOT);
-  const bodyGrid = buildGridData(BODY_BOUNDS, 28, 28, BODY_PIVOT, { isTorso: true });
-  const headGrid = buildGridData(HEAD_BOUNDS, 28, 28, HEAD_ATLAS_PIVOT, { isCranial: true });
-  const chinShadowGrid = buildGridData(CHIN_BOUNDS, 2, 2, CHIN_PIVOT);
+  const neckBedGrid = buildGridData(NECK_BOUNDS, 4, 4, NECK_BASE_PIVOT, { fullBreath: true });
+  const bodyGrid = buildGridData(BODY_BOUNDS, 16, 16, BODY_PIVOT, { isTorso: true });
+  const headGrid = buildGridData(HEAD_BOUNDS, 4, 4, HEAD_ATLAS_PIVOT, { fullBreath: true });
+  const chinShadowGrid = buildGridData(CHIN_BOUNDS, 2, 2, CHIN_PIVOT, { fullBreath: true });
   const allGrids = [neckBedGrid, bodyGrid, headGrid, chinShadowGrid];
 
   let projView = mat4PerspectiveView(FOV_DEG, 1, 0.1, 30, CAM_Z);
@@ -485,21 +387,6 @@ export function initDeskScene3D(options = {}) {
     if (aniso && anisoExt && maxAniso > 1) {
       gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
     }
-    gl.bindTexture(gl.TEXTURE_2D, null);
-    return tex;
-  }
-
-  function uploadFlowAtlasTexture(bytes) {
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
-    gl.bindTexture(gl.TEXTURE_2D, null);
     return tex;
   }
 
@@ -512,15 +399,9 @@ export function initDeskScene3D(options = {}) {
     gl.bindBuffer(gl.ARRAY_BUFFER, grid.uvBuf);
     gl.bufferData(gl.ARRAY_BUFFER, grid.uvs, gl.STATIC_DRAW);
 
-    if (grid === headGrid) {
-      grid.crownBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, grid.crownBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, grid.crownMask, gl.STATIC_DRAW);
-    } else {
-      grid.breathBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, grid.breathBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, grid.breathMask, gl.STATIC_DRAW);
-    }
+    grid.breathBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, grid.breathBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, grid.breathMask, gl.STATIC_DRAW);
 
     grid.idxBuf = gl.createBuffer();
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grid.idxBuf);
@@ -529,14 +410,14 @@ export function initDeskScene3D(options = {}) {
 
   function ensureWebGL() {
     if (gl) return true;
-    if (webglFailed || destroyed) return false;
+    if (webglFailed) return false;
 
-    // A canvas bound to '2d' cannot switch to 'webgl'; clone a fresh node on resize <1024 -> >=1024
+    // If mobile 2D context was previously acquired, replace canvas cleanly before creating WebGL
     if (charCtx2D) {
+      const fresh = charCanvas.cloneNode(false);
       charCanvas.removeEventListener('webglcontextlost', onContextLost);
-      const freshCanvas = charCanvas.cloneNode(false);
-      charCanvas.replaceWith(freshCanvas);
-      charCanvas = freshCanvas;
+      charCanvas.parentNode.replaceChild(fresh, charCanvas);
+      charCanvas = fresh;
       charCanvas.addEventListener('webglcontextlost', onContextLost);
       charCtx2D = null;
     }
@@ -581,21 +462,14 @@ export function initDeskScene3D(options = {}) {
         uRimStrength: gl.getUniformLocation(basicProg, 'uRimStrength')
       };
 
-      headProg = createProgram(gl, HEAD_VS, HEAD_FS);
+      headProg = createProgram(gl, BASIC_VS, HEAD_FS);
       headLoc = {
         aPos: gl.getAttribLocation(headProg, 'aPos'),
         aUv: gl.getAttribLocation(headProg, 'aUv'),
-        aCrownMask: gl.getAttribLocation(headProg, 'aCrownMask'),
+        aBreathMask: gl.getAttribLocation(headProg, 'aBreathMask'),
         uMvp: gl.getUniformLocation(headProg, 'uMvp'),
-        uCrownLag: gl.getUniformLocation(headProg, 'uCrownLag'),
-        uAngle: gl.getUniformLocation(headProg, 'uAngle'),
-        uHoverReady: gl.getUniformLocation(headProg, 'uHoverReady'),
-        uMapC0: gl.getUniformLocation(headProg, 'uMapC0'),
-        uMapC1: gl.getUniformLocation(headProg, 'uMapC1'),
-        uMapRest: gl.getUniformLocation(headProg, 'uMapRest'),
-        uMapC2: gl.getUniformLocation(headProg, 'uMapC2'),
-        uMapC3: gl.getUniformLocation(headProg, 'uMapC3'),
-        uFlowAtlas: gl.getUniformLocation(headProg, 'uFlowAtlas')
+        uBreathLift: gl.getUniformLocation(headProg, 'uBreathLift'),
+        uMap: gl.getUniformLocation(headProg, 'uMap')
       };
 
       allGrids.forEach(initGridBuffers);
@@ -636,35 +510,10 @@ export function initDeskScene3D(options = {}) {
     webglDirty = true;
   }
 
-  function startStage2IfDesktop() {
-    if (stage2Started || destroyed || window.innerWidth < 1024 || !gl) return;
-    stage2Started = true;
-
-    Promise.all([
-      loadImage(`assets/desk-scene/ryan-head-card0.webp?v=${ASSET_V}`),
-      loadImage(`assets/desk-scene/ryan-head-card1.webp?v=${ASSET_V}`),
-      loadImage(`assets/desk-scene/ryan-head-card2.webp?v=${ASSET_V}`),
-      loadImage(`assets/desk-scene/ryan-head-card3.webp?v=${ASSET_V}`),
-      loadFlowAtlasBytes(`assets/desk-scene/flow-atlas.bin?v=${ASSET_V}`)
-    ])
-      .then(([c0, c1, c2, c3, flowBytes]) => {
-        if (destroyed || !gl) return;
-        textures.c0 = uploadImageTexture(c0, { premultiply: false, mipmap: true, aniso: true });
-        textures.c1 = uploadImageTexture(c1, { premultiply: false, mipmap: true, aniso: true });
-        textures.c2 = uploadImageTexture(c2, { premultiply: false, mipmap: true, aniso: true });
-        textures.c3 = uploadImageTexture(c3, { premultiply: false, mipmap: true, aniso: true });
-        textures.flowAtlas = uploadFlowAtlasTexture(flowBytes);
-        hoverReady = true;
-        webglDirty = true;
-        ensureRunning();
-      })
-      .catch(() => {
-        // Stage 1 rest pose remains crisp and intact even if Stage 2 fails
-      });
-  }
-
   const onContextLost = (e) => {
     e.preventDefault();
+    gl = null;
+    webglFailed = true;
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
@@ -689,7 +538,7 @@ export function initDeskScene3D(options = {}) {
         const w = sceneToWorld(grid.baseSX[i], grid.baseSY[i]);
         pos[i * 3] = w.wx - pivW.wx;
         pos[i * 3 + 1] = w.wy - pivW.wy;
-        pos[i * 3 + 2] = grid.reliefZ[i];
+        pos[i * 3 + 2] = 0.0;
       }
       gl.bindBuffer(gl.ARRAY_BUFFER, grid.posBuf);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
@@ -712,6 +561,7 @@ export function initDeskScene3D(options = {}) {
   }
 
   function renderBackgroundPlate() {
+    if (!bgCtx) return;
     bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
     if (!bgImage) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -735,6 +585,24 @@ export function initDeskScene3D(options = {}) {
     drawCroppedLayer2D(charCtx2D, bodyImg, BODY_BOUNDS, dpr);
   }
 
+  function bindGridAttribs(grid, loc) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, grid.posBuf);
+    gl.enableVertexAttribArray(loc.aPos);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, grid.uvBuf);
+    gl.enableVertexAttribArray(loc.aUv);
+    gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, 0, 0);
+
+    if (loc.aBreathMask >= 0 && grid.breathBuf) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, grid.breathBuf);
+      gl.enableVertexAttribArray(loc.aBreathMask);
+      gl.vertexAttribPointer(loc.aBreathMask, 1, gl.FLOAT, false, 0, 0);
+    }
+
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grid.idxBuf);
+  }
+
   function drawBasicMesh(grid, tex, mvp, opacity, breathLift = 0.0, rimStrength = 0.0) {
     if (!tex) return;
     gl.useProgram(basicProg);
@@ -745,61 +613,19 @@ export function initDeskScene3D(options = {}) {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(basicLoc.uMap, 0);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, grid.posBuf);
-    gl.enableVertexAttribArray(basicLoc.aPos);
-    gl.vertexAttribPointer(basicLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, grid.uvBuf);
-    gl.enableVertexAttribArray(basicLoc.aUv);
-    gl.vertexAttribPointer(basicLoc.aUv, 2, gl.FLOAT, false, 0, 0);
-
-    if (basicLoc.aBreathMask >= 0 && grid.breathBuf) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, grid.breathBuf);
-      gl.enableVertexAttribArray(basicLoc.aBreathMask);
-      gl.vertexAttribPointer(basicLoc.aBreathMask, 1, gl.FLOAT, false, 0, 0);
-    }
-
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grid.idxBuf);
+    bindGridAttribs(grid, basicLoc);
     gl.drawElements(gl.TRIANGLES, grid.indices.length, gl.UNSIGNED_SHORT, 0);
   }
 
-  function drawHeadMesh(mvp, angle, crownLag) {
+  function drawHeadMesh(mvp, breathLift) {
     if (!textures.rest) return;
     gl.useProgram(headProg);
     gl.uniformMatrix4fv(headLoc.uMvp, false, mvp);
-    gl.uniform1f(headLoc.uAngle, angle);
-    gl.uniform1f(headLoc.uCrownLag, crownLag);
-    gl.uniform1f(headLoc.uHoverReady, hoverReady ? 1.0 : 0.0);
-
-    const restTex = textures.rest;
-    const slots = [
-      [headLoc.uMapC0, textures.c0 || restTex],
-      [headLoc.uMapC1, textures.c1 || restTex],
-      [headLoc.uMapRest, restTex],
-      [headLoc.uMapC2, textures.c2 || restTex],
-      [headLoc.uMapC3, textures.c3 || restTex],
-      [headLoc.uFlowAtlas, textures.flowAtlas || restTex]
-    ];
-    for (let i = 0; i < slots.length; i++) {
-      gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, slots[i][1]);
-      gl.uniform1i(slots[i][0], i);
-    }
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, headGrid.posBuf);
-    gl.enableVertexAttribArray(headLoc.aPos);
-    gl.vertexAttribPointer(headLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, headGrid.uvBuf);
-    gl.enableVertexAttribArray(headLoc.aUv);
-    gl.vertexAttribPointer(headLoc.aUv, 2, gl.FLOAT, false, 0, 0);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, headGrid.crownBuf);
-    gl.enableVertexAttribArray(headLoc.aCrownMask);
-    gl.vertexAttribPointer(headLoc.aCrownMask, 1, gl.FLOAT, false, 0, 0);
-
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, headGrid.idxBuf);
+    gl.uniform1f(headLoc.uBreathLift, breathLift);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, textures.rest);
+    gl.uniform1i(headLoc.uMap, 0);
+    bindGridAttribs(headGrid, headLoc);
     gl.drawElements(gl.TRIANGLES, headGrid.indices.length, gl.UNSIGNED_SHORT, 0);
   }
 
@@ -808,53 +634,20 @@ export function initDeskScene3D(options = {}) {
     gl.viewport(0, 0, charCanvas.width, charCanvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    const neckEuler = angleToEuler(neckSpring.pos);
-    const headEuler = angleToEuler(headSpring.pos);
-    // Subtle human mid-sweep chin arc dip during head turn
-    const pitchDip = -Math.min(0.014, Math.abs(headSpring.vel) * 0.0045);
+    // Layer 1: neck bed
+    const neckModel = mat4Translate(neckPosW.wx, neckPosW.wy, 0.0);
+    drawBasicMesh(neckBedGrid, textures.neckBed, mat4Mul(projView, neckModel), 1.0, currentBreathLift, 0.025);
 
-    // Layer 1 (lower neck hinge: 38% turn led by neckSpring + unified breathing lift)
-    const neckModel = mat4TRS(
-      neckPosW.wx,
-      neckPosW.wy + currentBreathLift,
-      0.0,
-      neckEuler.pitch * 0.38,
-      neckEuler.yaw * 0.38,
-      neckEuler.roll * 0.38
-    );
-    drawBasicMesh(neckBedGrid, textures.neckBed, mat4Mul(projView, neckModel), 1.0, 0.0, 0.025);
+    // Layer 2: calm studio-matched head
+    const headModel = mat4Translate(atlasPosW.wx, atlasPosW.wy, 0.002);
+    drawHeadMesh(mat4Mul(projView, headModel), currentBreathLift);
 
-    // Layer 2 (cranial dome atop C1 atlas: residual 62% + natural chin arc dip)
-    const headLocal = mat4TRS(
-      atlasPosW.wx - neckPosW.wx,
-      atlasPosW.wy - neckPosW.wy,
-      0.002,
-      headEuler.pitch + pitchDip - neckEuler.pitch * 0.38,
-      headEuler.yaw - neckEuler.yaw * 0.38,
-      headEuler.roll - neckEuler.roll * 0.38
-    );
-    const headModel = mat4Mul(neckModel, headLocal);
-    drawHeadMesh(mat4Mul(projView, headModel), headSpring.pos, crownSpring.pos - headSpring.pos);
+    // Layer 3: soft chin contact AO
+    const chinModel = mat4Translate(chinRestPos.wx, chinRestPos.wy, 0.004);
+    drawBasicMesh(chinShadowGrid, textures.chinShadow, mat4Mul(projView, chinModel), 0.42, currentBreathLift, 0.0);
 
-    // Layer 3 (soft dynamic chin contact AO shadow with right-turn jaw-lift occlusion + breathing lift)
-    const rightTurn = Math.max(0, headSpring.pos);
-    const chinScaleX = 1.0 + rightTurn * 0.15;
-    const chinScaleY = 1.0 + rightTurn * 0.2;
-    const chinOpacity = Math.max(0, 0.45 - Math.abs(headSpring.pos) * 0.08 - rightTurn * 0.08);
-    const chinModel = mat4TRS(
-      chinRestPos.wx + crownSpring.pos * 0.0045,
-      chinRestPos.wy - Math.abs(crownSpring.pos) * 0.0012 + currentBreathLift,
-      0.004,
-      0,
-      0,
-      0,
-      chinScaleX,
-      chinScaleY
-    );
-    drawBasicMesh(chinShadowGrid, textures.chinShadow, mat4Mul(projView, chinModel), chinOpacity, 0.0, 0.0);
-
-    // Layer 4 (upper shoulders/collar gently lift via aBreathMask; chair & desk stay locked + warm desk-lamp rim)
-    const bodyModel = mat4TRS(bodyPosW.wx, bodyPosW.wy, 0.005);
+    // Layer 4: upper shoulders/collar lift gently with breathing; chair & desk stay locked
+    const bodyModel = mat4Translate(bodyPosW.wx, bodyPosW.wy, 0.005);
     drawBasicMesh(bodyGrid, textures.body, mat4Mul(projView, bodyModel), 1.0, currentBreathLift, 0.04);
 
     webglDirty = false;
@@ -876,7 +669,6 @@ export function initDeskScene3D(options = {}) {
         charCanvas.width = viewW * dpr;
         charCanvas.height = viewH * dpr;
         projView = mat4PerspectiveView(FOV_DEG, viewW / viewH, 0.1, 30, CAM_Z);
-        if (stage1Ready) startStage2IfDesktop();
       }
     } else {
       charCanvas.width = viewW * dpr;
@@ -922,7 +714,7 @@ export function initDeskScene3D(options = {}) {
     renderBackgroundPlate();
     if (gl) {
       syncRigGeometry();
-      applyPoseAtTime(performance.now());
+      applyAmbientAtTime(performance.now());
       renderWebGL();
     } else {
       renderMobileCharacter2D();
@@ -935,71 +727,20 @@ export function initDeskScene3D(options = {}) {
   }
 
   // =========================================================================
-  // 3. LAYERED CRITICAL-SPRING ANATOMY + IDLE GPU GATING
+  // 3. CALM AMBIENT BREATHING + INTERACTIVE CAT + IDLE GPU GATING
   // =========================================================================
-  const CARD_ANGLE_TARGETS = {
-    rest: 0.0,
-    0: -1.0,
-    1: -0.48,
-    2: 0.48,
-    3: 1.0
-  };
-
-  function angleToEuler(a) {
-    const absA = Math.min(1.0, Math.abs(a));
-    const sign = a < 0 ? -1 : a > 0 ? 1 : 0;
-    return {
-      yaw: sign * 0.020 * absA,
-      pitch: -0.016 * absA,
-      roll: sign * 0.008 * absA
-    };
-  }
-
-  function makeSpring(omega, zeta) {
-    return { pos: 0.0, vel: 0.0, target: 0.0, omega, zeta };
-  }
-
-  function isSpringActive(s) {
-    return s.vel !== 0.0 || s.pos !== s.target;
-  }
-
-  function stepSpring(s, dt) {
-    const k = s.omega * s.omega;
-    const c = 2.0 * s.zeta * s.omega;
-    const acc = k * (s.target - s.pos) - c * s.vel;
-    s.vel += acc * dt;
-    s.pos += s.vel * dt;
-    if (Math.abs(s.target - s.pos) < 0.0002 && Math.abs(s.vel) < 0.0004) {
-      s.pos = s.target;
-      s.vel = 0.0;
-    }
-  }
-
-  const neckSpring = makeSpring(11.6, 0.95);
-  const headSpring = makeSpring(9.8, 0.92);
-  const crownSpring = makeSpring(8.6, 0.95);
-  let lastPhysicsTime = performance.now();
-  let currentCardKey = 'rest';
-  let ambientGaze = 0.0;
   let currentBreathLift = 0.0;
-
   let isPaused = false;
   let prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rafId = null;
 
-  function applyPoseAtTime(now) {
-    const rawDt = Math.max(0, Math.min(0.05, (now - lastPhysicsTime) / 1000));
-    lastPhysicsTime = now;
-
+  function applyAmbientAtTime(now) {
     if (prefersReducedMotion || window.innerWidth < 1024) {
-      if (neckSpring.pos !== 0 || headSpring.pos !== 0 || crownSpring.pos !== 0 || currentBreathLift !== 0) {
+      if (currentBreathLift !== 0) {
+        currentBreathLift = 0.0;
         webglDirty = true;
       }
-      neckSpring.pos = neckSpring.vel = neckSpring.target = 0;
-      headSpring.pos = headSpring.vel = headSpring.target = 0;
-      crownSpring.pos = crownSpring.vel = crownSpring.target = 0;
-      currentBreathLift = 0.0;
     } else {
       // Gentle ~4.8s asymmetric thoracic breathing cycle (inhale 40%, exhale 60%)
       const bCycle = (now % 4800) / 4800;
@@ -1011,34 +752,12 @@ export function initDeskScene3D(options = {}) {
         currentBreathLift = nextBreathLift;
         webglDirty = true;
       }
-
-      // Subtle organic idle gaze micro-drift (+-0.015) when at rest & cursor is centered/still
-      if (currentCardKey === 'rest') {
-        const idleDrift = Math.abs(ambientGaze) < 0.001
-          ? Math.sin(now * 0.00055) * 0.010 + Math.sin(now * 0.00091 + 1.3) * 0.005
-          : 0.0;
-        const restTarget = ambientGaze + idleDrift;
-        neckSpring.target = restTarget;
-        headSpring.target = restTarget;
-      }
-
-      if (rawDt > 0 && (isSpringActive(neckSpring) || isSpringActive(headSpring) || isSpringActive(crownSpring))) {
-        const steps = Math.max(1, Math.ceil(rawDt / 0.004));
-        const dt = rawDt / steps;
-        for (let s = 0; s < steps; s++) {
-          stepSpring(neckSpring, dt);
-          stepSpring(headSpring, dt);
-          crownSpring.target = headSpring.pos;
-          stepSpring(crownSpring, dt);
-        }
-        webglDirty = true;
-      }
     }
 
     renderCatFrame(now);
   }
 
-  // H7: Interactive Cat Hover (ear flick) & Click (2s gentle half-wake head lift)
+  // Interactive Cat Hover (ear flick) & Click (2s gentle half-wake head lift)
   let catHoverFlickAt = -10000;
   let catWakeStartAt = -10000;
 
@@ -1059,7 +778,7 @@ export function initDeskScene3D(options = {}) {
     catCanvas.addEventListener('click', onCatClick);
   }
 
-  // Natural snoozing ribcage breathing (~4.3s) + ear twitch (~9.6s) + H7 interactive wake on 1:1 cropped 436x200 cat sprite
+  // Natural snoozing ribcage breathing (~4.3s) + ear twitch (~9.6s) + interactive wake on 1:1 cropped 436x200 cat sprite
   function renderCatFrame(now) {
     if (!catCanvas || !catCtx || !catImage) return;
     const CW = catCanvas.width;
@@ -1116,14 +835,8 @@ export function initDeskScene3D(options = {}) {
 
   let lastIdleFrameAt = 0;
 
-  function isSceneInteractive(now) {
-    return (
-      isSpringActive(neckSpring) ||
-      isSpringActive(headSpring) ||
-      isSpringActive(crownSpring) ||
-      (now - catHoverFlickAt) < 380 ||
-      (now - catWakeStartAt) < 2100
-    );
+  function isCatInteractive(now) {
+    return (now - catHoverFlickAt) < 380 || (now - catWakeStartAt) < 2100;
   }
 
   function tick(now) {
@@ -1132,11 +845,10 @@ export function initDeskScene3D(options = {}) {
       return;
     }
 
-    // Throttle idle-only ambient breathing/cat frames to ~28fps; jump immediately to 60/120fps on interaction
-    const interactive = isSceneInteractive(now);
-    if (interactive || (now - lastIdleFrameAt) >= 36) {
+    // Throttle idle-only ambient breathing/cat frames to ~28fps; jump immediately to 60/120fps on cat interaction
+    if (isCatInteractive(now) || (now - lastIdleFrameAt) >= 36) {
       lastIdleFrameAt = now;
-      applyPoseAtTime(now);
+      applyAmbientAtTime(now);
       if (webglDirty) {
         renderWebGL();
       }
@@ -1152,43 +864,18 @@ export function initDeskScene3D(options = {}) {
   function ensureRunning() {
     if (isPaused || destroyed) return;
     if (prefersReducedMotion) {
-      applyPoseAtTime(performance.now());
+      applyAmbientAtTime(performance.now());
       if (webglDirty) renderWebGL();
       return;
     }
     if (!rafId) {
-      lastPhysicsTime = performance.now();
       rafId = requestAnimationFrame(tick);
     }
   }
 
-  function setCardTarget(cardKey) {
-    if (window.innerWidth < 1024) return;
-    const normKey = Object.prototype.hasOwnProperty.call(CARD_ANGLE_TARGETS, cardKey)
-      ? String(cardKey)
-      : 'rest';
-    currentCardKey = normKey;
-    const nextAngle = normKey === 'rest' ? ambientGaze : CARD_ANGLE_TARGETS[normKey];
-    neckSpring.target = nextAngle;
-    headSpring.target = nextAngle;
-    webglDirty = true;
-    ensureRunning();
-  }
-
-  function setAmbientGaze(normX) {
-    if (prefersReducedMotion || window.innerWidth < 1024) {
-      ambientGaze = 0.0;
-      return;
-    }
-    const clamped = clamp(Number(normX) || 0, -1, 1);
-    ambientGaze = clamped * 0.16;
-    if (currentCardKey === 'rest') {
-      neckSpring.target = ambientGaze;
-      headSpring.target = ambientGaze;
-      webglDirty = true;
-      ensureRunning();
-    }
-  }
+  // No-op hooks preserved for API compatibility (Option B: calm editorial stillness)
+  function setCardTarget() {}
+  function setAmbientGaze() {}
 
   function setPaused(paused) {
     isPaused = Boolean(paused);
@@ -1196,7 +883,6 @@ export function initDeskScene3D(options = {}) {
       cancelAnimationFrame(rafId);
       rafId = null;
     } else if (!isPaused) {
-      lastPhysicsTime = performance.now();
       ensureRunning();
     }
   }
@@ -1208,13 +894,13 @@ export function initDeskScene3D(options = {}) {
       rafId = null;
     }
     webglDirty = true;
-    applyPoseAtTime(performance.now());
+    applyAmbientAtTime(performance.now());
     renderWebGL();
     if (!prefersReducedMotion) ensureRunning();
   }
 
   // =========================================================================
-  // 4. TWO-STAGE PROGRESSIVE LOAD
+  // 4. SINGLE-STAGE FAST LOAD
   // =========================================================================
   syncOverlaysAndResize();
 
@@ -1241,11 +927,6 @@ export function initDeskScene3D(options = {}) {
       syncOverlaysAndResize();
       container.classList.add('is-ready');
       ensureRunning();
-
-      // Stage 2: background hover poses + optical-flow atlas (desktop only)
-      if (window.innerWidth >= 1024 && gl) {
-        startStage2IfDesktop();
-      }
     })
     .catch(() => {
       if (!destroyed && typeof options.onFallback === 'function') {
@@ -1284,7 +965,6 @@ export function initDeskScene3D(options = {}) {
       allGrids.forEach((g) => {
         if (g.posBuf) gl.deleteBuffer(g.posBuf);
         if (g.uvBuf) gl.deleteBuffer(g.uvBuf);
-        if (g.crownBuf) gl.deleteBuffer(g.crownBuf);
         if (g.breathBuf) gl.deleteBuffer(g.breathBuf);
         if (g.idxBuf) gl.deleteBuffer(g.idxBuf);
       });
