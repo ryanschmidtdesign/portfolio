@@ -190,8 +190,8 @@
     0 0 0 1px rgba(200, 90, 50, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  /* Terracotta Ember Glows for interactive states */
-  --glow-accent: 0 4px 18px rgba(200, 90, 50, 0.28);
+  /* Neutral grounded elevation shadow for interactive accents */
+  --glow-accent: 0 4px 14px -2px rgba(28, 20, 15, 0.14);
 
   /* === Neutrals & Inks === */
   --slate-900: #171412;
@@ -218,7 +218,7 @@
   --red: #991B1B;
 
   /* Focus */
-  --focus-ring: 0 0 0 3px rgb(var(--rgb-cool) / 0.25), 0 0 16px rgb(var(--rgb-cool) / 0.35);
+  --focus-ring: 0 0 0 3px rgb(var(--rgb-cool) / 0.22);
   --focus-outline: 2px solid var(--accent);
 
   /* Article type ramp - opens H2/H3 separation */

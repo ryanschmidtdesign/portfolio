@@ -1063,7 +1063,7 @@ function seedIntro() {
   seedNode.className = 'msg bot';
   seedNode.dataset.seeded = 'true';
   seedNode.innerHTML = `
-    <div class="seed-eyebrow">✦ Portfolio Intelligence</div>
+    <div class="seed-eyebrow">Portfolio Q&amp;A</div>
     <p>${escapeHtml(SEED_TEXT)}</p>
     <div class="seed-badges">
       <span class="seed-badge">Role-Fit Evaluation</span>

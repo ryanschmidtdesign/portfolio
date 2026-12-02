@@ -70,7 +70,6 @@ html {
 ::selection {
   background-color: rgba(200, 90, 50, 0.88);
   color: #FFFFFF;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
 }
 
 /* Global Focus State Polish */
@@ -246,18 +245,6 @@ code {
   .about-prose p a:not([class]),
   .leadership-prose p a:not([class]) {
     transition-duration: 0.01ms !important;
-  }
-
-  /* Fix critical [data-reveal] invisibility bug */
-  [data-reveal],
-  figure.case-study-media[data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  [data-parallax] {
-    transform: none !important;
   }
 }
 
