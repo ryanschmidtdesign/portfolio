@@ -1793,7 +1793,15 @@ body.is-home {
   height: 5px;
   border-radius: 0.5px;
   background: rgba(208, 118, 82, 0.85);
-  animation: dcr-blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-scene-paused) .desk-monitor-screen[data-active-card="0"] .desk-code-preview[data-case="0"] .dcr-caret,
+  body:not(.is-scene-paused) .desk-monitor-screen[data-active-card="1"] .desk-code-preview[data-case="1"] .dcr-caret,
+  body:not(.is-scene-paused) .desk-monitor-screen[data-active-card="2"] .desk-code-preview[data-case="2"] .dcr-caret,
+  body:not(.is-scene-paused) .desk-monitor-screen[data-active-card="3"] .desk-code-preview[data-case="3"] .dcr-caret {
+    animation: dcr-blink 1.1s steps(1) infinite;
+  }
 }
 
 @keyframes dcr-blink {
@@ -1946,8 +1954,8 @@ body.is-home {
 
 @keyframes desk-code-type-pulse {
   0%, 100% { transform: scaleX(1); opacity: 0.92; }
-  45% { transform: scaleX(0.28); opacity: 0.48; }
-  78% { transform: scaleX(1.04); opacity: 1; }
+  45% { transform: scaleX(0.32); opacity: 0.52; }
+  78% { transform: scaleX(1); opacity: 1; }
 }
 
 /* Faint "thinking" pulse on monitor when search bar is focused */
@@ -2241,13 +2249,11 @@ body.is-omnibar-focused .desk-monitor__thinking {
   transition-timing-function: var(--ease-out-strong);
 }
 
-/* H3: Rack-Focus Depth-of-Field Pull on Neighboring Cards */
+/* H3: Rack-Focus Depth-of-Field Pull on Neighboring Cards (quiet opacity/saturation only; neighbors stay still) */
 .home-work-grid:has(.home-project-card:hover, .home-project-card:focus-within)
   .home-project-card:not(:hover):not(:focus-within) {
   opacity: 0.72;
   filter: saturate(0.78);
-  --card-scale: 0.985;
-  --lift-y: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

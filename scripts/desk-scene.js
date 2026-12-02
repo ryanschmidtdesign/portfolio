@@ -162,17 +162,19 @@ const BASIC_FS = `
   uniform sampler2D uMap;
   uniform float uOpacity;
   uniform float uRimStrength;
+  uniform float uLampWarmth;
+  uniform vec3 uBounceColor;
   varying vec2 vUv;
   void main() {
     vec4 col = texture2D(uMap, vUv) * uOpacity;
     if (col.a < 0.002) discard;
     if (uRimStrength > 0.001) {
       vec3 straight = col.rgb / col.a;
-      // Subtle right-side warm desk-lamp rim light + soft monitor bounce on upper shoulders
+      // Subtle right-side warm desk-lamp rim light + dynamic monitor bounce on upper shoulders
       float rightRim = smoothstep(0.56, 0.96, vUv.x) * smoothstep(0.18, 0.78, vUv.y);
-      float monBounce = smoothstep(0.32, 0.72, vUv.x) * smoothstep(0.42, 0.92, vUv.y) * 0.35;
-      vec3 lampTint = vec3(1.0, 0.88, 0.72) * (rightRim * uRimStrength);
-      vec3 bounceTint = vec3(0.96, 0.92, 0.86) * (monBounce * uRimStrength);
+      float monBounce = smoothstep(0.32, 0.72, vUv.x) * smoothstep(0.42, 0.92, vUv.y) * 0.42;
+      vec3 lampTint = vec3(1.0, 0.86, 0.68) * (rightRim * uRimStrength * uLampWarmth);
+      vec3 bounceTint = uBounceColor * (monBounce * uRimStrength);
       straight = clamp(straight + (lampTint + bounceTint) * (1.0 - straight), 0.0, 1.0);
       col.rgb = straight * col.a;
     }
@@ -183,17 +185,19 @@ const BASIC_FS = `
 const HEAD_FS = `
   precision highp float;
   uniform sampler2D uMap;
+  uniform float uLampWarmth;
+  uniform vec3 uBounceColor;
   varying vec2 vUv;
   void main() {
     vec4 col = texture2D(uMap, vUv);
     if (col.a < 0.004) discard;
-    vec3 rgb = col.rgb;
-    // Match studio directional lighting: subtle cool-left falloff, warm right desk-lamp rim
+    vec3 rgb = col.rgb / col.a;
+    // Match studio directional lighting: subtle cool-left falloff, warm right desk-lamp rim, dynamic monitor bounce
     float leftFalloff = smoothstep(0.62, 0.12, vUv.x) * 0.045;
     rgb *= (1.0 - leftFalloff);
-    float headLampRim = smoothstep(0.60, 0.96, vUv.x) * smoothstep(0.20, 0.82, vUv.y) * 0.036;
-    float headMonBounce = smoothstep(0.28, 0.72, vUv.x) * smoothstep(0.10, 0.55, vUv.y) * 0.014;
-    vec3 studioWarmth = vec3(1.0, 0.88, 0.72) * headLampRim + vec3(0.96, 0.92, 0.86) * headMonBounce;
+    float headLampRim = smoothstep(0.60, 0.96, vUv.x) * smoothstep(0.20, 0.82, vUv.y) * 0.036 * uLampWarmth;
+    float headMonBounce = smoothstep(0.28, 0.72, vUv.x) * smoothstep(0.10, 0.55, vUv.y) * 0.022;
+    vec3 studioWarmth = vec3(1.0, 0.86, 0.68) * headLampRim + uBounceColor * headMonBounce;
     rgb = clamp(rgb + studioWarmth * (1.0 - rgb), 0.0, 1.0);
     gl_FragColor = vec4(rgb * col.a, col.a);
   }
@@ -428,7 +432,7 @@ export function initDeskScene3D(options = {}) {
       premultipliedAlpha: true,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'default'
     };
 
     try {
@@ -459,7 +463,9 @@ export function initDeskScene3D(options = {}) {
         uMap: gl.getUniformLocation(basicProg, 'uMap'),
         uOpacity: gl.getUniformLocation(basicProg, 'uOpacity'),
         uBreathLift: gl.getUniformLocation(basicProg, 'uBreathLift'),
-        uRimStrength: gl.getUniformLocation(basicProg, 'uRimStrength')
+        uRimStrength: gl.getUniformLocation(basicProg, 'uRimStrength'),
+        uLampWarmth: gl.getUniformLocation(basicProg, 'uLampWarmth'),
+        uBounceColor: gl.getUniformLocation(basicProg, 'uBounceColor')
       };
 
       headProg = createProgram(gl, BASIC_VS, HEAD_FS);
@@ -469,6 +475,8 @@ export function initDeskScene3D(options = {}) {
         aBreathMask: gl.getAttribLocation(headProg, 'aBreathMask'),
         uMvp: gl.getUniformLocation(headProg, 'uMvp'),
         uBreathLift: gl.getUniformLocation(headProg, 'uBreathLift'),
+        uLampWarmth: gl.getUniformLocation(headProg, 'uLampWarmth'),
+        uBounceColor: gl.getUniformLocation(headProg, 'uBounceColor'),
         uMap: gl.getUniformLocation(headProg, 'uMap')
       };
 
@@ -505,7 +513,7 @@ export function initDeskScene3D(options = {}) {
       textures.body = uploadImageTexture(bodyImg, { premultiply: true, mipmap: true, aniso: true });
     }
     if (!textures.rest && headRestImg) {
-      textures.rest = uploadImageTexture(headRestImg, { premultiply: false, mipmap: true, aniso: true });
+      textures.rest = uploadImageTexture(headRestImg, { premultiply: true, mipmap: true, aniso: true });
     }
     webglDirty = true;
   }
@@ -525,12 +533,22 @@ export function initDeskScene3D(options = {}) {
   // =========================================================================
   // 2. GEOMETRY POSITIONING, 2D BACKGROUND / MOBILE COMPOSITE & OVERLAY SYNC
   // =========================================================================
+  let neckMvp = null;
+  let headMvp = null;
+  let chinMvp = null;
+  let bodyMvp = null;
+
   function syncRigGeometry() {
     if (!gl) return;
     neckPosW = sceneToWorld(NECK_BASE_PIVOT.x, NECK_BASE_PIVOT.y);
     atlasPosW = sceneToWorld(HEAD_ATLAS_PIVOT.x, HEAD_ATLAS_PIVOT.y);
     bodyPosW = sceneToWorld(BODY_PIVOT.x, BODY_PIVOT.y);
     chinRestPos = sceneToWorld(CHIN_PIVOT.x, CHIN_PIVOT.y);
+
+    neckMvp = mat4Mul(projView, mat4Translate(neckPosW.wx, neckPosW.wy, 0.0));
+    headMvp = mat4Mul(projView, mat4Translate(atlasPosW.wx, atlasPosW.wy, 0.002));
+    chinMvp = mat4Mul(projView, mat4Translate(chinRestPos.wx, chinRestPos.wy, 0.004));
+    bodyMvp = mat4Mul(projView, mat4Translate(bodyPosW.wx, bodyPosW.wy, 0.005));
 
     const updateGridVerts = (grid, pivW) => {
       const pos = grid.positions;
@@ -603,13 +621,33 @@ export function initDeskScene3D(options = {}) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grid.idxBuf);
   }
 
+  // Dynamic studio lighting synced to time-of-day & hovered case study monitor tint
+  const MONITOR_BOUNCE_PALETTES = {
+    rest: [0.96, 0.92, 0.86],
+    0: [0.98, 0.84, 0.74], // Dashboards terracotta
+    1: [0.84, 0.90, 0.96], // Member Portal slate
+    2: [0.84, 0.94, 0.86], // Inventory sage
+    3: [0.97, 0.86, 0.78]  // Portfolio warm clay
+  };
+  let targetBounce = MONITOR_BOUNCE_PALETTES.rest;
+  const currentBounce = [0.96, 0.92, 0.86];
+
+  function getLampWarmth() {
+    const tod = container.getAttribute('data-time-of-day');
+    if (tod === 'morning') return 0.72;
+    if (tod === 'evening') return 1.38;
+    return 1.0;
+  }
+
   function drawBasicMesh(grid, tex, mvp, opacity, breathLift = 0.0, rimStrength = 0.0) {
-    if (!tex) return;
+    if (!tex || !mvp) return;
     gl.useProgram(basicProg);
     gl.uniformMatrix4fv(basicLoc.uMvp, false, mvp);
     gl.uniform1f(basicLoc.uOpacity, opacity);
     gl.uniform1f(basicLoc.uBreathLift, breathLift);
     gl.uniform1f(basicLoc.uRimStrength, rimStrength);
+    gl.uniform1f(basicLoc.uLampWarmth, getLampWarmth());
+    gl.uniform3fv(basicLoc.uBounceColor, currentBounce);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(basicLoc.uMap, 0);
@@ -618,10 +656,12 @@ export function initDeskScene3D(options = {}) {
   }
 
   function drawHeadMesh(mvp, breathLift) {
-    if (!textures.rest) return;
+    if (!textures.rest || !mvp) return;
     gl.useProgram(headProg);
     gl.uniformMatrix4fv(headLoc.uMvp, false, mvp);
     gl.uniform1f(headLoc.uBreathLift, breathLift);
+    gl.uniform1f(headLoc.uLampWarmth, getLampWarmth());
+    gl.uniform3fv(headLoc.uBounceColor, currentBounce);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, textures.rest);
     gl.uniform1i(headLoc.uMap, 0);
@@ -635,20 +675,17 @@ export function initDeskScene3D(options = {}) {
     gl.clear(gl.COLOR_BUFFER_BIT);
 
     // Layer 1: neck bed
-    const neckModel = mat4Translate(neckPosW.wx, neckPosW.wy, 0.0);
-    drawBasicMesh(neckBedGrid, textures.neckBed, mat4Mul(projView, neckModel), 1.0, currentBreathLift, 0.025);
+    drawBasicMesh(neckBedGrid, textures.neckBed, neckMvp, 1.0, headBreathLift, 0.025);
 
-    // Layer 2: calm studio-matched head
-    const headModel = mat4Translate(atlasPosW.wx, atlasPosW.wy, 0.002);
-    drawHeadMesh(mat4Mul(projView, headModel), currentBreathLift);
+    // Layer 2: calm studio-matched head (0.78x amplitude, 140ms organic phase lag)
+    drawHeadMesh(headMvp, headBreathLift);
 
-    // Layer 3: soft chin contact AO
-    const chinModel = mat4Translate(chinRestPos.wx, chinRestPos.wy, 0.004);
-    drawBasicMesh(chinShadowGrid, textures.chinShadow, mat4Mul(projView, chinModel), 0.42, currentBreathLift, 0.0);
+    // Layer 3: soft chin contact AO subtly modulated by breath
+    const chinOpacity = 0.42 - (headBreathLift / 0.0022) * 0.035;
+    drawBasicMesh(chinShadowGrid, textures.chinShadow, chinMvp, chinOpacity, headBreathLift, 0.0);
 
     // Layer 4: upper shoulders/collar lift gently with breathing; chair & desk stay locked
-    const bodyModel = mat4Translate(bodyPosW.wx, bodyPosW.wy, 0.005);
-    drawBasicMesh(bodyGrid, textures.body, mat4Mul(projView, bodyModel), 1.0, currentBreathLift, 0.04);
+    drawBasicMesh(bodyGrid, textures.body, bodyMvp, 1.0, currentBreathLift, 0.04);
 
     webglDirty = false;
   }
@@ -730,26 +767,45 @@ export function initDeskScene3D(options = {}) {
   // 3. CALM AMBIENT BREATHING + INTERACTIVE CAT + IDLE GPU GATING
   // =========================================================================
   let currentBreathLift = 0.0;
+  let headBreathLift = 0.0;
   let isPaused = false;
   let prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rafId = null;
 
+  function breathWaveAt(tMs) {
+    const c = ((tMs % 4800) + 4800) % 4800 / 4800;
+    return c < 0.4
+      ? 0.5 - 0.5 * Math.cos((Math.PI * c) / 0.4)
+      : 0.5 + 0.5 * Math.cos((Math.PI * (c - 0.4)) / 0.6);
+  }
+
   function applyAmbientAtTime(now) {
+    // Smoothly lerp dynamic monitor bounce color toward active card accent
+    for (let i = 0; i < 3; i++) {
+      const diff = targetBounce[i] - currentBounce[i];
+      if (Math.abs(diff) > 0.001) {
+        currentBounce[i] += diff * 0.14;
+        webglDirty = true;
+      } else if (currentBounce[i] !== targetBounce[i]) {
+        currentBounce[i] = targetBounce[i];
+        webglDirty = true;
+      }
+    }
+
     if (prefersReducedMotion || window.innerWidth < 1024) {
-      if (currentBreathLift !== 0) {
+      if (currentBreathLift !== 0 || headBreathLift !== 0) {
         currentBreathLift = 0.0;
+        headBreathLift = 0.0;
         webglDirty = true;
       }
     } else {
-      // Gentle ~4.8s asymmetric thoracic breathing cycle (inhale 40%, exhale 60%)
-      const bCycle = (now % 4800) / 4800;
-      const bWave = bCycle < 0.4
-        ? 0.5 - 0.5 * Math.cos((Math.PI * bCycle) / 0.4)
-        : 0.5 + 0.5 * Math.cos((Math.PI * (bCycle - 0.4)) / 0.6);
-      const nextBreathLift = bWave * 0.0022;
-      if (Math.abs(nextBreathLift - currentBreathLift) > 1e-6) {
+      // Gentle ~4.8s asymmetric thoracic breathing cycle (head lags 140ms at 0.78x amplitude)
+      const nextBreathLift = breathWaveAt(now) * 0.0022;
+      const nextHeadLift = breathWaveAt(now - 140) * 0.0022 * 0.78;
+      if (Math.abs(nextBreathLift - currentBreathLift) > 1e-6 || Math.abs(nextHeadLift - headBreathLift) > 1e-6) {
         currentBreathLift = nextBreathLift;
+        headBreathLift = nextHeadLift;
         webglDirty = true;
       }
     }
@@ -873,8 +929,15 @@ export function initDeskScene3D(options = {}) {
     }
   }
 
-  // No-op hooks preserved for API compatibility (Option B: calm editorial stillness)
-  function setCardTarget() {}
+  // Dynamic monitor-bounce tint synced to active hovered case study card
+  function setCardTarget(cardKey) {
+    const key = Object.prototype.hasOwnProperty.call(MONITOR_BOUNCE_PALETTES, cardKey)
+      ? cardKey
+      : 'rest';
+    targetBounce = MONITOR_BOUNCE_PALETTES[key];
+    webglDirty = true;
+    ensureRunning();
+  }
   function setAmbientGaze() {}
 
   function setPaused(paused) {

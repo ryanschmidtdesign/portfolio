@@ -786,12 +786,10 @@
 
     return {
       left,
-      right,
+      width: wordRect.width,
       y: baselineY + 8
     };
   }
-
-  let lastUnderlineLeft = null;
 
   function applyUnderline(targetLink, { preview = false, instant = false } = {}) {
     const box = measureWordBox(targetLink);
@@ -799,18 +797,11 @@
 
     const wasReady = nav.classList.contains("is-ready");
     if (instant) {
-      nav.classList.remove("is-ready", "is-moving-right", "is-moving-left");
-    } else if (lastUnderlineLeft !== null && Math.abs(box.left - lastUnderlineLeft) > 1) {
-      const movingRight = box.left > lastUnderlineLeft;
-      nav.classList.toggle("is-moving-right", movingRight);
-      nav.classList.toggle("is-moving-left", !movingRight);
-    } else {
-      nav.classList.remove("is-moving-right", "is-moving-left");
+      nav.classList.remove("is-ready");
     }
-    lastUnderlineLeft = box.left;
 
-    nav.style.setProperty("--nav-ul-left", `${box.left.toFixed(2)}px`);
-    nav.style.setProperty("--nav-ul-right", `${Math.max(0, box.right).toFixed(2)}px`);
+    nav.style.setProperty("--nav-ul-x", `${box.left.toFixed(2)}px`);
+    nav.style.setProperty("--nav-ul-w", `${box.width.toFixed(2)}`);
     nav.style.setProperty("--nav-ul-y", `${box.y.toFixed(2)}px`);
     nav.classList.add("has-underline");
     nav.classList.toggle("is-previewing", Boolean(preview));
@@ -836,7 +827,7 @@
       }
       activePreviewTarget = null;
       applyUnderline(getCurrentLink(), { preview: false });
-    }, 150);
+    }, 80);
   }
 
   function activateUnderlineTarget(link) {
@@ -848,7 +839,8 @@
 
   allNavItems.forEach((item) => {
     const isUnderlineTarget = item.hasAttribute("data-nav-underline");
-    item.addEventListener("pointerenter", () => {
+    item.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch") return;
       if (isUnderlineTarget) {
         activateUnderlineTarget(item);
       } else {
@@ -864,7 +856,8 @@
     });
   });
 
-  nav.addEventListener("pointerleave", () => {
+  nav.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "touch") return;
     scheduleReturn();
   });
 
@@ -913,38 +906,32 @@
 
   window.addEventListener("pagereveal", syncInitialPosition);
   window.addEventListener("hashchange", () => reposition(false));
-  nav.addEventListener("transitionend", (e) => {
-    if (e.target === nav && e.propertyName === "gap") {
-      reposition(true);
-    }
-  });
 
-  // N3 (Loop-Through External Arrows) & N4 (Trim-Paths Checkmark on Email Copy)
+  // Unify nav icons as crisp 1.8px-stroke SVGs (external arrow-up-right + copy doc + checkmark)
   const navLinks = nav.querySelectorAll(".site-header__link");
   navLinks.forEach((link) => {
-    // N3: Loop-through external arrow glyph (exit top-right, re-enter bottom-left)
     if (link.classList.contains("site-header__link--ext")) {
       const arrowEl = link.querySelector(".site-header__arrow");
-      if (arrowEl && !arrowEl.querySelector(".site-header__arrow-glyph")) {
-        const glyph = arrowEl.textContent.trim() || "↗";
+      if (arrowEl && !arrowEl.querySelector("svg")) {
         arrowEl.innerHTML =
-          `<span class="site-header__arrow-glyph site-header__arrow-glyph--primary">${glyph}</span>` +
-          `<span class="site-header__arrow-glyph site-header__arrow-glyph--clone">${glyph}</span>`;
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>';
       }
     }
 
-    // N4: Trim-Paths checkmark overlay inside Email copy icon
     if (link.classList.contains("site-header__copy-email")) {
       const iconWrap = link.querySelector(".site-header__copy-icon");
       if (iconWrap && !iconWrap.querySelector(".copy-icon-check")) {
         const existingSvg = iconWrap.querySelector("svg");
-        if (existingSvg) existingSvg.classList.add("copy-icon-doc");
+        if (existingSvg) {
+          existingSvg.classList.add("copy-icon-doc");
+          existingSvg.setAttribute("stroke-width", "1.8");
+        }
         const checkSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         checkSvg.setAttribute("class", "copy-icon-check");
         checkSvg.setAttribute("viewBox", "0 0 24 24");
         checkSvg.setAttribute("fill", "none");
         checkSvg.setAttribute("stroke", "currentColor");
-        checkSvg.setAttribute("stroke-width", "2.6");
+        checkSvg.setAttribute("stroke-width", "1.8");
         checkSvg.setAttribute("stroke-linecap", "round");
         checkSvg.setAttribute("stroke-linejoin", "round");
         checkSvg.setAttribute("aria-hidden", "true");

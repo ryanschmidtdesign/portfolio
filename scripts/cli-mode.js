@@ -303,9 +303,9 @@
                     }
                 }
 
-                .rs-cmd-overlay.is-open .rs-cmd-item {
-                    animation: rs-cmd-row-in 220ms var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1)) both;
-                    animation-delay: calc(var(--row-idx, 0) * 18ms);
+                .rs-cmd-overlay.is-open.is-entering .rs-cmd-item {
+                    animation: rs-cmd-row-in 200ms var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1)) both;
+                    animation-delay: calc(var(--row-idx, 0) * 16ms);
                 }
 
                 .rs-cmd-item:active {
@@ -646,6 +646,7 @@
                     this.toggle('keyboard');
                 } else if (e.key === 'Escape' && this.isOpen) {
                     e.preventDefault();
+                    e.stopImmediatePropagation();
                     this.close();
                 }
             });
@@ -907,6 +908,13 @@
             this.lastFocusedEl = document.activeElement;
             this.isOpen = true;
             this.overlay.classList.add('is-open');
+            if (!wasOpen) {
+                this.overlay.classList.add('is-entering');
+                clearTimeout(this._enterTimer);
+                this._enterTimer = setTimeout(() => {
+                    this.overlay.classList.remove('is-entering');
+                }, 380);
+            }
             this.inputEl.setAttribute('aria-expanded', 'true');
             const q = String(initialQuery || '');
             this.inputEl.value = q;

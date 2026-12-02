@@ -186,11 +186,10 @@
         gap: 8px;
       }
       .hdr-status-dot {
-        width: 7px;
-        height: 7px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
         background: var(--accent, #C85A32);
-        box-shadow: 0 0 6px rgba(200, 90, 50, 0.6);
       }
       .hdr-title {
         margin: 0;
@@ -647,9 +646,6 @@
         outline-offset: 1px;
         border-color: var(--accent);
         background: #201B18;
-        box-shadow:
-          0 0 0 2px rgba(200, 90, 50, 0.25),
-          0 0 8px rgba(200, 90, 50, 0.2);
       }
       .text.shake {
         animation: shake 0.4s ease;
@@ -670,7 +666,6 @@
       .stop-btn:focus-visible {
         outline: 2px solid var(--accent, #C85A32);
         outline-offset: 2px;
-        box-shadow: 0 0 0 4px rgba(200, 90, 50, 0.3);
       }
       .send {
         position: absolute;
@@ -688,17 +683,16 @@
         place-items: center;
         flex-shrink: 0;
         box-sizing: border-box;
-        box-shadow: 0 2px 6px rgba(200, 90, 50, 0.3);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
         transition:
-          transform 140ms var(--ease-out-strong),
-          background-color 150ms var(--ease-out-strong),
-          box-shadow 150ms var(--ease-out-strong),
-          opacity 150ms var(--ease-out-strong);
+          transform 120ms var(--ease-out-strong),
+          background-color 140ms var(--ease-out-strong),
+          opacity 140ms var(--ease-out-strong);
       }
-      .send:hover {
-        transform: translateY(-1px);
-        background: var(--accent-hover, #B54E28);
-        box-shadow: 0 4px 10px rgba(200, 90, 50, 0.45);
+      @media (hover: hover) and (pointer: fine) {
+        .send:hover {
+          background: var(--accent-hover, #B54E28);
+        }
       }
       .send:active {
         transform: scale(0.96);
@@ -913,11 +907,12 @@
         transform: scale(0.96);
       }
 
-      /* Blinking cursor */
+      /* Unified crisp 2px streaming caret */
       .cursor {
         display: inline-block;
-        width: 6px;
+        width: 2px;
         height: 1.05em;
+        border-radius: 1px;
         background-color: var(--accent);
         vertical-align: text-bottom;
         margin-left: 3px;
@@ -1065,11 +1060,6 @@ function seedIntro() {
   seedNode.innerHTML = `
     <div class="seed-eyebrow">Portfolio Q&amp;A</div>
     <p>${escapeHtml(SEED_TEXT)}</p>
-    <div class="seed-badges">
-      <span class="seed-badge">Role-Fit Evaluation</span>
-      <span class="seed-badge">Case Study Proof</span>
-      <span class="seed-badge">Paste Job URL</span>
-    </div>
   `;
   msgsEl.appendChild(seedNode);
   scrollToBottom(false);
@@ -1289,7 +1279,7 @@ if (savedHist.length > 0) {
   const PAGE_PILLS = {
     '/dashboard.html': [
       "How did Ryan drive 71% multi-dashboard adoption?",
-      "Walk me through Ryan's UX research process.",
+      "Walk me through Ryan's UX research process",
       "What were the key tradeoffs on this dashboard?"
     ],
     '/inventory.html': [
@@ -1299,7 +1289,7 @@ if (savedHist.length > 0) {
     ],
     '/ai-coding-portfolio.html': [
       "What tools and workflow did Ryan use?",
-      "Why a database over a JSON file?",
+      "Why in-memory JSON over a vector database?",
       "What were the key takeaways?"
     ],
     '/about.html': [
@@ -1342,7 +1332,13 @@ if (savedHist.length > 0) {
 
   backdrop?.addEventListener('click', closePanel);
   $('#hdrClose')?.addEventListener('click', closePanel);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) {
+      const cmdkOpen = document.querySelector('.rs-cmd-overlay.is-open');
+      if (cmdkOpen) return;
+      closePanel();
+    }
+  });
 
   // Focus trap inside the drawer (accessibility + UX polish)
   function getFocusable() {
@@ -2236,7 +2232,7 @@ if (savedHist.length > 0) {
           try {
             await navigator.clipboard.writeText(cleanAns);
             copyBtn.classList.add('is-copied');
-            if (copyLbl) copyLbl.textContent = 'Copied!';
+            if (copyLbl) copyLbl.textContent = 'Copied';
             setTimeout(() => {
               copyBtn.classList.remove('is-copied');
               if (copyLbl) copyLbl.textContent = 'Copy';
