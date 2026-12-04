@@ -18,7 +18,7 @@
  *   4. `body` (`ryan-body.webp?v=157`, 766x848, subtle thoracic breathing + warm desk-lamp rim)
  */
 
-const ASSET_V = '157';
+const ASSET_V = '158';
 const SCENE_W = 1480;
 const SCENE_H = 1180;
 
@@ -160,6 +160,7 @@ const BASIC_VS = `
 const BASIC_FS = `
   precision highp float;
   uniform sampler2D uMap;
+  uniform vec2 uTexel;
   uniform float uOpacity;
   uniform float uRimStrength;
   uniform float uLampWarmth;
@@ -167,13 +168,15 @@ const BASIC_FS = `
   varying vec2 vUv;
   void main() {
     vec4 col = texture2D(uMap, vUv) * uOpacity;
-    if (col.a < 0.002) discard;
+    if (col.a < 0.004) discard;
     if (uRimStrength > 0.001) {
-      vec3 straight = col.rgb / col.a;
-      // Subtle right-side warm desk-lamp rim light + dynamic monitor bounce on upper shoulders
+      vec3 straight = col.rgb / max(col.a, 0.01);
+      // 1-tap silhouette-edge desk-lamp rim + soft directional fill + dynamic monitor bounce
+      float rightA = texture2D(uMap, vUv + vec2(uTexel.x * 2.5, 0.0)).a * uOpacity;
+      float edgeRim = clamp(col.a - rightA, 0.0, 1.0) * smoothstep(0.42, 0.84, vUv.x) * smoothstep(0.14, 0.88, vUv.y);
       float rightRim = smoothstep(0.56, 0.96, vUv.x) * smoothstep(0.18, 0.78, vUv.y);
       float monBounce = smoothstep(0.32, 0.72, vUv.x) * smoothstep(0.42, 0.92, vUv.y) * 0.42;
-      vec3 lampTint = vec3(1.0, 0.86, 0.68) * (rightRim * uRimStrength * uLampWarmth);
+      vec3 lampTint = vec3(1.0, 0.84, 0.62) * ((rightRim * uRimStrength + edgeRim * 0.22) * uLampWarmth);
       vec3 bounceTint = uBounceColor * (monBounce * uRimStrength);
       straight = clamp(straight + (lampTint + bounceTint) * (1.0 - straight), 0.0, 1.0);
       col.rgb = straight * col.a;
@@ -185,19 +188,25 @@ const BASIC_FS = `
 const HEAD_FS = `
   precision highp float;
   uniform sampler2D uMap;
+  uniform vec2 uTexel;
   uniform float uLampWarmth;
   uniform vec3 uBounceColor;
   varying vec2 vUv;
   void main() {
     vec4 col = texture2D(uMap, vUv);
-    if (col.a < 0.004) discard;
-    vec3 rgb = col.rgb / col.a;
-    // Match studio directional lighting: subtle cool-left falloff, warm right desk-lamp rim, dynamic monitor bounce
+    if (col.a < 0.006) discard;
+    vec3 rgb = col.rgb / max(col.a, 0.01);
+    // Warm-lift semi-transparent silhouette pixels to prevent dark cutout halo against sandstone ground
+    float fringeLift = smoothstep(0.82, 0.14, col.a) * 0.045;
+    rgb = mix(rgb, vec3(0.76, 0.66, 0.56), fringeLift);
+    // Match studio directional lighting: subtle cool-left falloff, contour-hugging right lamp rim, monitor bounce
     float leftFalloff = smoothstep(0.62, 0.12, vUv.x) * 0.045;
     rgb *= (1.0 - leftFalloff);
-    float headLampRim = smoothstep(0.60, 0.96, vUv.x) * smoothstep(0.20, 0.82, vUv.y) * 0.036 * uLampWarmth;
-    float headMonBounce = smoothstep(0.28, 0.72, vUv.x) * smoothstep(0.10, 0.55, vUv.y) * 0.022;
-    vec3 studioWarmth = vec3(1.0, 0.86, 0.68) * headLampRim + uBounceColor * headMonBounce;
+    float rightA = texture2D(uMap, vUv + vec2(uTexel.x * 2.5, 0.0)).a;
+    float edgeRim = clamp(col.a - rightA, 0.0, 1.0) * smoothstep(0.46, 0.86, vUv.x) * smoothstep(0.14, 0.88, vUv.y) * 0.24 * uLampWarmth;
+    float headLampRim = smoothstep(0.60, 0.96, vUv.x) * smoothstep(0.20, 0.82, vUv.y) * 0.042 * uLampWarmth;
+    float headMonBounce = smoothstep(0.28, 0.72, vUv.x) * smoothstep(0.10, 0.55, vUv.y) * 0.026;
+    vec3 studioWarmth = vec3(1.0, 0.84, 0.62) * (headLampRim + edgeRim) + uBounceColor * headMonBounce;
     rgb = clamp(rgb + studioWarmth * (1.0 - rgb), 0.0, 1.0);
     gl_FragColor = vec4(rgb * col.a, col.a);
   }
@@ -461,6 +470,7 @@ export function initDeskScene3D(options = {}) {
         aBreathMask: gl.getAttribLocation(basicProg, 'aBreathMask'),
         uMvp: gl.getUniformLocation(basicProg, 'uMvp'),
         uMap: gl.getUniformLocation(basicProg, 'uMap'),
+        uTexel: gl.getUniformLocation(basicProg, 'uTexel'),
         uOpacity: gl.getUniformLocation(basicProg, 'uOpacity'),
         uBreathLift: gl.getUniformLocation(basicProg, 'uBreathLift'),
         uRimStrength: gl.getUniformLocation(basicProg, 'uRimStrength'),
@@ -474,6 +484,7 @@ export function initDeskScene3D(options = {}) {
         aUv: gl.getAttribLocation(headProg, 'aUv'),
         aBreathMask: gl.getAttribLocation(headProg, 'aBreathMask'),
         uMvp: gl.getUniformLocation(headProg, 'uMvp'),
+        uTexel: gl.getUniformLocation(headProg, 'uTexel'),
         uBreathLift: gl.getUniformLocation(headProg, 'uBreathLift'),
         uLampWarmth: gl.getUniformLocation(headProg, 'uLampWarmth'),
         uBounceColor: gl.getUniformLocation(headProg, 'uBounceColor'),
@@ -632,21 +643,31 @@ export function initDeskScene3D(options = {}) {
   let targetBounce = MONITOR_BOUNCE_PALETTES.rest;
   const currentBounce = [0.96, 0.92, 0.86];
 
-  function getLampWarmth() {
+  let cachedLampWarmth = 1.0;
+  function readLampWarmth() {
     const tod = container.getAttribute('data-time-of-day');
-    if (tod === 'morning') return 0.72;
-    if (tod === 'evening') return 1.38;
+    if (tod === 'morning') return 0.68;
+    if (tod === 'evening') return 1.42;
     return 1.0;
   }
+  cachedLampWarmth = readLampWarmth();
+  let currentLampWarmth = cachedLampWarmth;
 
-  function drawBasicMesh(grid, tex, mvp, opacity, breathLift = 0.0, rimStrength = 0.0) {
+  const TEXEL_FALLBACK = [1 / 512, 1 / 512];
+  function getTexel(img) {
+    if (!img || !img.width || !img.height) return TEXEL_FALLBACK;
+    return [1 / img.width, 1 / img.height];
+  }
+
+  function drawBasicMesh(grid, tex, mvp, opacity, breathLift = 0.0, rimStrength = 0.0, texel = TEXEL_FALLBACK) {
     if (!tex || !mvp) return;
     gl.useProgram(basicProg);
     gl.uniformMatrix4fv(basicLoc.uMvp, false, mvp);
+    gl.uniform2fv(basicLoc.uTexel, texel);
     gl.uniform1f(basicLoc.uOpacity, opacity);
     gl.uniform1f(basicLoc.uBreathLift, breathLift);
     gl.uniform1f(basicLoc.uRimStrength, rimStrength);
-    gl.uniform1f(basicLoc.uLampWarmth, getLampWarmth());
+    gl.uniform1f(basicLoc.uLampWarmth, currentLampWarmth);
     gl.uniform3fv(basicLoc.uBounceColor, currentBounce);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -659,8 +680,9 @@ export function initDeskScene3D(options = {}) {
     if (!textures.rest || !mvp) return;
     gl.useProgram(headProg);
     gl.uniformMatrix4fv(headLoc.uMvp, false, mvp);
+    gl.uniform2fv(headLoc.uTexel, getTexel(headRestImg));
     gl.uniform1f(headLoc.uBreathLift, breathLift);
-    gl.uniform1f(headLoc.uLampWarmth, getLampWarmth());
+    gl.uniform1f(headLoc.uLampWarmth, currentLampWarmth);
     gl.uniform3fv(headLoc.uBounceColor, currentBounce);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, textures.rest);
@@ -675,17 +697,17 @@ export function initDeskScene3D(options = {}) {
     gl.clear(gl.COLOR_BUFFER_BIT);
 
     // Layer 1: neck bed
-    drawBasicMesh(neckBedGrid, textures.neckBed, neckMvp, 1.0, headBreathLift, 0.025);
+    drawBasicMesh(neckBedGrid, textures.neckBed, neckMvp, 1.0, headBreathLift, 0.025, getTexel(neckBedImg));
 
-    // Layer 2: calm studio-matched head (0.78x amplitude, 140ms organic phase lag)
+    // Layer 2: calm studio-matched head (0.78x amplitude, organic phase lag)
     drawHeadMesh(headMvp, headBreathLift);
 
     // Layer 3: soft chin contact AO subtly modulated by breath
     const chinOpacity = 0.42 - (headBreathLift / 0.0022) * 0.035;
-    drawBasicMesh(chinShadowGrid, textures.chinShadow, chinMvp, chinOpacity, headBreathLift, 0.0);
+    drawBasicMesh(chinShadowGrid, textures.chinShadow, chinMvp, chinOpacity, headBreathLift, 0.0, TEXEL_FALLBACK);
 
     // Layer 4: upper shoulders/collar lift gently with breathing; chair & desk stay locked
-    drawBasicMesh(bodyGrid, textures.body, bodyMvp, 1.0, currentBreathLift, 0.04);
+    drawBasicMesh(bodyGrid, textures.body, bodyMvp, 1.0, currentBreathLift, 0.042, getTexel(bodyImg));
 
     webglDirty = false;
   }
@@ -764,7 +786,7 @@ export function initDeskScene3D(options = {}) {
   }
 
   // =========================================================================
-  // 3. CALM AMBIENT BREATHING + INTERACTIVE CAT + IDLE GPU GATING
+  // 3. ORGANIC BREATHING + SPRING CAT INTERACTION + DT-BASED IDLE GATING
   // =========================================================================
   let currentBreathLift = 0.0;
   let headBreathLift = 0.0;
@@ -773,24 +795,96 @@ export function initDeskScene3D(options = {}) {
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rafId = null;
 
-  function breathWaveAt(tMs) {
-    const c = ((tMs % 4800) + 4800) % 4800 / 4800;
-    return c < 0.4
-      ? 0.5 - 0.5 * Math.cos((Math.PI * c) / 0.4)
-      : 0.5 + 0.5 * Math.cos((Math.PI * (c - 0.4)) / 0.6);
+  // Jittered phase accumulator for human thoracic breathing (breaks metronomic loop)
+  let breathPhase = 0;
+  let breathPeriod = 4.8;
+  let breathAmp = 1.0;
+  let headBreathLagged = 0.0;
+
+  function breathCurve(c) {
+    const p = ((c % 1) + 1) % 1;
+    return p < 0.4
+      ? 0.5 - 0.5 * Math.cos((Math.PI * p) / 0.4)
+      : 0.5 + 0.5 * Math.cos((Math.PI * (p - 0.4)) / 0.6);
   }
 
-  function applyAmbientAtTime(now) {
-    // Smoothly lerp dynamic monitor bounce color toward active card accent
+  // Jittered phase accumulator for cat snoozing breath & randomized ear twitches
+  let catBreathPhase = 0.25;
+  let catBreathPeriod = 4.3;
+  let catBreathAmp = 1.0;
+  let nextAmbientEarAt = performance.now() + 6500 + Math.random() * 9000;
+
+  // Semi-implicit spring state for interruptible cat wake lift & ear flick
+  let catWakePos = 0;
+  let catWakeVel = 0;
+  let catWakeHoldUntil = 0;
+  let catEarPos = 0;
+  let catEarVel = 0;
+  let catAlphaData = null;
+  let catAlphaW = 0;
+  let catAlphaH = 0;
+  let isPointerOverCat = false;
+
+  function buildCatAlphaMap(img) {
+    if (!img || !img.width || !img.height) return;
+    try {
+      const off = document.createElement('canvas');
+      off.width = img.width;
+      off.height = img.height;
+      const ctx = off.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0);
+      catAlphaData = ctx.getImageData(0, 0, img.width, img.height).data;
+      catAlphaW = img.width;
+      catAlphaH = img.height;
+    } catch (_) {
+      catAlphaData = null;
+    }
+  }
+
+  function hitTestCatAlpha(clientX, clientY) {
+    if (!catCanvas) return false;
+    const rect = catCanvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    const nx = (clientX - rect.left) / rect.width;
+    const ny = (clientY - rect.top) / rect.height;
+    if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return false;
+    if (!catAlphaData || !catAlphaW || !catAlphaH) return true;
+    const px = clamp(Math.floor(nx * catAlphaW), 0, catAlphaW - 1);
+    const py = clamp(Math.floor(ny * catAlphaH), 0, catAlphaH - 1);
+    return catAlphaData[(py * catAlphaW + px) * 4 + 3] > 20;
+  }
+
+  function stepSpring(pos, vel, target, omega, zeta, dt) {
+    const accel = omega * omega * (target - pos) - 2 * zeta * omega * vel;
+    const nextVel = vel + accel * dt;
+    const nextPos = pos + nextVel * dt;
+    return [nextPos, nextVel];
+  }
+
+  function applyAmbientAtTime(now, dt = 0.016) {
+    const safeDt = clamp(dt, 0.001, 0.05);
+
+    // Smoothly lerp dynamic monitor bounce color & lamp warmth (snap immediately under reduced motion)
+    const colorAlpha = prefersReducedMotion ? 1.0 : 1 - Math.exp(-8.5 * safeDt);
     for (let i = 0; i < 3; i++) {
       const diff = targetBounce[i] - currentBounce[i];
       if (Math.abs(diff) > 0.001) {
-        currentBounce[i] += diff * 0.14;
+        currentBounce[i] += diff * colorAlpha;
         webglDirty = true;
       } else if (currentBounce[i] !== targetBounce[i]) {
         currentBounce[i] = targetBounce[i];
         webglDirty = true;
       }
+    }
+
+    const lampDiff = cachedLampWarmth - currentLampWarmth;
+    if (Math.abs(lampDiff) > 0.002) {
+      currentLampWarmth += lampDiff * colorAlpha;
+      webglDirty = true;
+    } else if (currentLampWarmth !== cachedLampWarmth) {
+      currentLampWarmth = cachedLampWarmth;
+      webglDirty = true;
     }
 
     if (prefersReducedMotion || window.innerWidth < 1024) {
@@ -800,42 +894,74 @@ export function initDeskScene3D(options = {}) {
         webglDirty = true;
       }
     } else {
-      // Gentle ~4.8s asymmetric thoracic breathing cycle (head lags 140ms at 0.78x amplitude)
-      const nextBreathLift = breathWaveAt(now) * 0.0022;
-      const nextHeadLift = breathWaveAt(now - 140) * 0.0022 * 0.78;
-      if (Math.abs(nextBreathLift - currentBreathLift) > 1e-6 || Math.abs(nextHeadLift - headBreathLift) > 1e-6) {
+      // Advance organic breathing phase; pick fresh natural period/amplitude each cycle (occasional sigh)
+      breathPhase += safeDt / breathPeriod;
+      if (breathPhase >= 1.0) {
+        breathPhase -= Math.floor(breathPhase);
+        breathPeriod = 4.4 + Math.random() * 1.1;
+        breathAmp = Math.random() < 0.16 ? 1.24 + Math.random() * 0.12 : 0.9 + Math.random() * 0.2;
+      }
+      const nextBreathLift = breathCurve(breathPhase) * 0.0022 * breathAmp;
+      // Exponential ~140ms lag on head at 0.78x amplitude
+      const headLagAlpha = 1 - Math.exp(-safeDt / 0.14);
+      headBreathLagged += (nextBreathLift * 0.78 - headBreathLagged) * headLagAlpha;
+      if (Math.abs(nextBreathLift - currentBreathLift) > 1e-6 || Math.abs(headBreathLagged - headBreathLift) > 1e-6) {
         currentBreathLift = nextBreathLift;
-        headBreathLift = nextHeadLift;
+        headBreathLift = headBreathLagged;
         webglDirty = true;
       }
     }
 
-    renderCatFrame(now);
+    renderCatFrame(now, safeDt);
   }
 
-  // Interactive Cat Hover (ear flick) & Click (2s gentle half-wake head lift)
-  let catHoverFlickAt = -10000;
-  let catWakeStartAt = -10000;
-
-  const onCatPointerEnter = () => {
-    if (prefersReducedMotion || isPaused) return;
-    catHoverFlickAt = performance.now();
-    ensureRunning();
+  // Interactive Cat Hover (spring ear flick) & Click (interruptible spring half-wake head lift)
+  const onCatPointerMove = (e) => {
+    if (isPaused) return;
+    const hit = hitTestCatAlpha(e.clientX, e.clientY);
+    if (hit !== isPointerOverCat) {
+      isPointerOverCat = hit;
+      if (catCanvas) {
+        catCanvas.classList.toggle('is-cat-hover', hit && !prefersReducedMotion);
+      }
+      if (hit && !prefersReducedMotion) {
+        catEarVel += 115;
+        ensureRunning();
+      }
+    }
   };
-  const onCatClick = () => {
-    if (prefersReducedMotion || isPaused) return;
-    catWakeStartAt = performance.now();
-    catHoverFlickAt = performance.now();
+  const onCatPointerLeave = () => {
+    isPointerOverCat = false;
+    if (catCanvas) catCanvas.classList.remove('is-cat-hover');
+  };
+  const onCatClick = (e) => {
+    if (isPaused) return;
+    if (!hitTestCatAlpha(e.clientX, e.clientY)) return;
+    if (prefersReducedMotion) {
+      // Non-spatial gentle acknowledgement blink under reduced motion
+      if (catCanvas) {
+        catCanvas.style.opacity = '0.86';
+        setTimeout(() => {
+          if (catCanvas) catCanvas.style.opacity = '';
+        }, 180);
+      }
+      return;
+    }
+    const now = performance.now();
+    catWakeHoldUntil = now + 540;
+    catWakeVel = Math.max(catWakeVel, 0) + 46;
+    catEarVel += 140;
     ensureRunning();
   };
 
   if (catCanvas) {
-    catCanvas.addEventListener('pointerenter', onCatPointerEnter);
+    catCanvas.addEventListener('pointermove', onCatPointerMove, { passive: true });
+    catCanvas.addEventListener('pointerleave', onCatPointerLeave, { passive: true });
     catCanvas.addEventListener('click', onCatClick);
   }
 
-  // Natural snoozing ribcage breathing (~4.3s) + ear twitch (~9.6s) + interactive wake on 1:1 cropped 436x200 cat sprite
-  function renderCatFrame(now) {
+  // Natural snoozing ribcage breathing + randomized ear twitch + spring wake lift on 436x200 cat sprite
+  function renderCatFrame(now, dt = 0.016) {
     if (!catCanvas || !catCtx || !catImage) return;
     const CW = catCanvas.width;
     const CH = catCanvas.height;
@@ -850,33 +976,50 @@ export function initDeskScene3D(options = {}) {
       return;
     }
 
-    const cycle = (now % 4300) / 4300;
-    const breathe = cycle < 0.38
-      ? 0.5 - 0.5 * Math.cos((Math.PI * cycle) / 0.38)
-      : 0.5 + 0.5 * Math.cos((Math.PI * (cycle - 0.38)) / 0.62);
+    // Jittered cat breath cycle
+    catBreathPhase += dt / catBreathPeriod;
+    if (catBreathPhase >= 1.0) {
+      catBreathPhase -= Math.floor(catBreathPhase);
+      catBreathPeriod = 4.0 + Math.random() * 0.9;
+      catBreathAmp = 0.88 + Math.random() * 0.24;
+    }
+    const breathe = catBreathPhase < 0.38
+      ? (0.5 - 0.5 * Math.cos((Math.PI * catBreathPhase) / 0.38)) * catBreathAmp
+      : (0.5 + 0.5 * Math.cos((Math.PI * (catBreathPhase - 0.38)) / 0.62)) * catBreathAmp;
 
-    const earCycle = (now % 9600) / 320;
-    let earFlick = earCycle < 1.0 ? Math.sin(earCycle * Math.PI * 2) * (1.0 - earCycle) * 6.5 : 0;
-
-    // Interactive hover ear twitch (340ms)
-    const hoverElapsed = (now - catHoverFlickAt) / 340;
-    if (hoverElapsed >= 0 && hoverElapsed < 1.0) {
-      earFlick += Math.sin(hoverElapsed * Math.PI * 2) * (1.0 - hoverElapsed) * 9.0;
+    // Randomized ambient ear twitch every 6–20s
+    if (now >= nextAmbientEarAt) {
+      catEarVel += 85 + Math.random() * 35;
+      nextAmbientEarAt = now + 6000 + Math.random() * 14000;
     }
 
-    // Interactive click gentle 2s half-wake head lift before settling back
-    let wakeLift = 0;
-    const wakeElapsed = (now - catWakeStartAt) / 2000;
-    if (wakeElapsed >= 0 && wakeElapsed < 1.0) {
-      wakeLift = Math.sin(wakeElapsed * Math.PI) * 11.5;
+    // Step ear flick spring (snappy underdamped)
+    [catEarPos, catEarVel] = stepSpring(catEarPos, catEarVel, 0, 26, 0.38, dt);
+    if (Math.abs(catEarPos) < 0.02 && Math.abs(catEarVel) < 0.05) {
+      catEarPos = 0;
+      catEarVel = 0;
     }
+
+    // Step wake lift spring (fast lift -> brief hold -> slow settle)
+    const wakeTarget = now < catWakeHoldUntil ? 11.5 : 0;
+    const wakeOmega = wakeTarget > 0 ? 16 : 5.2;
+    const wakeZeta = wakeTarget > 0 ? 0.62 : 0.85;
+    [catWakePos, catWakeVel] = stepSpring(catWakePos, catWakeVel, wakeTarget, wakeOmega, wakeZeta, dt);
+    if (wakeTarget === 0 && Math.abs(catWakePos) < 0.02 && Math.abs(catWakeVel) < 0.05) {
+      catWakePos = 0;
+      catWakeVel = 0;
+    }
+
+    const earFlick = clamp(catEarPos, -6, 10);
+    const wakeLift = clamp(catWakePos, 0, 15);
 
     // 1. Pinned resting lower body & paws (zero lift off shadow)
     catCtx.drawImage(catImage, 0, BASE_PAW_Y, CW, CH - BASE_PAW_Y, 0, BASE_PAW_Y, CW, CH - BASE_PAW_Y);
 
-    // 2. Smooth 4px vertical strips for ribcage rise/fall + ear twitch + wake lift
-    for (let dx = 0; dx < CW; dx += 4) {
-      const sw = Math.min(4, CW - dx);
+    // 2. Smooth vertical strips (2px during wake lift for clean curves, 4px at idle)
+    const stripStep = wakeLift > 0.25 ? 2 : 4;
+    for (let dx = 0; dx < CW; dx += stripStep) {
+      const sw = Math.min(stripStep, CW - dx);
       const sx = 334 + (dx + sw * 0.5) * 0.5;
       const ribDist = (sx - 418) / 48;
       const ribW = Math.exp(-(ribDist * ribDist));
@@ -891,8 +1034,14 @@ export function initDeskScene3D(options = {}) {
 
   let lastIdleFrameAt = 0;
 
-  function isCatInteractive(now) {
-    return (now - catHoverFlickAt) < 380 || (now - catWakeStartAt) < 2100;
+  function hasActiveSprings(now) {
+    if (now < catWakeHoldUntil || Math.abs(catWakePos) > 0.03 || Math.abs(catWakeVel) > 0.08) return true;
+    if (Math.abs(catEarPos) > 0.03 || Math.abs(catEarVel) > 0.08) return true;
+    if (Math.abs(cachedLampWarmth - currentLampWarmth) > 0.003) return true;
+    for (let i = 0; i < 3; i++) {
+      if (Math.abs(targetBounce[i] - currentBounce[i]) > 0.003) return true;
+    }
+    return false;
   }
 
   function tick(now) {
@@ -901,10 +1050,12 @@ export function initDeskScene3D(options = {}) {
       return;
     }
 
-    // Throttle idle-only ambient breathing/cat frames to ~28fps; jump immediately to 60/120fps on cat interaction
-    if (isCatInteractive(now) || (now - lastIdleFrameAt) >= 36) {
+    const elapsedMs = lastIdleFrameAt ? now - lastIdleFrameAt : 33.3;
+    // Steady 30fps at idle; full display refresh while any spring or lighting transition is moving
+    if (hasActiveSprings(now) || elapsedMs >= 32.5) {
+      const dt = clamp(elapsedMs / 1000, 0.001, 0.05);
       lastIdleFrameAt = now;
-      applyAmbientAtTime(now);
+      applyAmbientAtTime(now, dt);
       if (webglDirty) {
         renderWebGL();
       }
@@ -920,11 +1071,12 @@ export function initDeskScene3D(options = {}) {
   function ensureRunning() {
     if (isPaused || destroyed) return;
     if (prefersReducedMotion) {
-      applyAmbientAtTime(performance.now());
+      applyAmbientAtTime(performance.now(), 0.016);
       if (webglDirty) renderWebGL();
       return;
     }
     if (!rafId) {
+      lastIdleFrameAt = performance.now();
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -938,26 +1090,36 @@ export function initDeskScene3D(options = {}) {
     webglDirty = true;
     ensureRunning();
   }
-  function setAmbientGaze() {}
+
+  function syncTimeOfDay() {
+    cachedLampWarmth = readLampWarmth();
+    webglDirty = true;
+    ensureRunning();
+  }
 
   function setPaused(paused) {
-    isPaused = Boolean(paused);
+    const next = Boolean(paused);
+    if (next === isPaused) return;
+    isPaused = next;
     if (isPaused && rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
     } else if (!isPaused) {
+      lastIdleFrameAt = performance.now();
       ensureRunning();
     }
   }
 
   function setReducedMotion(reduced) {
-    prefersReducedMotion = Boolean(reduced);
+    const next = Boolean(reduced);
+    if (next === prefersReducedMotion) return;
+    prefersReducedMotion = next;
     if (prefersReducedMotion && rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
     webglDirty = true;
-    applyAmbientAtTime(performance.now());
+    applyAmbientAtTime(performance.now(), 0.016);
     renderWebGL();
     if (!prefersReducedMotion) ensureRunning();
   }
@@ -978,6 +1140,7 @@ export function initDeskScene3D(options = {}) {
       if (destroyed) return;
       bgImage = bg;
       catImage = cat;
+      buildCatAlphaMap(cat);
       neckBedImg = neck;
       bodyImg = body;
       headRestImg = headRest;
@@ -1017,7 +1180,8 @@ export function initDeskScene3D(options = {}) {
     window.removeEventListener('resize', onResize);
     charCanvas.removeEventListener('webglcontextlost', onContextLost);
     if (catCanvas) {
-      catCanvas.removeEventListener('pointerenter', onCatPointerEnter);
+      catCanvas.removeEventListener('pointermove', onCatPointerMove);
+      catCanvas.removeEventListener('pointerleave', onCatPointerLeave);
       catCanvas.removeEventListener('click', onCatClick);
     }
 
@@ -1039,7 +1203,7 @@ export function initDeskScene3D(options = {}) {
 
   return {
     setCardTarget,
-    setAmbientGaze,
+    syncTimeOfDay,
     setPaused,
     setReducedMotion,
     syncOverlaysAndResize,

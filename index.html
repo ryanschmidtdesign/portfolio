@@ -75,11 +75,11 @@
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preload" as="image" href="assets/desk-scene/scene-bg.webp?v=157" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/desk-scene/tuxedo-cat.webp?v=157">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=157">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=157">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-head.webp?v=157">
-  <link rel="modulepreload" href="./scripts/desk-scene.js?v=167">
+  <link rel="preload" as="image" href="assets/desk-scene/tuxedo-cat.webp?v=158">
+  <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=158">
+  <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=158">
+  <link rel="preload" as="image" href="assets/desk-scene/ryan-head.webp?v=158">
+  <link rel="modulepreload" href="./scripts/desk-scene.js?v=168">
 
   <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
   <link
@@ -268,8 +268,13 @@
         <!-- Elliptical blurred warm brown contact shadows on oak desktop (multiply directly onto wood) -->
         <div class="desk-cat-shadow" id="desk-cat-shadow" aria-hidden="true"></div>
         <div class="desk-mug-shadow" id="desk-mug-shadow" aria-hidden="true"></div>
-        <!-- Separate cat canvas layer rendered with subtle snoozing breath & ear twitch and CSS filter: contrast(0.88) saturate(0.9) sepia(0.08) -->
+        <!-- Soft backlit screen light spill onto oak desktop beneath monitor -->
+        <div class="desk-monitor-spill" id="desk-monitor-spill" aria-hidden="true"></div>
+        <!-- Separate cat canvas layer rendered with subtle snoozing breath & ear twitch -->
         <canvas class="desk-cat-layer" id="desk-cat-layer" width="436" height="200" aria-hidden="true"></canvas>
+        <!-- Tactile ambient prop hit targets (lamp toggles evening/day warmth, mug emits steam puff) -->
+        <div class="desk-prop-hit desk-prop-hit--lamp" id="desk-lamp-hit" aria-hidden="true"></div>
+        <div class="desk-prop-hit desk-prop-hit--mug" id="desk-mug-hit" aria-hidden="true"></div>
         <!-- Delicate rising steam tendrils over ceramic coffee mug -->
         <div class="desk-steam" id="desk-steam" aria-hidden="true">
           <svg class="desk-steam__svg desk-steam__wisp desk-steam__wisp--1" viewBox="0 0 24 44" fill="none">
@@ -763,7 +768,7 @@
   <script src="./scripts/cli-mode.js?v=167" defer></script>
   <script src="./scripts/magnetic.js?v=91" defer></script>
   <script src="./scripts/scripts.js?v=171" defer></script>
-  <script src="./scripts/home-page.js?v=171" defer></script>
+  <script src="./scripts/home-page.js?v=172" defer></script>
   <script src="./scripts/rs-chat-widget.js?v=170" defer></script>
 </body>
 
