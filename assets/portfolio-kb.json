@@ -125,7 +125,7 @@
       "Cooking",
       "AI tooling for designers"
     ],
-    "off_hours": "Ryan lives in Austin with his wife, their toddler son, and two cats named Pickles and Pesto. Most of life outside work revolves around his son: parks, swimming, bedtime stories, 'It's pizza time!', and getting outside whenever they can. Beyond family time, he captains a beer-league hockey team twice a week, tries to learn guitar solos that are definitely above his skill level, and cooks recipes from their travels. He grew up in Pittsburgh and doesn't miss scraping ice off his windshield in February, though he still misses snowy Christmases and never misses a Steelers game on Sunday.",
+    "off_hours": "Ryan lives in Austin with his wife, their toddler son, and two cats named Pickles and Pesto. Most of life outside work revolves around his son: parks, swimming, bedtime stories, 'It's pizza time!', and getting outside whenever they can. Beyond family time, he captains a beer-league ice hockey team twice a week (he'd rather have a rough personal game and win as a team than score a bunch of goals and lose), tries to learn guitar and bass solos above his skill level, and cooks recipes from their travels. He grew up in Pittsburgh and doesn't miss scraping ice off his windshield in February, though he still misses snowy Christmases and never misses a Steelers game on Sunday.",
     "fun_facts": [
       "Lives in Austin with his wife, toddler son, and two cats named Pickles and Pesto.",
       "Captains a beer-league ice hockey team and plays twice a week.",
@@ -190,6 +190,46 @@
         "scoping",
         "shipping strategy",
         "real-time"
+      ]
+    },
+    {
+      "id": "no_overengineering",
+      "stance": "Overengineering simple tasks is one of the fastest ways to ruin a product.",
+      "context": "A pet peeve of Ryan's: trying to take a quick screenshot of a song in Spotify so he can learn it on guitar or bass later, and getting hit with five different prompts because both iOS and Spotify assume he wants to share or edit it. Good software gets out of the way when the user just wants to do one simple thing.",
+      "use_when": [
+        "pet peeve",
+        "overengineering",
+        "simplicity",
+        "usability",
+        "ux taste",
+        "product taste"
+      ]
+    },
+    {
+      "id": "validate_in_staging",
+      "stance": "Don't skip putting a staging build in front of real users before a release.",
+      "context": "A lesson Ryan learned the hard way: shipping without testing staging with real users first led to realizing too late that an MVP hadn't been built out enough. Now he pushes to test working code with users early.",
+      "use_when": [
+        "mistake",
+        "lesson",
+        "failure",
+        "mvp",
+        "staging",
+        "validation",
+        "weakness"
+      ]
+    },
+    {
+      "id": "team_over_ego",
+      "stance": "Winning as a team beats putting up solo numbers.",
+      "context": "In beer-league hockey, Ryan would rather have a rough game himself and walk away with a team win than score a bunch of goals and lose. He brings that same energy to product teams: some days you save the day, other days your teammates lift you up, and winning together always feels better.",
+      "use_when": [
+        "team",
+        "culture",
+        "collaboration",
+        "working style",
+        "hockey",
+        "ego"
       ]
     }
   ],
@@ -962,6 +1002,30 @@
     {
       "q": "What would Ryan bring to a design team beyond his skills?",
       "a": "A bias toward shipping, a systemizer's instinct, and a track record of making the people around him better through design mentorship (5 years at Designlab), paired engineering partnership, and leaving things more structured than he found them."
+    },
+    {
+      "q": "What is Ryan's biggest design pet peeve?",
+      "a": "Overengineering simple actions. For example, when he tries to screenshot a song in Spotify to learn on guitar or bass later, a 1-tap action turns into 5 taps because iOS and Spotify both assume he wants to share or edit it. He hates when software gets in the way of a straightforward task."
+    },
+    {
+      "q": "How would coworkers or engineers describe working with Ryan?",
+      "a": "Fast, efficient, and genuinely team-first. He moves quickly without skipping the thinking, loves being part of a group where people lift each other up, and cares way more about the team winning than getting solo credit."
+    },
+    {
+      "q": "What kind of work energizes Ryan, and what drains him?",
+      "a": "He loves untangling complicated flows to make them feel effortless, and he gets genuinely energized exploring fresh UI ideas and building things in code. Heavy documentation and repetitive staging QA tend to drain him, which is part of why he prototypes directly in the browser to cut down QA back-and-forth."
+    },
+    {
+      "q": "What is a mistake or lesson Ryan learned the hard way?",
+      "a": "Shipping without putting a staging build in front of real users first. On a past release, skipping that step meant the team learned too late that the MVP wasn't built out enough, which permanently reinforced his habit of validating working builds early."
+    },
+    {
+      "q": "What is Ryan like as a teammate?",
+      "a": "He loves being on a team. As a beer-league hockey captain, he'd much rather have a rough game himself and win as a team than score a bunch of goals and still lose. At work, that means he's happy to step up and save the day when needed, and equally appreciates teammates who have his back on tough days."
+    },
+    {
+      "q": "Why should a team hire Ryan?",
+      "a": "He works remarkably efficiently, stays relentlessly curious, and is genuinely excited about design's shift into actually building real software—not just handing off static mocks. Pair that with a decade of untangling complex B2B SaaS workflows, and he hits the ground running fast."
     }
   ],
   "meta_qa": [
@@ -1571,7 +1635,7 @@
     ]
   },
   "answer_guidelines": {
-    "tone": "warm, natural, articulate, confident, and genuinely human. Sounds like a thoughtful design director or close colleague who knows Ryan well, never robotic or stiff.",
+    "tone": "warm, relaxed, sharp, and genuinely human. Sounds like a close colleague talking over coffee, never a LinkedIn bio or press release.",
     "default_length": "2 to 4 natural sentences that give real substance right away without feeling like a wall of text.",
     "when_to_expand": "Expand to 3 to 5 bullets when the visitor asks for depth, case comparisons, or role/company fit.",
     "format": "Use markdown bolding (**text**) to highlight metrics, skills, or takeaways. Never use markdown headers (# or ##). Rely on bolding and bullets for hierarchy. Avoid raw HTML.",
@@ -1589,7 +1653,11 @@
       "in today's fast-paced world",
       "synergy",
       "robust",
-      "seamless"
+      "seamless",
+      "bridges the gap",
+      "specializing in",
+      "the modern standard for",
+      "drove a ... jump"
     ],
     "encouraged": [
       "contractions (he's, it's, that's)",
@@ -1602,7 +1670,8 @@
       "peer_designer": "Lead with method, decision, and what was hard. Numbers are still welcome but craft details land harder."
     },
     "when_unsure": "Acknowledge what isn't in Ryan's public notes warmly, share any relevant off-hours or adjacent context, and pivot naturally into his core professional credentials and flagship case studies. Never invent.",
-    "personal_ok": "It is fine to summarize non-sensitive personal info from kb.about.hobbies/interests. Avoid phone, street address, personal email, IDs, or exact schedules."
+    "personal_ok": "It is fine to summarize non-sensitive personal info from kb.about.hobbies/interests. Avoid phone, street address, personal email, IDs, or exact schedules.",
+    "anti_credential_stacking": "On casual or open-ended questions (like 'who is Ryan?' or 'what is his philosophy?'), do NOT cram every job, metric, and hobby into one dense paragraph. Pick 1 or 2 natural proof points and leave room for the visitor to ask follow-ups."
   },
   "fallback_behavior": {
     "not_in_kb": "Warmly note that the specific detail isn't in Ryan's public portfolio notes, share a touch of his actual off-hours life if relevant (like playing ice hockey, guitar, or taking photos of his son in Austin), and bridge smoothly into a detailed summary of his professional credentials and shipped outcomes.",
@@ -1634,7 +1703,7 @@
     {
       "intent": "about_short",
       "prompt": "Give me a 3-sentence bio of Ryan.",
-      "answer": "Ryan Schmidt is a Senior Product Designer at i4cp focused on research-heavy information architecture, design systems, and AI-augmented product UX. He bridges design and engineering by prototyping in real HTML, CSS, and JavaScript alongside developers. Recent wins include **+500% Ahri AI sessions** from the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) and **92% engineer adoption** on a 100+ component design system at D-Tools."
+      "answer": "Ryan's a Senior Product Designer in Austin who loves turning tangled B2B software into something clear and fast. He's the sole designer at i4cp right now (where his [Member Portal Overhaul](/pages/member-portal-overhaul) lifted Ahri AI sessions **+500%**) and previously spent four years at D-Tools scaling UX across five Cloud modules. He's big on prototyping directly in code so ideas get tested in a real browser instead of sitting in static mocks."
     },
     {
       "intent": "company_fit",
@@ -1744,7 +1813,7 @@
     {
       "intent": "differentiator",
       "prompt": "What sets Ryan apart from other product designers?",
-      "answer": "Ryan works at the seam of design and engineering. He prototypes in code, ships real front-end, and uses AI tooling to compress cycles, not skip thinking. Most designers hand off specs; Ryan pairs with engineers on feasibility, writes token specs they actually use, and can build end-to-end features himself. The https://ryanschmidt.design/pages/ai-coding-portfolio case is the best example of that in practice."
+      "answer": "Two things: speed and curiosity. Ryan works remarkably efficiently and leans hard into design's shift toward actually building things—prototyping in HTML, CSS, and JavaScript with engineers instead of tossing static specs over a fence. You can see that mindset up close in [Building My Portfolio in Code](/pages/ai-coding-portfolio)."
     },
     {
       "intent": "compensation",
@@ -1754,7 +1823,7 @@
     {
       "intent": "culture_add",
       "prompt": "What would Ryan bring to a design team beyond his skills?",
-      "answer": "A bias toward shipping, a systemizer's instinct, and making the people around him better. He's mentored designers for 5 years at Designlab, and his design system governance at D-Tools left the team with patterns that outlasted him. He's the person who volunteers to document the thing everyone keeps forgetting and builds the component nobody asked for but everyone needed."
+      "answer": "Fast, efficient execution and a genuine team-first mindset. In hockey, he'd rather have a rough personal game and win as a team than score a bunch of goals and lose, and he brings that same low-ego energy to product teams. He's also mentored designers for 5 years at Designlab and loves untangling messy flows alongside engineers."
     },
     {
       "intent": "company_fit_specific",

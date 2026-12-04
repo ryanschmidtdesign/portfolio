@@ -13,8 +13,8 @@ const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const GEMINI_FIT_MODEL = process.env.GEMINI_FIT_MODEL || "gemini-2.5-flash";
 const GEMINI_MODEL_CASCADE = [
   "gemini-2.5-flash",
+  "gemini-3-flash-preview",
   "gemini-2.5-flash-lite",
-  "gemini-2.0-flash",
   "gemini-2.5-pro"
 ];
 const CSE_API_KEY = process.env.CSE_API_KEY || "";
@@ -1415,6 +1415,10 @@ function buildFormatContract(kb, intent = "general", isFit = false, answerStyle 
           : "Length: aim for 55-110 words.",
     "Use bullets for fit answers, comparisons, proof-point lists, or explicit requests for detail.",
     "Do not use section labels like Strengths, Proof, Mapping, or Closing.",
+    g.anti_credential_stacking
+      ? `Conversational pacing: ${g.anti_credential_stacking}`
+      : "Conversational pacing: On casual or intro questions, pick 1-2 natural proof points max instead of cramming every job, metric, and hobby into one paragraph.",
+    "Voice hygiene: Avoid LinkedIn/PR clichés like 'specializing in', 'bridges the gap', or 'the modern standard for'. Use natural contractions and plain, direct verbs.",
     "Grounding: cite proof points and outcomes from KB when available. If a visitor specifically asks about Ryan as a person or his life outside work (hobbies, family, real life), keep the reply genuinely warm, personal, and conversational using his public personal bio—do NOT force a professional sales pitch or stack case-study metrics. Only for unrelated out-of-KB topics (e.g. astronomy or unverified credentials), acknowledge warmly and pivot to his professional credentials.",
     "Follow-ups: ALWAYS end your reply on a new line with <!--PILLS: [\"short follow-up 1\", \"short follow-up 2\"]--> tailored specifically to what you just discussed."
   ].join("\n");
@@ -2309,10 +2313,14 @@ Never label sections (no "Strengths:", "Proof:", "Mapping:", or "Closing:" prefi
       : `${endpointBase}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
     const generationConfig = { ...baseGenConfig };
-    // Disable/cap internal thinking budget on Gemini 2.5 models for instant TTFT (gemini-2.5-pro requires thinking enabled)
+    // Disable/cap internal thinking budget on Gemini 2.5/3 models for instant TTFT (gemini-2.5-pro requires thinking enabled)
     if (/^gemini-2\.5/.test(model) && (useFitModel || model !== "gemini-2.5-pro")) {
       generationConfig.thinkingConfig = {
         thinkingBudget: useFitModel ? 256 : 0
+      };
+    } else if (/^gemini-3/.test(model)) {
+      generationConfig.thinkingConfig = {
+        thinkingLevel: useFitModel ? "low" : "minimal"
       };
     }
 
