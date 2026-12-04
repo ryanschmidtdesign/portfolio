@@ -593,8 +593,8 @@
       "id": "inventory",
       "company": "D-Tools",
       "slug": "case-inventory",
-      "title": "Real-Time Inventory",
-      "short_title": "Real-Time Inventory",
+      "title": "Inventory, Purchasing & Receiving",
+      "short_title": "Inventory & Purchasing",
       "url": "https://ryanschmidt.design/pages/inventory",
       "tags": [
         "Enterprise",
@@ -997,7 +997,7 @@
     },
     {
       "q": "How does Ryan handle pressure or tight deadlines?",
-      "a": "Narrow the surface, prototype fast, validate in hours not weeks. The Real-Time Inventory MVP shipped in 12 weeks with 6 user interviews and 3 Figma test rounds. He'd rather ship a focused thing that works than negotiate for more time."
+      "a": "Narrow the surface, prototype fast, validate in hours not weeks. The unified Inventory, Purchasing & Receiving MVP shipped in 12 weeks with 6 user interviews and 3 Figma test rounds. He'd rather ship a focused thing that works than negotiate for more time."
     },
     {
       "q": "What would Ryan bring to a design team beyond his skills?",
@@ -1773,7 +1773,7 @@
     {
       "intent": "research_under_constraints",
       "prompt": "How does Ryan run research when he doesn't have much time or budget?",
-      "answer": "Short loops. 6 to 10 interviews, fast prototype tests, and clear decisions tied to what he heard. The Real-Time Inventory MVP came from 6 interviews and three rounds of Figma tests, and it shipped in 12 weeks. Want the methods detail?"
+      "answer": "Short loops. 6 to 10 interviews, fast prototype tests, and clear decisions tied to what he heard. The unified Inventory, Purchasing & Receiving MVP came from 6 interviews and three rounds of Figma tests, and it shipped in 12 weeks. Want the methods detail?"
     },
     {
       "intent": "contact",

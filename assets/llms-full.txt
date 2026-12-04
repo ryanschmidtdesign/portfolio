@@ -88,7 +88,7 @@ https://ryanschmidt.design/pages/inventory
 
 **Research:** 6 user interviews + workflow mapping sessions. One power user maintained a 14-tab spreadsheet with 15-20% error rates. Two distinct user segments: small teams needing quick quantity confidence, larger teams needing asset-level traceability.
 
-**Key decision:** Connected purchasing, receiving, and stock tracking in one workflow. Receiving updated the inventory database immediately; open client views used a manual refresh in the MVP.
+**Key decision:** Connected purchasing, receiving, and stock tracking in one workflow. Receiving updated the inventory database immediately for the active user and polled in the background for other open client views in the MVP.
 
 **Design responses:** Receiving defines truth (inventory updates at PO receipt). Unified data model removes duplication. Low-stock alerts surface risk as an independent threshold warning.
 
@@ -183,7 +183,7 @@ Endpoint: POST /api/chat
 
 Information architecture, Design systems, Onboarding and member experience, Content discovery, Data visualization, UX strategy, Design tokens, Prototyping in code, Research synthesis, AI-augmented product UX.
 
-Engineering skills: HTML, CSS, JavaScript, React fundamentals, TypeScript, Tailwind, Radix, shadcn. AI tooling: Cursor, Copilot, Claude.
+Engineering skills: HTML, CSS, JavaScript, React fundamentals, working knowledge of TypeScript, Tailwind, Radix, and shadcn. AI tooling: Cursor, Claude Code.
 
 ## Languages
 
