@@ -26,12 +26,12 @@
 
 Sole designer at i4cp. Owns the design system, UX standards, and shapes product decisions early. Writes PRDs, influences the roadmap, and plays a big role in product and UX strategy.
 
-At D-Tools, led twice-weekly design reviews with 5 designers and 6 PMs. Scaled the design system to 100+ production components with 92% engineer adoption across 5 B2B Cloud modules as active users grew from 6,500 to 18,000. Built a design review system that surfaced disagreements early enough to change direction.
+At D-Tools, led weekly design reviews with 5 designers and 6 PMs. Scaled the design system to 100+ production components with 92% engineer adoption across 5 B2B Cloud modules as active users grew from 6,500 to 18,000. Built a design review system that surfaced disagreements early enough to change direction.
 
 Key timeline:
 - Feb 2026 – Present: CX/UX Designer at i4cp (Sole Designer)
 - Oct 2021 – Feb 2026: Senior Product Designer at D-Tools (Promoted Jan 2025; Product Designer Oct 2021 – Dec 2024)
-- May 2021 – Apr 2026: Senior Critique Group Facilitator at Designlab (Mentored 1,500+ designers across 400+ sessions)
+- May 2021 – Apr 2026: Senior Design Critique Group Facilitator at Designlab (Mentored 1,500+ designers across 400+ sessions)
 - 2021: Product Designer at Bytemark (Mobile transit ticketing)
 - 2014 – 2021: Facility Specialist at TASB
 - 2011 – 2014: US Navy Reserve
