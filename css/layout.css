@@ -122,7 +122,7 @@
   transition: left 360ms var(--ease-drawer), width 360ms var(--ease-drawer), max-width 360ms var(--ease-drawer);
 }
 
-/* 2027 Borderless Optical Progressive Blur Dissolve Scrim (active when scrolled) */
+/* Crisp frosted sandstone header backdrop with hairline bottom border when scrolled */
 .site-header::before {
   content: "";
   position: absolute;
@@ -130,59 +130,18 @@
   left: 50%;
   transform: translateX(-50%);
   width: 100vw;
-  height: calc(104px + env(safe-area-inset-top, 0px));
-  background: linear-gradient(
-    to bottom,
-    rgba(242, 235, 227, 0.99) 0%,
-    rgba(242, 235, 227, 0.96) 58%,
-    rgba(242, 235, 227, 0.52) 78%,
-    rgba(242, 235, 227, 0) 100%
-  );
-  background: linear-gradient(
-    to bottom in oklab,
-    rgba(242, 235, 227, 0.99) 0%,
-    rgba(242, 235, 227, 0.96) 58%,
-    rgba(242, 235, 227, 0.52) 78%,
-    rgba(242, 235, 227, 0) 100%
-  );
+  height: calc(74px + env(safe-area-inset-top, 0px));
+  background: rgba(242, 235, 227, 0.97);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  border-bottom: 1px solid var(--border);
   opacity: 0;
   pointer-events: none;
   z-index: -1;
-  transition: opacity 220ms var(--ease-out-strong);
+  transition: opacity 200ms var(--ease-out-strong);
 }
 
-.site-header::after {
-  content: "";
-  position: absolute;
-  top: calc(-16px - env(safe-area-inset-top, 0px));
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: calc(104px + env(safe-area-inset-top, 0px));
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.5) 78%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.5) 78%,
-    transparent 100%
-  );
-  opacity: 0;
-  pointer-events: none;
-  z-index: -1;
-  transition: opacity 220ms var(--ease-out-strong);
-}
-
-.site-header.is-scrolled::before,
-.site-header.is-scrolled::after {
+.site-header.is-scrolled::before {
   opacity: 1;
 }
 
@@ -578,10 +537,9 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
     max-width: calc(100vw - (var(--page-gutter) * 2));
     border-radius: 2px;
   }
-  .site-header::before,
-  .site-header::after {
+  .site-header::before {
     top: calc(-12px - env(safe-area-inset-top, 0px));
-    height: calc(90px + env(safe-area-inset-top, 0px));
+    height: calc(64px + env(safe-area-inset-top, 0px));
   }
   .site-header__inner {
     height: 44px;
@@ -632,7 +590,7 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
   width: auto !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 16px 24px !important;
+  padding: 16px 24px 96px !important;
   overflow: visible !important;
   clip: auto !important;
   clip-path: none !important;
@@ -720,7 +678,7 @@ body:not(.is-home) .site-main {
 --------------------------------------------------------*/
 @media (min-width: 1100px) {
   body {
-    --chat-panel-width: 440px;
+    --chat-panel-width: 460px;
     transition: margin-right 360ms var(--ease-drawer);
   }
 
@@ -730,12 +688,19 @@ body:not(.is-home) .site-main {
 
   body.rs-chat-drawer-open .site-header {
     left: calc((100vw - var(--chat-panel-width)) / 2);
-    width: min(960px, calc(100vw - var(--chat-panel-width) - 32px));
-    max-width: min(960px, calc(100vw - var(--chat-panel-width) - 32px));
+    width: min(960px, calc(100vw - var(--chat-panel-width) - 48px));
+    max-width: min(960px, calc(100vw - var(--chat-panel-width) - 48px));
   }
 
-  body.rs-chat-drawer-open .site-header::before,
-  body.rs-chat-drawer-open .site-header::after {
-    left: calc(50% + var(--chat-panel-width) / 2);
+  body.rs-chat-drawer-open .site-header::before {
+    width: calc(100vw - var(--chat-panel-width));
+    left: 50%;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1320px) {
+  body.rs-chat-drawer-open .site-header__sep,
+  body.rs-chat-drawer-open .site-header__role {
+    display: none;
   }
 }

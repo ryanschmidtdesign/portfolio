@@ -20,7 +20,7 @@
 - [Portfolio](https://ryanschmidt.design/): Home page and work overview
 - [About](https://ryanschmidt.design/pages/about): Background, experience, leadership
 - [Resume PDF](https://ryanschmidt.design/assets/ryan-schmidt-resume.pdf): Downloadable one-page resume
-- [LinkedIn](https://www.linkedin.com/in/ryanschmidt1989/): Professional profile
+- [LinkedIn](https://www.linkedin.com/in/ryan-f-schmidt/): Professional profile
 
 ## Ask the portfolio AI
 

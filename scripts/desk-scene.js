@@ -18,7 +18,7 @@
  *   4. `body` (`ryan-body.webp?v=157`, 766x848, subtle thoracic breathing + warm desk-lamp rim)
  */
 
-const ASSET_V = '158';
+const ASSET_V = '159';
 const SCENE_W = 1480;
 const SCENE_H = 1180;
 

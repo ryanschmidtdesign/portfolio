@@ -280,12 +280,6 @@
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
-}
-
-.about-image:hover img {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
 }
 
 @media (max-width: 900px) {
@@ -304,6 +298,12 @@
   .about-image {
     max-width: 100%;
   }
+}
+
+/* ── Inventory case study: match #ECECEC video capture white-point to #FFFFFF UI & posters ── */
+.case-study--inventory figure video,
+.rs-lightbox__video[poster*="inventory-"] {
+  filter: brightness(1.06) contrast(1.02);
 }
 
 /* ── AI Coding Portfolio case study ── */
@@ -414,40 +414,29 @@
   background: rgb(5 150 105 / 0.48);
 }
 
-/* System interactive tracing */
+/* System progression cards (static; subtle border emphasis only, no neon glow) */
 .case-study--ai-coding-portfolio .sa-step {
   transition:
-    transform 240ms var(--ease-out-strong),
-    box-shadow 240ms var(--ease-out-strong),
-    background-color 240ms var(--ease-out-strong),
-    border-color 240ms var(--ease-out-strong),
-    opacity 220ms var(--ease-out-strong);
+    border-color 200ms var(--ease-out-strong),
+    background-color 200ms var(--ease-out-strong);
   cursor: default;
 }
 
-.case-study--ai-coding-portfolio .sa-funnel:hover .sa-step {
-  opacity: 0.5;
-  transform: scale(0.98);
-}
-
 .case-study--ai-coding-portfolio .sa-funnel .sa-step:hover {
-  opacity: 1;
-  transform: scale(1.02) translateY(-4px);
-  box-shadow: var(--glow-accent);
+  border-color: var(--border-strong);
   background: var(--surface-elevated-strong);
-  z-index: 10;
-  transition:
-    transform 280ms var(--ease-out),
-    box-shadow 280ms var(--ease-out),
-    background-color 220ms var(--ease-out-strong),
-    border-color 220ms var(--ease-out-strong),
-    opacity 180ms var(--ease-out-strong);
 }
 
 .case-study--ai-coding-portfolio .sa-funnel .sa-step:hover::before {
-  height: 4px;
+  height: 3px;
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study--ai-coding-portfolio .sa-step,
+  .case-study--ai-coding-portfolio .sa-step::before {
+    transition: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -510,27 +499,33 @@
   padding: 0 !important;
 }
 
-/* Ensure only the active compare-panel contributes to layout height.
-   Other panels are taken out of flow so they don't increase the container's height. */
+/* Ensure only the active compare-panel renders (instant swap, zero ghosted overlap) */
 .case-study--member-portal #ia-challenge [data-compare] .compare-panels {
-  display: grid;
+  display: block;
   position: relative;
 }
 
-.case-study--member-portal #ia-challenge [data-compare] .compare-panel {
-  grid-area: 1 / 1;
+.case-study--member-portal #ia-challenge [data-compare] .compare-panel,
+.case-study--member-portal #ia-challenge .ia-level-panel {
+  display: none;
+  grid-area: auto;
   position: relative;
   inset: auto;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.case-study--member-portal #ia-challenge [data-compare] .compare-panel.is-active {
-  position: relative;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transform: none;
+  transition: none;
+}
+
+.case-study--member-portal #ia-challenge [data-compare] .compare-panel.is-active:not([hidden]),
+.case-study--member-portal #ia-challenge .ia-level-panel.is-active:not([hidden]) {
+  display: block;
+}
+
+.case-study--member-portal #ia-challenge [data-compare] .compare-panel[hidden],
+.case-study--member-portal #ia-challenge .ia-level-panel[hidden] {
+  display: none;
 }
 
 /* Remove the large default tab spacing for IA challenge compare blocks so both
@@ -701,15 +696,31 @@ body.is-home {
 
 @media (min-width: 1100px) {
   body.rs-chat-drawer-open .desk-floor-shadow {
-    left: calc((100vw - var(--chat-panel-width, 440px)) / 2);
+    left: calc((100vw - var(--chat-panel-width, 460px)) / 2);
   }
 
   body.rs-chat-drawer-open .desk-foot-shadow--left {
-    left: calc((100vw - var(--chat-panel-width, 440px)) / 2 - 346.5px);
+    left: calc((100vw - var(--chat-panel-width, 460px)) / 2 - 346.5px);
   }
 
   body.rs-chat-drawer-open .desk-foot-shadow--right {
-    left: calc((100vw - var(--chat-panel-width, 440px)) / 2 + 346.5px);
+    left: calc((100vw - var(--chat-panel-width, 460px)) / 2 + 346.5px);
+  }
+
+  body.rs-chat-drawer-open .home-main {
+    max-width: calc(100vw - var(--chat-panel-width, 460px));
+  }
+
+  body.rs-chat-drawer-open .desk-scene {
+    width: 100vw;
+  }
+
+  body.rs-chat-drawer-open .home-section#work {
+    width: min(960px, calc(100% - 48px));
+  }
+
+  body.rs-chat-drawer-open .home-work-grid {
+    gap: 16px;
   }
 }
 
@@ -863,28 +874,28 @@ body.is-home {
   filter: contrast(0.88) saturate(0.94) sepia(0.15) brightness(0.98);
 }
 
-/* Physically directed downward conical desk-lamp wash anchored at the AJ shade mouth */
+/* Softly feathered conical desk-lamp wash anchored at the AJ shade mouth (no hard clip-path seam) */
 .desk-scene__stage::after {
   content: "";
   position: absolute;
   left: 65.8%;
-  top: 58.2%;
-  width: 24%;
-  height: 20%;
+  top: 58.6%;
+  width: 28%;
+  height: 24%;
   transform: translate3d(
     calc(-50% + var(--lamp-px, 0px)),
     calc(-50% + var(--lamp-py, 0px)),
     0
   );
-  border-radius: 0;
-  clip-path: polygon(50% 0%, 66% 0%, 100% 100%, 4% 100%);
+  border-radius: 50%;
   background: radial-gradient(
-    ellipse at 57% 8%,
-    rgba(255, 214, 154, 0.42) 0%,
-    rgba(232, 162, 98, 0.16) 48%,
-    transparent 78%
+    ellipse 54% 62% at 54% 26%,
+    rgba(255, 214, 154, 0.36) 0%,
+    rgba(232, 162, 98, 0.16) 38%,
+    rgba(232, 162, 98, 0.04) 64%,
+    transparent 82%
   );
-  filter: blur(14px);
+  filter: blur(18px);
   mix-blend-mode: soft-light;
   opacity: 0.14;
   pointer-events: none;
@@ -2196,13 +2207,14 @@ body.is-omnibar-focused .desk-monitor__thinking {
 @media (min-width: 1024px) {
   .home-section#work {
     position: absolute;
-    top: 138px;
+    top: clamp(86px, 10vh, 98px);
     left: 50%;
     right: auto;
     transform: translateX(-50%);
     width: min(1200px, 94vw);
     z-index: 5;
     pointer-events: none;
+    transition: width 360ms var(--ease-drawer);
   }
 
   /* Keep "Work" heading in the accessibility tree for screen readers without visual clutter */
@@ -2222,10 +2234,11 @@ body.is-omnibar-focused .desk-monitor__thinking {
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
-    align-items: end;
+    gap: 24px;
+    align-items: stretch;
     height: var(--work-grid-rest-h, auto);
     pointer-events: none;
+    transition: gap 360ms var(--ease-drawer);
   }
 }
 
@@ -2370,12 +2383,12 @@ body.is-omnibar-focused .desk-monitor__thinking {
   }
 }
 
-/* Card hover/focus: expands strictly upward while card bottoms stay pinned & aligned */
+/* Card hover/focus: subtle lift & warm shadow elevation while summaries stay visible at rest */
 .home-project-card[data-card-index]:hover,
 .home-project-card[data-card-index]:focus-within {
   min-height: 100%;
-  height: auto;
-  --lift-y: 0px;
+  height: 100%;
+  --lift-y: -3px;
   --card-rot: 0deg;
   margin-bottom: 0;
   border-color: var(--border-subtle);
@@ -2385,10 +2398,10 @@ body.is-omnibar-focused .desk-monitor__thinking {
     28px 46px 76px -10px rgba(82, 48, 26, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
   transition:
-    transform 260ms var(--ease-out),
-    margin-bottom 260ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    margin-bottom 240ms var(--ease-out),
     opacity 200ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+    box-shadow 240ms var(--ease-out);
   z-index: 30 !important;
 }
 
@@ -2437,7 +2450,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-project-card__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 2.45 / 1;
+  aspect-ratio: 2.65 / 1;
   margin: 0;
   overflow: hidden;
   background: #FAF3EA;
@@ -2529,18 +2542,21 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-project-card__eyebrow-row {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 5px;
   font-family: var(--font-mono);
   font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .home-project-eyebrow {
   color: var(--text-muted, #70665D);
   font-weight: var(--weight-medium, 500);
+  white-space: nowrap;
 }
 
 .home-project-eyebrow--preserve {
@@ -2551,11 +2567,15 @@ body.is-omnibar-focused .desk-monitor__thinking {
   color: var(--text-muted, #70665D);
   font-weight: var(--weight-regular, 400);
   user-select: none;
+  flex-shrink: 0;
 }
 
 .home-project-metric {
   color: var(--accent);
   font-weight: var(--weight-semibold, 600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .home-project-card__read-badge {
@@ -2600,37 +2620,13 @@ body.is-omnibar-focused .desk-monitor__thinking {
   z-index: 2;
 }
 
-/* Description: shown on hover or keyboard focus on desktop, capped cleanly for >= 32px nav clearance */
+/* Description: always visible at rest on desktop and unclipped so all 4 cards scan immediately */
 .home-project-card__summary {
-  margin: 4px 0 0;
-  font-size: 0.72rem;
-  line-height: 1.28;
+  margin: 5px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.34;
   color: var(--text-secondary, #5C554E);
   max-width: 62ch;
-}
-
-@media (min-width: 1024px) and (hover: hover) {
-  .home-project-card__summary {
-    max-height: 0;
-    opacity: 0;
-    margin-top: 0;
-    overflow: hidden;
-    transform: translateY(3px);
-    transition:
-      max-height 200ms var(--ease-desk),
-      opacity 200ms var(--ease-desk),
-      transform 200ms var(--ease-desk),
-      margin-top 200ms var(--ease-desk);
-  }
-
-  .home-project-card:hover .home-project-card__summary,
-  .home-project-card:focus-within .home-project-card__summary {
-    max-height: 44px;
-    opacity: 1;
-    margin-top: 4px;
-    transform: translateY(0);
-    transition-delay: 0ms, 35ms, 0ms, 0ms;
-  }
 }
 
 .home-project-card__footer {
@@ -2640,7 +2636,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
   justify-content: space-between;
   flex-wrap: nowrap;
   gap: 6px;
-  min-height: 20px;
+  min-height: 22px;
   margin-top: auto;
   padding-top: 8px;
 }
@@ -2649,7 +2645,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  row-gap: 2px;
+  gap: 4px 6px;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -2658,28 +2654,14 @@ body.is-omnibar-focused .desk-monitor__thinking {
   font-size: 0.675rem;
   line-height: 1.25;
   color: #26221E;
-  transition:
-    max-width 200ms var(--ease-desk),
-    max-height 200ms var(--ease-desk),
-    opacity 160ms var(--ease-desk);
+  transition: opacity 160ms var(--ease-desk);
 }
 
 .home-project-card__tags li {
   white-space: nowrap;
-}
-
-.home-project-card__tags li + li::before {
-  content: "\00B7" / "";
-  margin-inline: 3.5px;
-}
-
-.home-project-card__tags li.is-wrapped {
-  flex-basis: 100%;
-}
-
-.home-project-card__tags li.is-wrapped::before {
-  display: none;
-  content: none;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs, 2px);
+  background: var(--surface-1);
 }
 
 .home-project-card__cta {
@@ -2696,13 +2678,10 @@ body.is-omnibar-focused .desk-monitor__thinking {
   white-space: nowrap;
 }
 
-/* On desktop cards, keep footer height constant so hovering never dips downward on frame 0;
-   fade tags smoothly in place while "Read case study" slides into view */
+/* On desktop cards, fade tags smoothly in place while "Read case study" slides into view */
 @media (min-width: 1024px) and (hover: hover) {
   .home-project-card__tags {
     max-width: calc(100% - 22px);
-    max-height: 36px;
-    overflow: hidden;
     transition: opacity 150ms var(--ease-out-strong) 40ms;
   }
 
@@ -2734,10 +2713,10 @@ body.is-omnibar-focused .desk-monitor__thinking {
   }
 }
 
-/* Responsive desktop height adjustment for 800px viewports (e.g. 1280x800): upward hover clears nav >= 32px, cards aligned in one line */
+/* Responsive desktop height adjustment for shorter viewports (e.g. 1280x800): keeps cards balanced above desk scene */
 @media (min-width: 1024px) and (max-height: 830px) {
   .home-section#work {
-    top: 134px;
+    top: 80px;
   }
   .home-project-card[data-card-index="0"],
   .home-project-card[data-card-index="1"],
@@ -2746,27 +2725,23 @@ body.is-omnibar-focused .desk-monitor__thinking {
     --card-arc-y: 0px;
   }
   .home-project-card__media {
-    aspect-ratio: 2.55 / 1;
+    aspect-ratio: 2.85 / 1;
   }
   .home-project-card__body {
-    padding: 8px 11px 9px;
+    padding: 8px 10px 9px;
   }
   .home-project-card__title {
     font-size: clamp(0.84rem, 0.92vw, 0.94rem);
     line-height: 1.18;
   }
   .home-project-card__summary {
-    font-size: 0.69rem;
-    line-height: 1.24;
-  }
-  .home-project-card:hover .home-project-card__summary,
-  .home-project-card:focus-within .home-project-card__summary {
-    max-height: 46px;
-    margin-top: 3px;
+    font-size: 0.70rem;
+    line-height: 1.28;
+    margin-top: 4px;
   }
   .home-project-card__footer {
-    margin-top: 6px;
-    padding-top: 0;
+    margin-top: auto;
+    padding-top: 6px;
   }
 }
 
@@ -2869,7 +2844,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-omnibar-section,
 .subpage-omnibar-dock {
   position: fixed;
-  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   width: min(720px, calc(100vw - 24px));
@@ -2885,6 +2860,10 @@ body.is-omnibar-focused .desk-monitor__thinking {
     transform 320ms var(--ease-drawer),
     opacity 240ms var(--ease-out-strong),
     visibility 0s linear 0s;
+}
+
+body.is-home .home-omnibar-section {
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
 body.rs-chat-drawer-open .home-omnibar-section,
@@ -2903,15 +2882,17 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 .subpage-omnibar-shell {
   position: relative;
   width: 100%;
+  height: 48px;
   background: rgba(34, 26, 21, 0.80);
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
   border: 1px solid rgba(255, 248, 240, 0.16);
   border-radius: var(--radius-sm, 3px);
-  padding: 3px 0;
+  padding: 0;
   box-shadow: none;
   overflow: hidden;
-  display: block;
+  display: flex;
+  align-items: center;
   transition:
     border-color 220ms var(--ease-out-strong),
     background-color 220ms var(--ease-out-strong),
@@ -2940,12 +2921,12 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 .home-omnibar-shell:focus-within,
 .subpage-omnibar-shell:focus-within {
   background: rgba(28, 21, 17, 0.88);
-  border-color: rgba(200, 90, 50, 0.45);
+  border-color: rgba(200, 90, 50, 0.72);
   outline: none !important;
-  box-shadow: none;
+  box-shadow: 0 0 0 2px rgba(200, 90, 50, 0.28);
 }
 
-/* Recessed Input Form */
+/* Recessed Input Form (48px total outer shell height) */
 .home-omnibar-form,
 .subpage-omnibar-form {
   position: relative;
@@ -2955,9 +2936,10 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   align-items: center;
   gap: 0 10px;
   width: 100%;
+  height: 100%;
   margin: 0;
-  min-height: 48px;
-  padding: 4px 14px 4px 18px;
+  min-height: 46px;
+  padding: 0 10px 0 16px;
   background: transparent;
   border: none !important;
   border-radius: 2px;
@@ -2988,8 +2970,8 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 .subpage-omnibar-top::before {
   content: "";
   display: inline-block;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8A29E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
@@ -3009,20 +2991,20 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 .subpage-omnibar-input {
   order: 2;
   width: 100%;
-  height: 44px;
+  height: 36px;
   border: none;
   background: transparent;
   outline: none;
   box-shadow: none;
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.90rem;
   font-weight: var(--weight-medium);
   letter-spacing: -0.005em;
   color: #F7F5F2;
   padding: 0 4px;
   min-width: 0;
   caret-color: var(--accent, #C85A32);
-  line-height: 44px;
+  line-height: 36px;
 }
 
 .home-omnibar-input:focus,
@@ -3039,138 +3021,12 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   color: #8C8680;
   font-weight: 400;
   opacity: 1;
-  transition: opacity 260ms ease, color 160ms ease;
+  transition: opacity 200ms ease, color 160ms ease;
 }
 
 .home-omnibar-shell:hover .home-omnibar-input::placeholder,
 .subpage-omnibar-shell:hover .subpage-omnibar-input::placeholder {
   color: #D4CFCA;
-}
-
-/* Realtor.com-style empty-state typewriter microanimation overlay */
-.omnibar-typewriter {
-  position: absolute;
-  left: 30px;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-  user-select: none;
-  overflow: hidden;
-  z-index: 3;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 140ms var(--ease-desk), visibility 0s linear 140ms;
-}
-
-.home-omnibar-input.has-typewriter:not(:focus):placeholder-shown ~ .omnibar-typewriter,
-.subpage-omnibar-input.has-typewriter:not(:focus):placeholder-shown ~ .omnibar-typewriter {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 140ms var(--ease-desk), visibility 0s linear 0s;
-}
-
-.home-omnibar-input.has-typewriter:not(:focus):placeholder-shown::placeholder,
-.subpage-omnibar-input.has-typewriter:not(:focus):placeholder-shown::placeholder {
-  color: transparent !important;
-  opacity: 0 !important;
-}
-
-.omnibar-typewriter__track {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  padding-right: 3px;
-  white-space: nowrap;
-}
-
-.omnibar-typewriter__copy {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 0.94rem;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 1.35;
-  color: #8C8680;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  clip-path: inset(0 100% 0 0);
-  animation: omnibar-typewriter-wipe 6s ease-in-out infinite;
-  transition: color 160ms ease;
-}
-
-.omnibar-typewriter__caret {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1.14em;
-  color: #8C8680;
-  pointer-events: none;
-  transform: translate3d(0, -50%, 0);
-  will-change: transform;
-  animation: omnibar-typewriter-caret 6s ease-in-out infinite;
-  transition: color 160ms ease;
-}
-
-.omnibar-typewriter__caret::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background-color: currentColor;
-  border-radius: 1px;
-}
-
-.home-omnibar-shell:hover .omnibar-typewriter__copy,
-.subpage-omnibar-shell:hover .omnibar-typewriter__copy {
-  color: #D4CFCA;
-}
-
-.home-omnibar-shell:hover .omnibar-typewriter__caret,
-.subpage-omnibar-shell:hover .omnibar-typewriter__caret {
-  color: #D4CFCA;
-}
-
-@keyframes omnibar-typewriter-wipe {
-  0%, 15% {
-    clip-path: inset(0 100% 0 0);
-  }
-  40%, 75% {
-    clip-path: inset(0 0% 0 0);
-  }
-  100% {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes omnibar-typewriter-caret {
-  0%, 15% {
-    transform: translate3d(0, -50%, 0);
-  }
-  40%, 75% {
-    transform: translate3d(calc(100% - 2px), -50%, 0);
-  }
-  100% {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .omnibar-typewriter {
-    display: none !important;
-  }
-  .home-omnibar-input.has-typewriter:not(:focus):placeholder-shown::placeholder,
-  .subpage-omnibar-input.has-typewriter:not(:focus):placeholder-shown::placeholder {
-    color: #8C8680 !important;
-    opacity: 1 !important;
-  }
 }
 
 .home-omnibar-actions,
@@ -3184,8 +3040,8 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 
 .home-omnibar-cmdk {
   position: static;
-  height: 32px;
-  padding: 0;
+  height: 30px;
+  padding: 0 2px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -3234,8 +3090,8 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   color: #F7F5F2;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 2px;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3352,13 +3208,13 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   .home-omnibar-cmdk { display: none !important; }
 }
 
-/* Clean bottom clearance: main requires no extra stacked padding; body handles dock clearance */
+/* Clean bottom clearance above fixed 48px omnibar on subpages */
 body.is-home main {
   padding-bottom: 0;
 }
 
 body:not(.is-home) main {
-  padding-bottom: 0;
+  padding-bottom: var(--space-5);
 }
 
 /* About page metric & timeline spacing utilities (replaces inline styles) */

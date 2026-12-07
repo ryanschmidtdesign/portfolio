@@ -193,15 +193,52 @@
                     transform: scale(0.96);
                 }
 
+                /* Results wrapper with bottom scroll fade */
+                .rs-cmd-results-wrap {
+                    position: relative;
+                    flex: 1;
+                    min-height: 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .rs-cmd-results-wrap::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    height: 44px;
+                    background: linear-gradient(
+                        to bottom,
+                        rgba(250, 247, 242, 0) 0%,
+                        rgba(250, 247, 242, 0.92) 72%,
+                        var(--surface-elevated, #FAF7F2) 100%
+                    );
+                    pointer-events: none;
+                    opacity: 0;
+                    transition: opacity 160ms var(--ease-out-strong, cubic-bezier(0.23, 1, 0.32, 1));
+                    z-index: 2;
+                }
+
+                .rs-cmd-results-wrap.has-more-below::after {
+                    opacity: 1;
+                }
+
                 /* Results */
                 .rs-cmd-results {
+                    position: relative;
                     flex: 1;
                     overflow-y: auto;
-                    padding: 8px 10px 12px;
-                    max-height: 400px;
+                    padding: 8px 10px 18px;
+                    max-height: min(460px, 56vh);
                     overscroll-behavior: contain;
                     scrollbar-width: thin;
                     scrollbar-color: rgba(28, 25, 23, 0.16) transparent;
+                }
+
+                .rs-cmd-group {
+                    position: static;
                 }
 
                 .rs-cmd-group-title {
@@ -215,7 +252,7 @@
                     user-select: none;
                 }
 
-                .rs-cmd-group-title:first-child {
+                .rs-cmd-group:first-of-type .rs-cmd-group-title {
                     padding-top: 4px;
                 }
 
@@ -389,7 +426,8 @@
                 .rs-cmd-footer {
                     display: flex;
                     align-items: center;
-                    justify-content: flex-end;
+                    justify-content: space-between;
+                    gap: 12px;
                     padding: 10px 18px;
                     border-top: 1px solid rgba(28, 25, 23, 0.08);
                     background: transparent;
@@ -398,6 +436,24 @@
                     font-family: var(--font-sans);
                     letter-spacing: 0.01em;
                     user-select: none;
+                }
+
+                .rs-cmd-scroll-hint {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    font-family: var(--font-mono);
+                    font-size: 0.68rem;
+                    font-weight: 500;
+                    color: var(--accent-text, #8C3B1E);
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: opacity 140ms ease;
+                }
+
+                .rs-cmd-scroll-hint.is-visible {
+                    opacity: 1;
+                    visibility: visible;
                 }
 
                 @media (max-width: 640px) {
@@ -467,9 +523,12 @@
                         <button type="button" class="rs-cmd-esc" id="rsCmdEscBtn" aria-label="Close command palette" title="Close (Esc)">Esc</button>
                     </div>
 
-                    <div class="rs-cmd-results" id="rsCmdResults" role="listbox"></div>
+                    <div class="rs-cmd-results-wrap" id="rsCmdResultsWrap">
+                        <div class="rs-cmd-results" id="rsCmdResults" role="listbox" aria-label="Commands"></div>
+                    </div>
 
                     <div class="rs-cmd-footer">
+                        <span class="rs-cmd-scroll-hint" id="rsCmdScrollHint" aria-hidden="true">Scroll for more ↓</span>
                         <span>↑↓ Navigate · ↵ Open · Esc Close</span>
                     </div>
                 </div>
@@ -478,7 +537,9 @@
 
             this.modalEl = this.overlay.querySelector('#rsCmdModal');
             this.inputEl = this.overlay.querySelector('#rsCmdInput');
+            this.resultsWrapEl = this.overlay.querySelector('#rsCmdResultsWrap');
             this.resultsEl = this.overlay.querySelector('#rsCmdResults');
+            this.scrollHintEl = this.overlay.querySelector('#rsCmdScrollHint');
             this.escBtn = this.overlay.querySelector('#rsCmdEscBtn');
         }
 
@@ -602,11 +663,11 @@
                     id: 'act-linkedin',
                     group: 'Connect',
                     title: 'LinkedIn',
-                    sub: 'linkedin.com/in/ryanschmidt1989',
+                    sub: 'linkedin.com/in/ryan-f-schmidt',
                     meta: 'External ↗',
                     keywords: 'linkedin contact hire reach out message connect social network',
                     action: () => {
-                        window.open('https://www.linkedin.com/in/ryanschmidt1989/', '_blank', 'noopener');
+                        window.open('https://www.linkedin.com/in/ryan-f-schmidt/', '_blank', 'noopener');
                         this.close();
                     }
                 }
@@ -699,6 +760,10 @@
                 }
             });
 
+            if (this.resultsEl) {
+                this.resultsEl.addEventListener('scroll', () => this.updateScrollCue(), { passive: true });
+            }
+
             // Delegate clicks on [data-cmdk-trigger] or .ai-mini-cmdk
             document.addEventListener('click', (e) => {
                 if (e.target.closest('[data-cmdk-trigger], .ai-mini-cmdk')) {
@@ -753,14 +818,27 @@
 
             this.resultsEl.innerHTML = '';
             let currentGroup = null;
+            let currentGroupEl = null;
+            let groupIdx = 0;
 
             this.filteredItems.forEach((item, idx) => {
                 if (item.group !== currentGroup) {
                     currentGroup = item.group;
+                    const groupEl = document.createElement('div');
+                    groupEl.className = 'rs-cmd-group';
+                    groupEl.setAttribute('role', 'group');
+                    const labelId = `rs-cmd-group-${groupIdx++}`;
+                    groupEl.setAttribute('aria-labelledby', labelId);
+
                     const groupHeader = document.createElement('div');
+                    groupHeader.id = labelId;
                     groupHeader.className = 'rs-cmd-group-title';
+                    groupHeader.setAttribute('role', 'presentation');
                     groupHeader.textContent = currentGroup;
-                    this.resultsEl.appendChild(groupHeader);
+                    groupEl.appendChild(groupHeader);
+
+                    this.resultsEl.appendChild(groupEl);
+                    currentGroupEl = groupEl;
                 }
 
                 const row = document.createElement('div');
@@ -797,17 +875,29 @@
                     }
                 });
 
-                this.resultsEl.appendChild(row);
+                (currentGroupEl || this.resultsEl).appendChild(row);
             });
 
             if (!this.sliderEl || !this.resultsEl.contains(this.sliderEl)) {
                 this.sliderEl = document.createElement('div');
                 this.sliderEl.className = 'rs-cmd-slider';
+                this.sliderEl.setAttribute('role', 'presentation');
                 this.sliderEl.setAttribute('aria-hidden', 'true');
                 this.resultsEl.prepend(this.sliderEl);
             }
 
             this.setActiveIndex(0, true);
+            requestAnimationFrame(() => this.updateScrollCue());
+        }
+
+        updateScrollCue() {
+            if (!this.resultsEl || !this.resultsWrapEl) return;
+            const remaining = this.resultsEl.scrollHeight - this.resultsEl.clientHeight - this.resultsEl.scrollTop;
+            const hasMore = remaining > 6;
+            this.resultsWrapEl.classList.toggle('has-more-below', hasMore);
+            if (this.scrollHintEl) {
+                this.scrollHintEl.classList.toggle('is-visible', hasMore);
+            }
         }
 
         setActiveIndex(index, instant = false) {
@@ -907,6 +997,7 @@
             const wasOpen = this.isOpen;
             this.lastFocusedEl = document.activeElement;
             this.isOpen = true;
+            document.body.classList.add('rs-cmdk-open');
             this.overlay.classList.add('is-open');
             if (!wasOpen) {
                 this.overlay.classList.add('is-entering');
@@ -928,12 +1019,14 @@
                 if (q) {
                     this.inputEl.selectionStart = this.inputEl.selectionEnd = q.length;
                 }
+                this.updateScrollCue();
             });
         }
 
         close() {
             if (!this.isOpen) return;
             this.isOpen = false;
+            document.body.classList.remove('rs-cmdk-open');
             this.overlay.classList.remove('is-open');
             this.inputEl.setAttribute('aria-expanded', 'false');
             this.inputEl.blur();
@@ -951,122 +1044,7 @@
         }
     }
 
-    const TYPEWRITER_PROMPTS = {
-        home: {
-            desktop: [
-                "Ask AI about Ryan's work...",
-                "How did Ryan drive 71% dashboard adoption?",
-                "How did he lift AI search by 500% at i4cp?",
-                "Walk me through the +8% ARR inventory MVP",
-                "Is Ryan a fit for a Senior Product Designer role?"
-            ],
-            mobile: [
-                "Ask AI about Ryan's work...",
-                "How did he hit 71% adoption?",
-                "How did AI search grow 500%?",
-                "Walk through the +8% ARR MVP",
-                "Is Ryan a fit for our role?"
-            ]
-        },
-        dashboard: {
-            desktop: [
-                "Ask AI about Ryan's work...",
-                "How did Ryan drive 71% dashboard adoption?",
-                "Walk me through Ryan's UX research process",
-                "What were the key tradeoffs on this dashboard?",
-                "Why modular templates over department views?"
-            ],
-            mobile: [
-                "Ask AI about Ryan's work...",
-                "How did he hit 71% adoption?",
-                "What was his UX research flow?",
-                "Key dashboard design tradeoffs?",
-                "Why use modular templates?"
-            ]
-        },
-        portal: {
-            desktop: [
-                "Ask AI about Ryan's work...",
-                "How did Ryan lift AI search sessions by 500%?",
-                "Why progressive disclosure over flat navigation?",
-                "What was the hardest tradeoff on this portal?",
-                "How did member task research shape the IA?"
-            ],
-            mobile: [
-                "Ask AI about Ryan's work...",
-                "How did AI search grow 500%?",
-                "Why progressive disclosure?",
-                "Hardest portal design tradeoff?",
-                "How did research shape the IA?"
-            ]
-        },
-        inventory: {
-            desktop: [
-                "Ask AI about Ryan's work...",
-                "Walk me through the +8% ARR inventory MVP",
-                "Why did Ryan start with an MVP scope?",
-                "How did he get engineering & stakeholder buy-in?",
-                "What were the biggest workflow tradeoffs?"
-            ],
-            mobile: [
-                "Ask AI about Ryan's work...",
-                "Walk through the +8% ARR MVP",
-                "Why start with an MVP scope?",
-                "How did he get team buy-in?",
-                "Biggest workflow tradeoffs?"
-            ]
-        },
-        portfolio: {
-            desktop: [
-                "Ask AI about Ryan's work...",
-                "What AI tools and workflow did Ryan use?",
-                "How are the CSS design tokens structured?",
-                "Why build with vanilla HTML, CSS, and JS?",
-                "How does the custom Gemini AI assistant work?"
-            ],
-            mobile: [
-                "Ask AI about Ryan's work...",
-                "What AI workflow did he use?",
-                "How do the CSS tokens work?",
-                "Why vanilla HTML, CSS & JS?",
-                "How does the AI chat work?"
-            ]
-        },
-        about: {
-            desktop: [
-                "Ask AI about Ryan's work...",
-                "What is Ryan's product design philosophy?",
-                "What does Ryan's design mentorship look like?",
-                "How does Ryan prototype in code with Cursor?",
-                "Is Ryan a fit for a Senior Product Designer role?"
-            ],
-            mobile: [
-                "Ask AI about Ryan's work...",
-                "What is his design philosophy?",
-                "How does Ryan mentor designers?",
-                "How does he prototype in code?",
-                "Is Ryan a fit for our role?"
-            ]
-        }
-    };
-
-    function getPagePromptKey() {
-        const path = (window.location.pathname || '/').toLowerCase();
-        if (path.includes('dashboard')) return 'dashboard';
-        if (path.includes('member-portal')) return 'portal';
-        if (path.includes('inventory')) return 'inventory';
-        if (path.includes('ai-coding-portfolio')) return 'portfolio';
-        if (path.includes('about')) return 'about';
-        return 'home';
-    }
-
-    function getActivePrompts() {
-        const key = getPagePromptKey();
-        const group = TYPEWRITER_PROMPTS[key] || TYPEWRITER_PROMPTS.home;
-        return window.innerWidth <= 600 ? group.mobile : group.desktop;
-    }
-
-    function initRotatingPlaceholder() {
+    function initStaticOmnibarPlaceholder() {
         const inputs = [
             document.getElementById('home-omnibar-input'),
             document.getElementById('ai-mini-input')
@@ -1075,64 +1053,19 @@
         if (inputs.length === 0) return;
 
         const STATIC_PLACEHOLDER = "Ask AI about Ryan's work...";
-
-        inputs.forEach(input => {
+        inputs.forEach((input) => {
             input.placeholder = STATIC_PLACEHOLDER;
-
-            const topContainer = input.closest('.home-omnibar-top, .subpage-omnibar-top') || input.parentElement;
-            if (!topContainer || topContainer.querySelector('.omnibar-typewriter')) return;
-
-            let promptIndex = 0;
-            const overlay = document.createElement('div');
-            overlay.className = 'omnibar-typewriter';
-            overlay.setAttribute('aria-hidden', 'true');
-
-            const track = document.createElement('span');
-            track.className = 'omnibar-typewriter__track';
-
-            const copy = document.createElement('span');
-            copy.className = 'omnibar-typewriter__copy';
-            copy.textContent = getActivePrompts()[0] || STATIC_PLACEHOLDER;
-
-            const caret = document.createElement('span');
-            caret.className = 'omnibar-typewriter__caret';
-
-            track.appendChild(copy);
-            track.appendChild(caret);
-            overlay.appendChild(track);
-            input.insertAdjacentElement('afterend', overlay);
-            input.classList.add('has-typewriter');
-
-            // Advance to the next idea at the end of each 6s wipe-retract cycle (when text is 100% clipped at 0%)
-            copy.addEventListener('animationiteration', () => {
-                const list = getActivePrompts();
-                promptIndex = (promptIndex + 1) % list.length;
-                copy.textContent = list[promptIndex] || STATIC_PLACEHOLDER;
-            });
-
-            // Restart cleanly from the first prompt when focus leaves an empty input
-            input.addEventListener('blur', () => {
-                if (!input.value) {
-                    const list = getActivePrompts();
-                    promptIndex = 0;
-                    copy.textContent = list[0] || STATIC_PLACEHOLDER;
-                    copy.style.animation = 'none';
-                    caret.style.animation = 'none';
-                    void track.offsetWidth;
-                    copy.style.animation = '';
-                    caret.style.animation = '';
-                }
-            });
+            input.classList.remove('has-typewriter');
         });
     }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             window.rsCommandPalette = new AtelierCommandPalette();
-            initRotatingPlaceholder();
+            initStaticOmnibarPlaceholder();
         });
     } else {
         window.rsCommandPalette = new AtelierCommandPalette();
-        initRotatingPlaceholder();
+        initStaticOmnibarPlaceholder();
     }
 })();

@@ -50,8 +50,8 @@
       "primary_cta": "Suggest reaching out on LinkedIn for an intro conversation.",
       "frequency": "Surface the CTA at natural moments only: after a strong-fit answer, after 2+ turns of substantive interest, or when the visitor explicitly asks about contact, availability, or next steps. Do not append a CTA to every reply.",
       "phrasing_examples": [
-        "If this sounds close to what you're hiring for, https://www.linkedin.com/in/ryanschmidt1989/ is the fastest way to start a conversation.",
-        "Want to talk specifics? Best path is a quick intro via https://www.linkedin.com/in/ryanschmidt1989/."
+        "If this sounds close to what you're hiring for, https://www.linkedin.com/in/ryan-f-schmidt/ is the fastest way to start a conversation.",
+        "Want to talk specifics? Best path is a quick intro via https://www.linkedin.com/in/ryan-f-schmidt/."
       ]
     }
   },
@@ -59,8 +59,8 @@
     "site": "https://ryanschmidt.design",
     "about": "https://ryanschmidt.design/pages/about",
     "resume_pdf": "https://ryanschmidt.design/assets/ryan-schmidt-resume.pdf",
-    "linkedin_public": "https://www.linkedin.com/in/ryanschmidt1989/",
-    "primary_contact": "https://www.linkedin.com/in/ryanschmidt1989/"
+    "linkedin_public": "https://www.linkedin.com/in/ryan-f-schmidt/",
+    "primary_contact": "https://www.linkedin.com/in/ryan-f-schmidt/"
   },
   "about": {
     "headline": "Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems.",
@@ -251,7 +251,7 @@
     ],
     "location_pref": "Austin, TX. Open to remote, hybrid, or onsite for the right team.",
     "comp_response": "Open to discussing comp at the right stage. Best handled in a conversation, not a chat reply.",
-    "availability_response": "Open to chatting about the right role. Specific start dates and notice timing are best handled directly via https://www.linkedin.com/in/ryanschmidt1989/."
+    "availability_response": "Open to chatting about the right role. Specific start dates and notice timing are best handled directly via https://www.linkedin.com/in/ryan-f-schmidt/."
   },
   "engineering": {
     "summary": "Ryan codes, prototypes in the browser, and works comfortably alongside engineers. He sees the design-engineering boundary as a place to ship faster, not a wall.",
@@ -1043,7 +1043,7 @@
     },
     {
       "q": "What can't you answer?",
-      "a": "Anything not in his portfolio: comp specifics, exact start dates, private contact info, or his opinions on tools and companies he hasn't talked about publicly. For those, https://www.linkedin.com/in/ryanschmidt1989/ is the move."
+      "a": "Anything not in his portfolio: comp specifics, exact start dates, private contact info, or his opinions on tools and companies he hasn't talked about publicly. For those, https://www.linkedin.com/in/ryan-f-schmidt/ is the move."
     },
     {
       "q": "How accurate are you?",
@@ -1056,7 +1056,7 @@
   ],
   "deterministic_answers": {
     "greeting": "Hi! Would you like to discuss Ryan's case studies, his background in UX design and front-end code, or how his experience might fit an open role on your team?",
-    "contact": "LinkedIn is the best path for an intro: https://www.linkedin.com/in/ryanschmidt1989/. Want a short note you can paste into a message?",
+    "contact": "LinkedIn is the best path for an intro: https://www.linkedin.com/in/ryan-f-schmidt/. Want a short note you can paste into a message?",
     "looking_for": "Ryan is open to the right opportunity, specifically roles where designers build their designs in code as well as Figma: the new standard for modern product design. His strongest targets are Senior, Lead, or Staff Product Designer and UX Engineer roles, and he is also open to Associate or Mid-level Product Management roles grounded in his PRD/prompt-spec authoring, roadmap prioritization at i4cp, and PM discovery partnership at D-Tools.",
     "role_fit": "Ryan is well suited for Senior, Lead, or Staff Product Designer and UX Engineer roles. He pairs deep systems thinking and workflow research with production-grade front-end code (HTML, CSS, modern JavaScript, and AI tool integration).",
     "proof_points": "Ryan's strongest proof points are +500% Ahri sessions and doubled daily activity after the i4cp Member Portal overhaul, 100+ components with 92% engineer adoption across five Cloud modules, +64% sustained dashboard views (71% multi-dashboard adoption), and +8% company-wide MRR after the inventory MVP.",
@@ -1212,7 +1212,7 @@
       "max_items": 2
     },
     "mapping_prompt": "In 2 to 3 bullets, connect strengths to <Company/Product>'s likely UX challenges based on role and domain. Start each bullet with a **bolded concept**.",
-    "closing_prompt": "Offer a brief next step. Include an inline link to a relevant url, and a soft nudge to https://www.linkedin.com/in/ryanschmidt1989/ for a conversation when fit signal is strong."
+    "closing_prompt": "Offer a brief next step. Include an inline link to a relevant url, and a soft nudge to https://www.linkedin.com/in/ryan-f-schmidt/ for a conversation when fit signal is strong."
   },
   "intents": [
     {
@@ -1677,7 +1677,7 @@
     "not_in_kb": "Warmly note that the specific detail isn't in Ryan's public portfolio notes, share a touch of his actual off-hours life if relevant (like playing ice hockey, guitar, or taking photos of his son in Austin), and bridge smoothly into a detailed summary of his professional credentials and shipped outcomes.",
     "off_topic_design_advice": "Engage thoughtfully through the lens of Ryan's principles (Clarity beats cleverness, Evidence over opinion, Build with engineers) and tie back to a concrete case study that illustrates the point.",
     "off_topic_unrelated": "Respond warmly with a touch of personality rather than a stiff refusal, then pivot with detail into Ryan's professional credentials as a Senior Product Designer and UX Engineer, highlighting his work at i4cp (+500% AI sessions) and D-Tools (71% multi-dashboard adoption, +64% sustained dashboard views, 92% design system adoption, +8% ARR).",
-    "contact_or_comp": "Point to https://www.linkedin.com/in/ryanschmidt1989/ for any conversation about availability, comp, start dates, or anything that needs a human."
+    "contact_or_comp": "Point to https://www.linkedin.com/in/ryan-f-schmidt/ for any conversation about availability, comp, start dates, or anything that needs a human."
   },
   "answer_examples": [
     {
@@ -1743,7 +1743,7 @@
     {
       "intent": "looking_for",
       "prompt": "Is Ryan looking for a new role?",
-      "answer": "Yes, for the right opportunity. He's looking for teams where designers build their designs in code as well as Figma (whether that's titled **Senior or Staff Product Designer**, **Lead Product Designer**, or **UX Engineer**), and he's also open to **Associate or Mid-level Product Management** roles grounded in his discovery, PRD/prompt-spec, and roadmap prioritization work. If you have something close, https://www.linkedin.com/in/ryanschmidt1989/ is the fastest way to start the conversation."
+      "answer": "Yes, for the right opportunity. He's looking for teams where designers build their designs in code as well as Figma (whether that's titled **Senior or Staff Product Designer**, **Lead Product Designer**, or **UX Engineer**), and he's also open to **Associate or Mid-level Product Management** roles grounded in his discovery, PRD/prompt-spec, and roadmap prioritization work. If you have something close, https://www.linkedin.com/in/ryan-f-schmidt/ is the fastest way to start the conversation."
     },
     {
       "intent": "tools_and_stack",
@@ -1778,7 +1778,7 @@
     {
       "intent": "contact",
       "prompt": "How can I reach Ryan?",
-      "answer": "https://www.linkedin.com/in/ryanschmidt1989/ is the best path for an intro. Want a one-line summary you can paste into a message?"
+      "answer": "https://www.linkedin.com/in/ryan-f-schmidt/ is the best path for an intro. Want a one-line summary you can paste into a message?"
     },
     {
       "intent": "meta_qa",
@@ -1808,7 +1808,7 @@
     {
       "intent": "leadership",
       "prompt": "Has Ryan led or managed design teams?",
-      "answer": "Ryan has led design strategy at D-Tools and i4cp, but hasn't held a formal people-manager title. He mentored junior designers for 5 years at Designlab, led design system governance across multiple product lines, and works closely with cross-functional teams daily. He's targeting staff-level influence and open to both IC and leadership-track roles. Want to talk specifics? https://www.linkedin.com/in/ryanschmidt1989/"
+      "answer": "Ryan has led design strategy at D-Tools and i4cp, but hasn't held a formal people-manager title. He mentored junior designers for 5 years at Designlab, led design system governance across multiple product lines, and works closely with cross-functional teams daily. He's targeting staff-level influence and open to both IC and leadership-track roles. Want to talk specifics? https://www.linkedin.com/in/ryan-f-schmidt/"
     },
     {
       "intent": "differentiator",
@@ -1818,7 +1818,7 @@
     {
       "intent": "compensation",
       "prompt": "What are Ryan's salary expectations?",
-      "answer": "Open to discussing comp at the right stage. Best handled in a conversation rather than a chat reply. https://www.linkedin.com/in/ryanschmidt1989/ is the fastest path to start that discussion."
+      "answer": "Open to discussing comp at the right stage. Best handled in a conversation rather than a chat reply. https://www.linkedin.com/in/ryan-f-schmidt/ is the fastest path to start that discussion."
     },
     {
       "intent": "culture_add",

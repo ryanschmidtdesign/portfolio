@@ -1,2 +1,23 @@
-<!-- Variant #12: two overlapping hexagons. Brand tokens: #4F8CFF / #6BA3FF / #D9ECFF / #081423 / #0F1E33 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#131211"/><stop offset="100%" stop-color="#0A0908"/></linearGradient><radialGradient id="halo" cx="28%" cy="50%" r="55%"><stop offset="0%" stop-color="#C85A32" stop-opacity="0.22"/><stop offset="100%" stop-color="#C85A32" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#halo)"/><defs><radialGradient id="bloom" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F5E6DF" stop-opacity="0.18"/><stop offset="100%" stop-color="#F5E6DF" stop-opacity="0"/></radialGradient><circle cx="270" cy="315" r="230" fill="url(#bloom)"/></defs><path d="M220.5 465L350.4038105676658 390L350.40381056766574 239.99999999999994L220.49999999999997 165L90.5961894323342 240L90.5961894323342 390Z" fill="none" stroke="#E07844" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/><path d="M319.5 465L449.4038105676658 390L449.40381056766574 239.99999999999994L319.5 165L189.5961894323342 240L189.5961894323342 390Z" fill="none" stroke="#C85A32" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><text x="510" y="300" font-family="'IBM Plex Sans', -apple-system, sans-serif" font-size="76" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Ryan Schmidt</text><text x="512" y="355" font-family="'IBM Plex Sans', sans-serif" font-size="34" font-weight="500" fill="#DDD7CD" letter-spacing="0.5">Senior SaaS Product Designer</text><text x="512" y="410" font-family="'Space Mono', monospace" font-size="22" font-weight="600" fill="#E07844" letter-spacing="3">ryanschmidt.design</text></svg>
+<!-- Variant #12: two overlapping hexagons. Warm sandstone brand tokens: #F2EBE3 / #FAF7F2 / #171412 / #5C554E / #C85A32 / #8C3B1E -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Ryan Schmidt: Senior B2B SaaS Product Designer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F1EA"/>
+      <stop offset="100%" stop-color="#EBE2D7"/>
+    </linearGradient>
+    <radialGradient id="bloom" cx="24%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#C85A32" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#C85A32" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="288" cy="315" r="300" fill="url(#bloom)"/>
+  <rect x="36" y="36" width="1128" height="558" rx="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#1C1612" stroke-opacity="0.1" stroke-width="1.5"/>
+  <path d="M220.5 445L333.08 380L333.08 250L220.5 185L107.92 250L107.92 380Z" fill="none" stroke="#E07844" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M306.5 445L419.08 380L419.08 250L306.5 185L193.92 250L193.92 380Z" fill="none" stroke="#C85A32" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="492" y="264" font-family="'IBM Plex Mono', monospace" font-size="18" font-weight="500" fill="#8C3B1E" letter-spacing="2.4">PORTFOLIO · SELECTED WORK</text>
+  <text x="490" y="344" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="76" font-weight="600" fill="#171412" letter-spacing="-2">Ryan Schmidt</text>
+  <text x="492" y="398" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="31" font-weight="400" fill="#5C554E" letter-spacing="-0.2">Senior B2B SaaS Product Designer</text>
+  <line x1="492" y1="436" x2="548" y2="436" stroke="#C85A32" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="492" y="476" font-family="'IBM Plex Mono', monospace" font-size="21" font-weight="500" fill="#8C3B1E" letter-spacing="1.2">ryanschmidt.design</text>
+</svg>

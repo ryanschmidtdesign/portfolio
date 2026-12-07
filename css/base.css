@@ -113,7 +113,7 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--text);
-  padding-bottom: calc(clamp(110px, 12vh, 136px) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
   font-weight: var(--weight-regular);
   background-color: var(--bg);
   background-image: none;
@@ -123,6 +123,11 @@ body {
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   font-variant-ligatures: contextual common-ligatures;
+}
+
+body.rs-lightbox-open,
+body.rs-cmdk-open {
+  overflow: hidden;
 }
 
 body.is-home {

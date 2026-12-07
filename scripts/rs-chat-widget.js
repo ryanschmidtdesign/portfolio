@@ -59,7 +59,7 @@
         right: 0;
         bottom: 0;
         left: auto;
-        width: min(520px, 100vw);
+        width: min(460px, 100vw);
         height: 100vh;
         height: 100dvh;
         max-height: 100dvh;
@@ -929,7 +929,7 @@
     </style>
 
     <div class="ui">
-      <div class="panel" role="dialog" aria-modal="true" aria-label="Ryan’s Portfolio Guide" aria-labelledby="rs-chat-title" aria-describedby="rs-chat-desc" tabindex="-1">
+      <div class="panel" role="dialog" aria-label="Ryan’s Portfolio Guide" aria-labelledby="rs-chat-title" aria-describedby="rs-chat-desc" tabindex="-1">
         <div class="chat-body">
           <div class="hdr">
             <div class="hdr-title-group">
@@ -1089,12 +1089,47 @@ if (savedHist.length > 0) {
 // We’ll also hide on send() below (belt-and-suspenders)
 
   let lastFocusedEl = null;
+  let idleResetTimer = null;
+
+  function isDesktopSidePane() {
+    return window.innerWidth >= 1100;
+  }
+
+  function syncPanelModalState() {
+    if (isDesktopSidePane()) {
+      panel.removeAttribute('aria-modal');
+    } else {
+      panel.setAttribute('aria-modal', 'true');
+    }
+  }
+
+  function startIdleResetTimer() {
+    if (idleResetTimer) return;
+    idleResetTimer = setInterval(() => {
+      if (!idlePillsReset && Date.now() - lastInteraction > 300000) {
+        idlePillsReset = true;
+        setPagePills();
+      }
+    }, 30000);
+  }
+
+  function stopIdleResetTimer() {
+    if (idleResetTimer) {
+      clearInterval(idleResetTimer);
+      idleResetTimer = null;
+    }
+  }
+
+  syncPanelModalState();
+  window.addEventListener('resize', syncPanelModalState, { passive: true });
 
   function getActiveMiniInput() {
     return document.getElementById('ai-mini-input') || document.getElementById('home-omnibar-input');
   }
 
   function openPanel(source = 'omnibar'){
+    syncPanelModalState();
+    startIdleResetTimer();
     if (panel.classList.contains('open')) {
       requestAnimationFrame(() => (inputEl || panel)?.focus?.({ preventScroll: true }));
       return;
@@ -1125,6 +1160,7 @@ if (savedHist.length > 0) {
   }
 
   function closePanel(){
+    stopIdleResetTimer();
     if (!panel.classList.contains('open')) return;
     // Sync typed text back to mini input
     const miniInput = getActiveMiniInput();
@@ -1179,7 +1215,7 @@ if (savedHist.length > 0) {
       if (lower === '/linkedin' || lower === 'linkedin') {
         window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
         window.rsTrack?.('linkedin_click', { source: 'cli_command', label: val });
-        window.open('https://www.linkedin.com/in/ryanschmidt1989/', '_blank', 'noopener');
+        window.open('https://www.linkedin.com/in/ryan-f-schmidt/', '_blank', 'noopener');
         return true;
       }
       if (lower === '/resume' || lower === 'resume') {
@@ -1350,6 +1386,8 @@ if (savedHist.length > 0) {
   shadow.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
     if (!panel.classList.contains('open')) return;
+    // Desktop side-pane (>=1100px) is non-modal alongside page content; do not trap Tab
+    if (isDesktopSidePane()) return;
     const focusables = getFocusable();
     if (!focusables.length) return;
 
@@ -1704,7 +1742,7 @@ if (savedHist.length > 0) {
     actions.className = 'hire-card-actions';
   
     const linkedin = document.createElement('a');
-    linkedin.href = 'https://www.linkedin.com/in/ryanschmidt1989/';
+    linkedin.href = 'https://www.linkedin.com/in/ryan-f-schmidt/';
     linkedin.target = '_blank';
     linkedin.rel = 'noopener noreferrer';
     linkedin.textContent = 'Connect on LinkedIn ↗';
@@ -2337,13 +2375,7 @@ if (savedHist.length > 0) {
     }
   }
 
-  // Pill reset timer - reset to page pills once after 5 minutes of inactivity
-  setInterval(() => {
-    if (!idlePillsReset && Date.now() - lastInteraction > 300000) {
-      idlePillsReset = true;
-      setPagePills();
-    }
-  }, 30000);
+  // Idle pill reset timer is started on openPanel() and cleared on closePanel()
 
   // 6) Handlers
   sendBtn.addEventListener('click', () => {

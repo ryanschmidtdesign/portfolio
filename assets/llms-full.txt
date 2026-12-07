@@ -16,7 +16,7 @@
 ## Contact & profiles
 
 - Email: ryanschmidt1989@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ryanschmidt1989/
+- LinkedIn: https://www.linkedin.com/in/ryan-f-schmidt/
 - Resume: https://ryanschmidt.design/assets/ryan-schmidt-resume.pdf
 - AI assistant endpoint: https://ryanschmidt.design/api/chat (POST)
 
