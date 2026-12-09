@@ -182,6 +182,8 @@
 .leadership-section .section-title,
 .builder-section .section-title {
   margin-bottom: 0;
+  line-height: 1.16;
+  padding-bottom: 0.08em;
 }
 
 .leadership-lede {
@@ -596,8 +598,8 @@ body.is-home {
 @media (max-width: 1023px) {
   .home-main {
     max-width: var(--container-macro, 1160px);
-    padding-top: calc(96px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    padding-top: calc(74px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     padding-inline: var(--page-gutter);
     display: flex;
     flex-direction: column;
@@ -1061,9 +1063,10 @@ body.is-home {
 
 @media (max-width: 1023px) {
   .desk-scene {
+    order: 2;
     width: 100%;
-    height: clamp(290px, 48vw, 410px);
-    margin-block: 4px;
+    height: clamp(220px, 52vw, 340px);
+    margin-block: 8px 4px;
     overflow: hidden;
     border-radius: var(--radius-lg);
     -webkit-mask-image:
@@ -2244,11 +2247,12 @@ body.is-omnibar-focused .desk-monitor__thinking {
 
 @media (max-width: 1023px) {
   .home-section#work {
-    padding-top: var(--space-3);
+    order: -1;
+    padding-top: 0;
   }
 
   .home-section#work .home-section__header {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
 
   .home-section__title {
@@ -2866,6 +2870,15 @@ body.is-home .home-omnibar-section {
   bottom: calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
+@media (max-width: 1023px) {
+  body.is-home .home-omnibar-section {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  body.is-home .home-omnibar-shell {
+    height: 44px;
+  }
+}
+
 body.rs-chat-drawer-open .home-omnibar-section,
 body.rs-chat-drawer-open .subpage-omnibar-dock {
   opacity: 0;
@@ -3197,9 +3210,11 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   font-style: italic;
   font-optical-sizing: auto;
   font-weight: 400;
+  line-height: 1.15;
   color: var(--accent-text);
   letter-spacing: -0.015em;
-  padding-right: 0.04em;
+  padding-right: 0.06em;
+  padding-bottom: 0.06em;
 }
 
 /* Hide ⌘K hint on touch devices */
@@ -3208,9 +3223,11 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   .home-omnibar-cmdk { display: none !important; }
 }
 
-/* Clean bottom clearance above fixed 48px omnibar on subpages */
-body.is-home main {
-  padding-bottom: 0;
+/* Clean bottom clearance above fixed 48px omnibar on subpages and mobile home */
+@media (min-width: 1024px) {
+  body.is-home main {
+    padding-bottom: 0;
+  }
 }
 
 body:not(.is-home) main {

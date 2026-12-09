@@ -467,12 +467,14 @@
 .case-study .tldr h1 {
   font-size: var(--fs-article-h1);
   font-weight: var(--weight-semibold);
-  line-height: 1.05;
+  line-height: 1.14;
   letter-spacing: -0.035em;
   margin-bottom: var(--space-5);
+  padding-bottom: 0.08em;
   color: var(--text);
   max-width: var(--prose);
   text-wrap: balance;
+  overflow: visible;
 }
 
 .case-study .tldr .lead {
@@ -1169,13 +1171,18 @@ figure.case-study-media {
   @keyframes headline-track-matte {
     from {
       opacity: 0;
-      clip-path: inset(0 0 100% 0);
+      clip-path: inset(-10% -6% 100% -6%);
       transform: translate3d(0, 14px, 0);
+    }
+    99% {
+      opacity: 1;
+      clip-path: inset(-10% -6% -28% -6%);
+      transform: translate3d(0, 0, 0);
     }
     to {
       opacity: 1;
-      clip-path: inset(0 0 0% 0);
-      transform: translate3d(0, 0, 0);
+      clip-path: none;
+      transform: none;
     }
   }
 

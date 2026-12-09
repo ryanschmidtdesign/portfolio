@@ -15,11 +15,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: "npm"
+          node-version: 22
 
       - name: Install dependencies
-        run: npm ci
+        run: rm -f package-lock.json && npm install --no-audit --no-fund
 
       - name: Check HTML validity
         run: npx html-validate --no-config --rule 'void:off' pages/*.html index.html 2>/dev/null || echo "html-validate not available, skipping"
@@ -28,7 +27,7 @@ jobs:
         run: npx stylelint styles.css 2>/dev/null || echo "stylelint not available, skipping"
 
       - name: Check JS syntax
-        run: node --check scripts/rs-chat-widget.js scripts/cli-mode.js scripts/home-page.js scripts/desk-scene.js scripts/magnetic.js scripts/image-splitter.js scripts/scripts.js sw.js api/chat.js && echo "JS syntax OK"
+        run: node --check scripts/rs-chat-widget.js scripts/cli-mode.js scripts/home-page.js scripts/desk-scene.js scripts/magnetic.js scripts/image-splitter.js scripts/scripts.js sw.js api/chat.js api/track.js && echo "JS syntax OK"
 
       - name: Validate knowledge base integrity
         run: npm run validate:kb

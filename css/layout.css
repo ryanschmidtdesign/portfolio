@@ -131,18 +131,24 @@
   transform: translateX(-50%);
   width: 100vw;
   height: calc(74px + env(safe-area-inset-top, 0px));
-  background: rgba(242, 235, 227, 0.97);
+  background: rgba(242, 235, 227, 0.99);
   backdrop-filter: blur(12px) saturate(120%);
   -webkit-backdrop-filter: blur(12px) saturate(120%);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid transparent;
   opacity: 0;
   pointer-events: none;
   z-index: -1;
-  transition: opacity 200ms var(--ease-out-strong);
+  transition: opacity 200ms var(--ease-out-strong), border-color 200ms var(--ease-out-strong);
+}
+
+/* Keep solid sandstone backdrop active on subpages so scrolling headings/metrics never bleed through */
+body:not(.is-home) .site-header::before {
+  opacity: 1;
 }
 
 .site-header.is-scrolled::before {
   opacity: 1;
+  border-bottom-color: var(--border);
 }
 
 .site-header__inner {
@@ -524,9 +530,24 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
 }
 
 @media (max-width: 820px) {
-  .site-header__sep,
-  .site-header__role {
+  .site-header__sep {
     display: none;
+  }
+  .site-header__brand {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1px;
+  }
+  .site-header__name {
+    line-height: 1.15;
+  }
+  .site-header__role {
+    display: block;
+    font-size: 0.68rem;
+    line-height: 1.15;
+    max-width: none;
+    opacity: 1;
   }
 }
 

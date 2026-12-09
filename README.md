@@ -33,7 +33,7 @@ Senior Product Designer. Systems thinker. Builder.
 | `css/utilities.css` | Utility classes (`.sr-only`) |
 | `sw.js` | Service worker cache purger — unregisters legacy workers and clears stale cache |
 | `vitest.config.js` | Test runner config |
-| `tests/api/chat.test.js` | Chat API test suite + KB integrity checks (82 total tests across `tests/api/`) |
+| `tests/api/chat.test.js` | Chat API test suite + KB integrity checks (83 total tests across `tests/api/`) |
 | `.github/workflows/ci.yml` | CI pipeline (lint, HTML validate, test) |
 | `_meta/AGENTS.md` | AI context — mission, audience, design principles |
 | `scripts/generate-logo.js` | Brand mark generator (Variant #12 — two overlapping hexagons) |

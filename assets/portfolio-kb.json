@@ -789,7 +789,7 @@
         {
           "id": "assistant-architecture",
           "heading": "Making the AI Assistant Useful",
-          "summary": "Migrated from a 40KB monolithic JSON payload to in-memory chunked KB retrieval and streaming Gemini generation backed by 74 chat guardrail Vitest tests (82 total across the repo)."
+          "summary": "Migrated from a 40KB monolithic JSON payload to in-memory chunked KB retrieval and streaming Gemini generation backed by 74 chat guardrail Vitest tests (83 total across the repo)."
         },
         {
           "id": "impact",
