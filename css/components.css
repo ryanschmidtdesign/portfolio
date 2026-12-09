@@ -841,13 +841,6 @@ figure.case-study-media {
   margin-left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  transition: max-width 360ms var(--ease-drawer);
-}
-
-@media (min-width: 1100px) {
-  body.rs-chat-drawer-open figure.case-study-media {
-    max-width: min(960px, calc(100vw - var(--chat-panel-width, 460px) - (var(--page-gutter) * 2)));
-  }
 }
 
 .case-study-media .image-splitter {
@@ -1167,47 +1160,6 @@ figure.case-study-media {
 /* ============================================================================
    Shared interaction patterns
    ============================================================================ */
-/* C1: Track-Matte Masked Headline Reveal (Case Studies & About, plays once on direct arrival) */
-@media (prefers-reduced-motion: no-preference) {
-  .is-headline-reveal {
-    animation: headline-track-matte 560ms var(--ease-luxe, var(--ease-out)) both;
-  }
-
-  .is-headline-reveal .serif-accent {
-    display: inline-block;
-    animation: headline-serif-settle 260ms var(--ease-luxe, var(--ease-out)) 40ms both;
-  }
-
-  @keyframes headline-track-matte {
-    from {
-      opacity: 0;
-      clip-path: inset(-10% -6% 100% -6%);
-      transform: translate3d(0, 14px, 0);
-    }
-    99% {
-      opacity: 1;
-      clip-path: inset(-10% -6% -28% -6%);
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      opacity: 1;
-      clip-path: none;
-      transform: none;
-    }
-  }
-
-  @keyframes headline-serif-settle {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 5px, 0);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-}
-
 /* C5: Animated RBAC Grid Reflow View Transitions */
 ::view-transition-group(rbac-sm-0),
 ::view-transition-group(rbac-sm-1),

@@ -1277,7 +1277,7 @@ if (savedHist.length > 0) {
     forms.forEach(form => {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const activeInput = form.querySelector('input[type="text"]');
+        const activeInput = form.querySelector('input[type="search"], input[type="text"]');
         const val = activeInput ? activeInput.value.trim() : '';
         if (val) {
           if (activeInput) activeInput.value = '';

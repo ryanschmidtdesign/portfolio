@@ -820,40 +820,6 @@ export function initDeskScene3D(options = {}) {
   let catWakeHoldUntil = 0;
   let catEarPos = 0;
   let catEarVel = 0;
-  let catAlphaData = null;
-  let catAlphaW = 0;
-  let catAlphaH = 0;
-  let isPointerOverCat = false;
-
-  function buildCatAlphaMap(img) {
-    if (!img || !img.width || !img.height) return;
-    try {
-      const off = document.createElement('canvas');
-      off.width = img.width;
-      off.height = img.height;
-      const ctx = off.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
-      ctx.drawImage(img, 0, 0);
-      catAlphaData = ctx.getImageData(0, 0, img.width, img.height).data;
-      catAlphaW = img.width;
-      catAlphaH = img.height;
-    } catch (_) {
-      catAlphaData = null;
-    }
-  }
-
-  function hitTestCatAlpha(clientX, clientY) {
-    if (!catCanvas) return false;
-    const rect = catCanvas.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return false;
-    const nx = (clientX - rect.left) / rect.width;
-    const ny = (clientY - rect.top) / rect.height;
-    if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return false;
-    if (!catAlphaData || !catAlphaW || !catAlphaH) return true;
-    const px = clamp(Math.floor(nx * catAlphaW), 0, catAlphaW - 1);
-    const py = clamp(Math.floor(ny * catAlphaH), 0, catAlphaH - 1);
-    return catAlphaData[(py * catAlphaW + px) * 4 + 3] > 20;
-  }
 
   function stepSpring(pos, vel, target, omega, zeta, dt) {
     const accel = omega * omega * (target - pos) - 2 * zeta * omega * vel;
@@ -913,51 +879,6 @@ export function initDeskScene3D(options = {}) {
     }
 
     renderCatFrame(now, safeDt);
-  }
-
-  // Interactive Cat Hover (spring ear flick) & Click (interruptible spring half-wake head lift)
-  const onCatPointerMove = (e) => {
-    if (isPaused) return;
-    const hit = hitTestCatAlpha(e.clientX, e.clientY);
-    if (hit !== isPointerOverCat) {
-      isPointerOverCat = hit;
-      if (catCanvas) {
-        catCanvas.classList.toggle('is-cat-hover', hit && !prefersReducedMotion);
-      }
-      if (hit && !prefersReducedMotion) {
-        catEarVel += 115;
-        ensureRunning();
-      }
-    }
-  };
-  const onCatPointerLeave = () => {
-    isPointerOverCat = false;
-    if (catCanvas) catCanvas.classList.remove('is-cat-hover');
-  };
-  const onCatClick = (e) => {
-    if (isPaused) return;
-    if (!hitTestCatAlpha(e.clientX, e.clientY)) return;
-    if (prefersReducedMotion) {
-      // Non-spatial gentle acknowledgement blink under reduced motion
-      if (catCanvas) {
-        catCanvas.style.opacity = '0.86';
-        setTimeout(() => {
-          if (catCanvas) catCanvas.style.opacity = '';
-        }, 180);
-      }
-      return;
-    }
-    const now = performance.now();
-    catWakeHoldUntil = now + 540;
-    catWakeVel = Math.max(catWakeVel, 0) + 46;
-    catEarVel += 140;
-    ensureRunning();
-  };
-
-  if (catCanvas) {
-    catCanvas.addEventListener('pointermove', onCatPointerMove, { passive: true });
-    catCanvas.addEventListener('pointerleave', onCatPointerLeave, { passive: true });
-    catCanvas.addEventListener('click', onCatClick);
   }
 
   // Natural snoozing ribcage breathing + randomized ear twitch + spring wake lift on 436x200 cat sprite
@@ -1140,7 +1061,6 @@ export function initDeskScene3D(options = {}) {
       if (destroyed) return;
       bgImage = bg;
       catImage = cat;
-      buildCatAlphaMap(cat);
       neckBedImg = neck;
       bodyImg = body;
       headRestImg = headRest;
@@ -1179,11 +1099,6 @@ export function initDeskScene3D(options = {}) {
     }
     window.removeEventListener('resize', onResize);
     charCanvas.removeEventListener('webglcontextlost', onContextLost);
-    if (catCanvas) {
-      catCanvas.removeEventListener('pointermove', onCatPointerMove);
-      catCanvas.removeEventListener('pointerleave', onCatPointerLeave);
-      catCanvas.removeEventListener('click', onCatClick);
-    }
 
     if (gl) {
       Object.values(textures).forEach((tex) => {

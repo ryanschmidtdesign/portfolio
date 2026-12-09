@@ -1662,43 +1662,7 @@
   window.addEventListener("pagereveal", syncInitialPosition);
   window.addEventListener("hashchange", () => reposition(false));
 
-  // Unify nav icons as crisp 1.8px-stroke SVGs (external arrow-up-right + copy doc + checkmark)
-  const navLinks = nav.querySelectorAll(".site-header__link");
-  navLinks.forEach((link) => {
-    if (link.classList.contains("site-header__link--ext")) {
-      const arrowEl = link.querySelector(".site-header__arrow");
-      if (arrowEl && !arrowEl.querySelector("svg")) {
-        arrowEl.innerHTML =
-          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>';
-      }
-    }
-
-    if (link.classList.contains("site-header__copy-email")) {
-      const iconWrap = link.querySelector(".site-header__copy-icon");
-      if (iconWrap && !iconWrap.querySelector(".copy-icon-check")) {
-        const existingSvg = iconWrap.querySelector("svg");
-        if (existingSvg) {
-          existingSvg.classList.add("copy-icon-doc");
-          existingSvg.setAttribute("stroke-width", "1.8");
-        }
-        const checkSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        checkSvg.setAttribute("class", "copy-icon-check");
-        checkSvg.setAttribute("viewBox", "0 0 24 24");
-        checkSvg.setAttribute("fill", "none");
-        checkSvg.setAttribute("stroke", "currentColor");
-        checkSvg.setAttribute("stroke-width", "1.8");
-        checkSvg.setAttribute("stroke-linecap", "round");
-        checkSvg.setAttribute("stroke-linejoin", "round");
-        checkSvg.setAttribute("aria-hidden", "true");
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", "M5 13l4 4L19 7");
-        checkSvg.appendChild(path);
-        iconWrap.appendChild(checkSvg);
-      }
-    }
-  });
-
-  // Re-sync underline geometry after wrapping roll spans
+  // Re-sync underline geometry after wrapping roll spans (nav icons & checkmarks are inline SVGs in HTML)
   invalidateBaselineCache();
   syncInitialPosition();
 })();
@@ -1836,21 +1800,7 @@ setTimeout(() => {
     });
   }
 
-  // C1: Track-Matte Masked Headline Reveal on direct subpage visits (deferred 1 frame so pagereveal sets __rsHeroMorphed first)
-  if (!prefersReduced && !document.body.classList.contains('is-home')) {
-    const heroHeading = document.querySelector('article.case-study h1#title, main h1#about-title');
-    if (heroHeading) {
-      requestAnimationFrame(() => {
-        if (window.__rsHeroMorphed) return;
-        heroHeading.classList.add('is-headline-reveal');
-        heroHeading.addEventListener('animationend', () => {
-          heroHeading.classList.remove('is-headline-reveal');
-        }, { once: true });
-      });
-    }
-  }
-
-  // N7: 1.5px Terracotta Reading-Progress Hairline on subpages
+  // N7: 1.5px Terracotta Reading-Progress Hairline on subpages (direct subpage H1s paint immediately at opacity: 1)
   if (!document.body.classList.contains('is-home') && !document.querySelector('.reading-progress-hairline')) {
     const bar = document.createElement('div');
     bar.className = 'reading-progress-hairline';

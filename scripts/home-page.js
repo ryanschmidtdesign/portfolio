@@ -14,8 +14,6 @@
   const monitorScreenEl = document.getElementById('desk-monitor-screen');
   const monitorSpillEl = document.getElementById('desk-monitor-spill');
   const monitorUiCanvasEl = document.querySelector('.desk-monitor__ui-canvas');
-  const lampHitEl = document.getElementById('desk-lamp-hit');
-  const mugHitEl = document.getElementById('desk-mug-hit');
   const steamEl = document.getElementById('desk-steam');
   const codeTabs = Array.from(document.querySelectorAll('.desk-code-tab'));
   const codeLines = Array.from(document.querySelectorAll('.desk-code-line'));
@@ -141,88 +139,6 @@
     vyWake: 0,
     phase: i * 1.17
   }));
-
-  // Subtle damped whole-scene pointer parallax (±4px) + counter-drifting lamp wash
-  const parallaxState = {
-    targetX: 0,
-    targetY: 0,
-    curX: 0,
-    curY: 0
-  };
-
-  // Shared passive pointer state for laminar dust wake & limestone specular card hairline
-  const pointerState = {
-    x: -9999,
-    y: -9999,
-    prevX: null,
-    prevY: null,
-    vx: 0,
-    vy: 0,
-    lastMoveAt: 0,
-    specRaf: false
-  };
-
-  function updateCardSpecular() {
-    pointerState.specRaf = false;
-    if (!cards.length || prefersReducedMotion || !finePointerQuery.matches) return;
-    const px = pointerState.x;
-    const py = pointerState.y;
-    const proximity = 150;
-    // Batch all geometry reads before mutating styles (prevents layout thrashing)
-    const rects = cards.map((card) => card.getBoundingClientRect());
-    cards.forEach((card, i) => {
-      const rect = rects[i];
-      const localX = px - rect.left;
-      const localY = py - rect.top;
-      const dx = Math.max(rect.left - px, 0, px - rect.right);
-      const dy = Math.max(rect.top - py, 0, py - rect.bottom);
-      const dist = Math.hypot(dx, dy);
-      if (dist <= proximity) {
-        const strength = dist === 0 ? 1 : Math.max(0, 1 - dist / proximity);
-        card.style.setProperty('--spec-x', `${localX.toFixed(1)}px`);
-        card.style.setProperty('--spec-y', `${localY.toFixed(1)}px`);
-        card.style.setProperty('--spec-o', (strength * 0.92).toFixed(3));
-      } else if (card.style.getPropertyValue('--spec-o') !== '0') {
-        card.style.setProperty('--spec-o', '0');
-      }
-    });
-  }
-
-  if (finePointerQuery.matches) {
-    document.addEventListener('pointermove', (e) => {
-      if (prefersReducedMotion || isTabHidden) return;
-      const now = performance.now();
-      if (pointerState.prevX !== null) {
-        pointerState.vx = Math.max(-42, Math.min(42, e.clientX - pointerState.prevX));
-        pointerState.vy = Math.max(-42, Math.min(42, e.clientY - pointerState.prevY));
-      }
-      pointerState.prevX = e.clientX;
-      pointerState.prevY = e.clientY;
-      pointerState.x = e.clientX;
-      pointerState.y = e.clientY;
-      pointerState.lastMoveAt = now;
-
-      if (window.innerWidth >= 1024) {
-        parallaxState.targetX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-        parallaxState.targetY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-      }
-
-      if (!pointerState.specRaf && !isHeroOutOfView) {
-        pointerState.specRaf = true;
-        requestAnimationFrame(updateCardSpecular);
-      }
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => {
-      pointerState.x = -9999;
-      pointerState.y = -9999;
-      pointerState.prevX = null;
-      pointerState.prevY = null;
-      parallaxState.targetX = 0;
-      parallaxState.targetY = 0;
-      cards.forEach((card) => card.style.setProperty('--spec-o', '0'));
-    }, { passive: true });
-  }
 
   if (deskSceneEl) {
     // Subtle time-of-day ambient warmth (morning / afternoon / evening)
@@ -560,48 +476,6 @@
     });
   }
 
-  // Clickable Lamp: toggles warm evening / daylight studio lighting
-  if (lampHitEl && deskSceneEl) {
-    lampHitEl.addEventListener('click', () => {
-      const current = deskSceneEl.getAttribute('data-time-of-day') || 'afternoon';
-      const next = current === 'evening' ? 'morning' : 'evening';
-      deskSceneEl.setAttribute('data-time-of-day', next);
-      if (scene3DController && typeof scene3DController.syncTimeOfDay === 'function') {
-        scene3DController.syncTimeOfDay();
-      }
-    });
-  }
-
-  // Clickable Mug: emits a fresh warm puff of steam
-  if (mugHitEl && steamEl) {
-    let steamPuffTimer = null;
-    mugHitEl.addEventListener('click', () => {
-      if (prefersReducedMotion) return;
-      steamEl.classList.remove('is-puffing');
-      // Next frame ensures CSS transition replays smoothly without synchronous reflow
-      requestAnimationFrame(() => {
-        steamEl.classList.add('is-puffing');
-      });
-      clearTimeout(steamPuffTimer);
-      steamPuffTimer = setTimeout(() => {
-        steamEl.classList.remove('is-puffing');
-      }, 760);
-    });
-  }
-
-  // Clickable Monitor: cycles workspace preview with subtle shimmer acknowledgement
-  if (monitorScreenEl) {
-    monitorScreenEl.addEventListener('click', () => {
-      uiStep = (uiStep + 1) % 4;
-      applyMonitorWorkspace(uiStep, false);
-      pulseMonitorAmbient();
-      if (scene3DController && typeof scene3DController.setCardTarget === 'function') {
-        scene3DController.setCardTarget(uiStep);
-      }
-      scheduleNextMonitorStep();
-    });
-  }
-
   // =========================================================================
   // 7. Search Bar Focus Interaction (Monitor Thinking Pulse)
   // =========================================================================
@@ -755,7 +629,7 @@
       return;
     }
 
-    import('./desk-scene.js?v=168')
+    import('./desk-scene.js?v=169')
       .then((mod) => {
         if (mod && typeof mod.initDeskScene3D === 'function') {
           scene3DController = mod.initDeskScene3D({

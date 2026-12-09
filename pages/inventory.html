@@ -52,13 +52,12 @@
     <link rel="preload" as="image" href="../assets/case-studies/inventory/inventory-assets-poster.webp" fetchpriority="high">
 
     <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
-    </noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+      rel="stylesheet" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../styles.css?v=176">
+    <link rel="stylesheet" href="../styles.css?v=177">
 
     <!-- Icons & manifest -->
     <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -277,11 +276,11 @@
           <a href="about.html" class="site-header__link" data-nav-underline><span>About</span></a>
           <a href="../assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
             <span>Resume</span>
-            <span class="site-header__arrow" aria-hidden="true">↗</span>
+            <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
           </a>
           <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
             <span>LinkedIn</span>
-            <span class="site-header__arrow" aria-hidden="true">↗</span>
+            <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
           </a>
           <button type="button" class="site-header__link site-header__copy-email" data-copy-email="ryanschmidt1989@gmail.com" aria-label="Copy email address ryanschmidt1989@gmail.com">
             <span class="site-header__copy-stack">
@@ -289,7 +288,8 @@
               <span class="site-header__copy-label site-header__copy-label--copied" aria-hidden="true">Copied</span>
             </span>
             <span class="site-header__arrow site-header__copy-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg class="copy-icon-doc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg class="copy-icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
             </span>
           </button>
           <span class="site-header__underline" aria-hidden="true"></span>
@@ -305,7 +305,7 @@
           <p class="tldr-eyebrow">D&#8209;Tools Cloud · B2B SaaS · Shipped</p>
           <h1 id="title">Inventory &amp; <em class="serif-accent">Purchase Orders</em></h1>
           <p class="lead">
-            Five enterprise deals were frozen because D-Tools Cloud had no visibility into equipment after a purchase order. I pushed to tie inventory directly to POs and install schedules, then designed one receiving flow for both 28-second bulk check-ins and strict commercial serial audits, contributing to +8% platform ARR.
+            Five enterprise deals stalled because D-Tools Cloud lost track of hardware after a purchase order. I tied inventory directly to POs and schedules, pairing 28-second bulk check-ins with optional commercial serial audits.
           </p>
 
           <div class="tldr-meta">
@@ -647,7 +647,7 @@
     <!-- Floating AI & CLI Omnibar Dock (unified with homepage) -->
     <div class="ai-mini-wrapper subpage-omnibar-dock">
       <div class="subpage-omnibar-shell">
-        <form class="subpage-omnibar-form" id="subpage-omnibar-form" role="search" onsubmit="return false;">
+        <form class="subpage-omnibar-form" id="subpage-omnibar-form" role="search">
           <div class="subpage-omnibar-top">
             <input type="search" id="ai-mini-input" name="q" class="subpage-omnibar-input ai-mini-input" placeholder="Ask about fit or paste a JD…" enterkeyhint="send" autocomplete="off" aria-label="Ask Ryan's portfolio AI a question" />
           </div>
@@ -656,7 +656,7 @@
                 <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
               </button>
               <button type="submit" id="ai-mini-send" class="home-omnibar-send" aria-label="Send prompt">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -668,10 +668,10 @@
 
     <!-- Consolidated JavaScript -->
     <script src="../scripts/cli-mode.js?v=169" defer></script>
-    <script src="../scripts/scripts.js?v=172" defer></script>
-    <script src="../scripts/magnetic.js?v=91" defer></script>
-    <script src="../scripts/rs-chat-widget.js?v=171" defer></script>
-    <!-- SEO Landmark Footer (visually hidden) -->
+    <script src="../scripts/scripts.js?v=173" defer></script>
+    <script src="../scripts/magnetic.js?v=92" defer></script>
+    <script src="../scripts/rs-chat-widget.js?v=172" defer></script>
+    <!-- Utility Footer Landmark -->
     <footer class="site-footer">
       <div class="site-footer-inner">
         <a class="site-footer-brand" href="../index.html">
@@ -679,7 +679,8 @@
           Ryan Schmidt: Senior Product Designer
         </a>
         <div>
-          <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
           <p>&copy; 2026 Ryan Schmidt</p>
         </div>
       </div>

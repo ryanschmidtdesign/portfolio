@@ -79,7 +79,7 @@
   <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=159" media="(min-width: 1024px)">
   <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=159" media="(min-width: 1024px)">
   <link rel="preload" as="image" href="assets/desk-scene/ryan-head.webp?v=159" media="(min-width: 1024px)">
-  <link rel="modulepreload" href="./scripts/desk-scene.js?v=168">
+  <link rel="modulepreload" href="./scripts/desk-scene.js?v=169">
 
   <!-- Fonts (IBM Plex Sans + IBM Plex Mono — only above-the-fold weights, standard load to minimize FOUT CLS) -->
   <link
@@ -87,7 +87,7 @@
     rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./styles.css?v=176">
+  <link rel="stylesheet" href="./styles.css?v=177">
 
   <!-- Icons & manifest -->
   <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -226,11 +226,11 @@
         <a href="pages/about.html" class="site-header__link" data-nav-underline><span>About</span></a>
         <a href="assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
           <span>Resume</span>
-          <span class="site-header__arrow" aria-hidden="true">↗</span>
+          <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
         </a>
         <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
           <span>LinkedIn</span>
-          <span class="site-header__arrow" aria-hidden="true">↗</span>
+          <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
         </a>
         <button type="button" class="site-header__link site-header__copy-email" data-copy-email="ryanschmidt1989@gmail.com" aria-label="Copy email address ryanschmidt1989@gmail.com">
           <span class="site-header__copy-stack">
@@ -238,7 +238,8 @@
             <span class="site-header__copy-label site-header__copy-label--copied" aria-hidden="true">Copied</span>
           </span>
           <span class="site-header__arrow site-header__copy-icon" aria-hidden="true">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="copy-icon-doc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="copy-icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
           </span>
         </button>
         <span class="site-header__underline" aria-hidden="true"></span>
@@ -268,9 +269,6 @@
         <div class="desk-monitor-spill" id="desk-monitor-spill" aria-hidden="true"></div>
         <!-- Separate cat canvas layer rendered with subtle snoozing breath & ear twitch -->
         <canvas class="desk-cat-layer" id="desk-cat-layer" width="436" height="200" aria-hidden="true"></canvas>
-        <!-- Tactile ambient prop hit targets (lamp toggles evening/day warmth, mug emits steam puff) -->
-        <div class="desk-prop-hit desk-prop-hit--lamp" id="desk-lamp-hit" aria-hidden="true"></div>
-        <div class="desk-prop-hit desk-prop-hit--mug" id="desk-mug-hit" aria-hidden="true"></div>
         <!-- Delicate rising steam tendrils over ceramic coffee mug -->
         <div class="desk-steam" id="desk-steam" aria-hidden="true">
           <svg class="desk-steam__svg desk-steam__wisp desk-steam__wisp--1" viewBox="0 0 24 44" fill="none">
@@ -598,7 +596,7 @@
         <!-- Project 1: D-Tools Dashboards -->
         <article class="home-project-card home-project-card--dashboards" data-card-index="0">
           <figure class="home-project-card__media">
-            <img src="assets/case-studies/dashboards/dashboard-gauge-thumb.webp?v=147" alt="Sales Cycle 14-day average gauge from the D-Tools Cloud executive BI dashboard" width="1078" height="440" fetchpriority="high" decoding="async">
+            <img src="assets/case-studies/dashboards/dashboard-gauge-thumb.webp?v=177" alt="D-Tools Cloud sales dashboard KPI gauge paired with its one-click AI Executive Summary brief" width="1078" height="440" fetchpriority="high" decoding="async">
           </figure>
           <div class="home-project-card__body">
             <div class="home-project-card__eyebrow-row">
@@ -619,7 +617,7 @@
               </ul>
               <span class="home-project-card__cta" aria-hidden="true">
                 <span>Read case study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </span>
             </div>
           </div>
@@ -627,7 +625,7 @@
         <!-- Project 2: Real-Time Inventory -->
         <article class="home-project-card home-project-card--inventory" data-card-index="1">
           <figure class="home-project-card__media">
-            <img src="assets/case-studies/inventory/inventory-header-thumb.webp?v=147" alt="Product photo and On Hand, Available, Allocated, Ordered, and Needed stock count row in D-Tools Cloud Inventory" width="1078" height="440" fetchpriority="high" decoding="async">
+            <img src="assets/case-studies/inventory/inventory-header-thumb.webp?v=177" alt="Product photo and On Hand, Available, Allocated, Ordered, and Needed stock count row in D-Tools Cloud Inventory" width="1078" height="440" fetchpriority="high" decoding="async">
           </figure>
           <div class="home-project-card__body">
             <div class="home-project-card__eyebrow-row">
@@ -648,7 +646,7 @@
               </ul>
               <span class="home-project-card__cta" aria-hidden="true">
                 <span>Read case study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </span>
             </div>
           </div>
@@ -656,7 +654,7 @@
         <!-- Project 3: i4cp Member Portal -->
         <article class="home-project-card home-project-card--member-portal" data-card-index="2">
           <figure class="home-project-card__media">
-            <img src="assets/case-studies/member-portal/design-highlights/ahri-prompt-thumb.webp?v=147" alt="Ahri conversational AI search prompt and Key Takeaways response from the redesigned i4cp member portal" width="1078" height="440" decoding="async">
+            <img src="assets/case-studies/member-portal/design-highlights/ahri-prompt-thumb.webp?v=177" alt="Redesigned i4cp member portal home feed with task-based navigation, personalized content cards, and the floating Ahri AI search bar" width="1078" height="440" decoding="async">
           </figure>
           <div class="home-project-card__body">
             <div class="home-project-card__eyebrow-row">
@@ -677,7 +675,7 @@
               </ul>
               <span class="home-project-card__cta" aria-hidden="true">
                 <span>Read case study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </span>
             </div>
           </div>
@@ -685,7 +683,7 @@
         <!-- Project 4: AI Coding Portfolio -->
         <article class="home-project-card home-project-card--portfolio" data-card-index="3">
           <figure class="home-project-card__media">
-            <img src="assets/case-studies/ai-coding-portfolio/portfolio-detail-thumb.webp?v=147" alt="CSS design tokens code paired with the live porcelain preview for Ryan Schmidt portfolio" width="1078" height="440" decoding="async">
+            <img src="assets/case-studies/ai-coding-portfolio/portfolio-detail-thumb.webp?v=177" alt="CSS design tokens code paired with the live porcelain preview for Ryan Schmidt portfolio" width="1078" height="440" decoding="async">
           </figure>
           <div class="home-project-card__body">
             <div class="home-project-card__eyebrow-row">
@@ -706,7 +704,7 @@
               </ul>
               <span class="home-project-card__cta" aria-hidden="true">
                 <span>Read case study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </span>
             </div>
           </div>
@@ -718,7 +716,7 @@
   <!-- Floating AI & CLI Omnibar Dock (unified across all pages) -->
   <div class="ai-mini-wrapper home-omnibar-section subpage-omnibar-dock">
     <div class="home-omnibar-shell subpage-omnibar-shell">
-      <form class="home-omnibar-form subpage-omnibar-form" id="home-omnibar-form" role="search" onsubmit="return false;" autocomplete="off">
+      <form class="home-omnibar-form subpage-omnibar-form" id="home-omnibar-form" role="search" autocomplete="off">
         <div class="home-omnibar-top subpage-omnibar-top">
           <input
             type="search"
@@ -737,7 +735,7 @@
             <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
           </button>
           <button type="submit" id="home-omnibar-send" class="home-omnibar-send subpage-omnibar-send" aria-label="Submit search or question">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -755,18 +753,18 @@
         Ryan Schmidt: Senior Product Designer
       </a>
       <div>
-        <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
         <p>&copy; 2026 Ryan Schmidt</p>
       </div>
     </div>
   </footer>
 
   <script src="./scripts/cli-mode.js?v=169" defer></script>
-  <script src="./scripts/magnetic.js?v=91" defer></script>
-  <script src="./scripts/scripts.js?v=172" defer></script>
-  <script src="./scripts/home-page.js?v=174" defer></script>
-  <script src="./scripts/rs-chat-widget.js?v=171" defer></script>
+  <script src="./scripts/magnetic.js?v=92" defer></script>
+  <script src="./scripts/scripts.js?v=173" defer></script>
+  <script src="./scripts/home-page.js?v=175" defer></script>
+  <script src="./scripts/rs-chat-widget.js?v=172" defer></script>
 </body>
 
 </html>

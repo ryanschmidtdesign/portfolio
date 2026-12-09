@@ -29,6 +29,15 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 97%;
+  ascent-override: 93%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Layout */
   --page-gutter: clamp(var(--space-4), 4vw, var(--space-6));
@@ -58,7 +67,7 @@
   /* ─── Font families (Architectural Neo-Grotesque + Editorial Serifs + Telemetry Mono) ─── */
   --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", -apple-system, BlinkMacSystemFont,
     "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", "SF Mono", Monaco, "Cascadia Code", "Roboto Mono",
     Consolas, monospace;
 
