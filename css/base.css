@@ -39,7 +39,11 @@
 html {
   overflow-x: clip;
   overflow-y: scroll;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  scroll-padding-bottom: 100px;
+  -webkit-text-size-adjust: 100%;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) rgba(0, 0, 0, 0.20);
 }
@@ -135,6 +139,12 @@ body.is-home {
   min-height: 100dvh;
 }
 
+@media (max-width: 1023px) {
+  body.is-home {
+    min-height: 100svh;
+  }
+}
+
 :where(h1, h2, h3) {
   color: var(--text);
   font-kerning: normal;
@@ -176,8 +186,10 @@ a {
   transition: color var(--dur-1, 150ms) var(--ease-out-strong), text-decoration-color var(--dur-1, 150ms) var(--ease-out-strong);
 }
 
-a:hover {
-  text-decoration-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-color: var(--accent);
+  }
 }
 
 /* Editorial expanding hairline underline for prose links */
@@ -194,16 +206,26 @@ a:hover {
   transition: background-size 260ms var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
 }
 
-.case-study p a:not([class]):hover,
-.about-prose p a:not([class]):hover,
-.leadership-prose p a:not([class]):hover {
-  background-size: 100% 1px;
-  color: var(--accent-text-hover, #732F16);
+@media (hover: hover) and (pointer: fine) {
+  .case-study p a:not([class]):hover,
+  .about-prose p a:not([class]):hover,
+  .leadership-prose p a:not([class]):hover {
+    background-size: 100% 1px;
+    color: var(--accent-text-hover, #732F16);
+  }
 }
 
 a,
 button {
   touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.site-header__link {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 button,
@@ -214,6 +236,14 @@ button,
 button:not(:disabled):active,
 [role="button"]:not([aria-disabled="true"]):active {
   transform: scale(0.98);
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 button,
@@ -243,6 +273,11 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: none;
   }
 
   .skip-link,

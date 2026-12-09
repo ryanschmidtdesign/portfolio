@@ -1165,7 +1165,7 @@ figure.case-study-media {
 
   .is-headline-reveal .serif-accent {
     display: inline-block;
-    animation: headline-serif-settle 620ms var(--ease-luxe, var(--ease-out)) 70ms both;
+    animation: headline-serif-settle 260ms var(--ease-luxe, var(--ease-out)) 40ms both;
   }
 
   @keyframes headline-track-matte {
@@ -1189,12 +1189,10 @@ figure.case-study-media {
   @keyframes headline-serif-settle {
     from {
       opacity: 0;
-      letter-spacing: 0.018em;
-      transform: translate3d(0, 6px, 0);
+      transform: translate3d(0, 5px, 0);
     }
     to {
       opacity: 1;
-      letter-spacing: -0.015em;
       transform: translate3d(0, 0, 0);
     }
   }

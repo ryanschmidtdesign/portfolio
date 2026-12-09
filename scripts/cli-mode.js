@@ -68,18 +68,12 @@
                     opacity: 0;
                     visibility: hidden;
                     pointer-events: none;
-                    transition:
-                        opacity 150ms var(--ease-out-strong, cubic-bezier(0.23, 1, 0.32, 1)),
-                        visibility 0s linear 150ms;
                 }
 
                 .rs-cmd-overlay.is-open {
                     opacity: 1;
                     visibility: visible;
                     pointer-events: auto;
-                    transition:
-                        opacity 220ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
-                        visibility 0s linear 0s;
                 }
 
                 .rs-cmd-modal {
@@ -96,15 +90,11 @@
                     display: flex;
                     flex-direction: column;
                     overflow: hidden;
-                    transform: translateY(-6px) scale(0.985);
-                    transform-origin: top center;
-                    transition: transform 150ms var(--ease-out-strong, cubic-bezier(0.23, 1, 0.32, 1));
                     color: var(--text-primary, #171412);
                 }
 
                 .rs-cmd-overlay.is-open .rs-cmd-modal {
-                    transform: translateY(0) scale(1);
-                    transition: transform 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+                    transform: none;
                 }
 
                 /* Search bar */
@@ -285,9 +275,7 @@
                     width: 2px;
                     border-radius: 1px;
                     background: var(--accent, #C85A32);
-                    transform: scaleY(0);
-                    transform-origin: center;
-                    transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+                    opacity: 0;
                 }
 
                 .rs-cmd-item.is-selected {
@@ -295,10 +283,10 @@
                 }
 
                 .rs-cmd-item.is-selected::before {
-                    transform: scaleY(1);
+                    opacity: 1;
                 }
 
-                /* G3: Shared sliding highlight bar + staggered row entrance */
+                /* Instant keyboard selection highlight (no height layout animation or row stagger) */
                 .rs-cmd-results {
                     position: relative;
                 }
@@ -315,10 +303,6 @@
                     z-index: 0;
                     opacity: 0;
                     transform: translate3d(0, 0, 0);
-                    transition:
-                        transform 180ms var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1)),
-                        height 180ms var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1)),
-                        opacity 140ms ease;
                 }
 
                 .rs-cmd-slider.is-visible {
@@ -327,22 +311,6 @@
 
                 .rs-cmd-item {
                     z-index: 1;
-                }
-
-                @keyframes rs-cmd-row-in {
-                    from {
-                        opacity: 0;
-                        transform: translate3d(0, 4px, 0);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translate3d(0, 0, 0);
-                    }
-                }
-
-                .rs-cmd-overlay.is-open.is-entering .rs-cmd-item {
-                    animation: rs-cmd-row-in 200ms var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1)) both;
-                    animation-delay: calc(var(--row-idx, 0) * 16ms);
                 }
 
                 .rs-cmd-item:active {
@@ -456,6 +424,12 @@
                     visibility: visible;
                 }
 
+                @media (pointer: coarse) {
+                    .rs-cmd-input {
+                        font-size: 16px;
+                    }
+                }
+
                 @media (max-width: 640px) {
                     .rs-cmd-overlay {
                         padding-top: calc(16px + env(safe-area-inset-top, 0px));
@@ -463,7 +437,7 @@
                         padding-inline: 12px;
                     }
                     .rs-cmd-modal {
-                        max-height: calc(100vh - 32px);
+                        max-height: calc(100dvh - 32px);
                     }
                     .rs-cmd-item__sub {
                         display: none;

@@ -2,13 +2,13 @@
   navigation: auto;
 }
 
-/* T2: Layered editorial root transition (old fades/recedes, new rises cleanly) */
+/* T2: Layered editorial root transition (snappy <=240ms) */
 ::view-transition-old(root) {
-  animation: vt-root-out 340ms var(--ease-luxe) both;
+  animation: vt-root-out 180ms var(--ease-luxe) both;
 }
 
 ::view-transition-new(root) {
-  animation: vt-root-in 380ms var(--ease-luxe) 40ms both;
+  animation: vt-root-in 220ms var(--ease-luxe) 0ms both;
 }
 
 @keyframes vt-root-out {
@@ -35,7 +35,7 @@
 
 /* T1: Card -> Case Study Hero Match-Cut Shared-Element Morph */
 ::view-transition-group(hero-media) {
-  animation-duration: 440ms;
+  animation-duration: 240ms;
   animation-timing-function: var(--ease-luxe);
   overflow: clip;
   border-radius: var(--radius-lg);
@@ -46,12 +46,12 @@
   height: 100%;
   width: 100%;
   object-fit: cover;
-  animation-duration: 340ms;
+  animation-duration: 220ms;
   animation-timing-function: var(--ease-luxe);
 }
 
 ::view-transition-group(hero-title) {
-  animation-duration: 420ms;
+  animation-duration: 240ms;
   animation-timing-function: var(--ease-luxe);
 }
 
@@ -271,7 +271,7 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
 @media (hover: hover) and (pointer: fine) {
   .site-header__brand:hover,
   .site-header__brand:hover .site-header__name {
-    color: var(--accent, #C85A32);
+    color: var(--accent-text, #8C3B1E);
     transition-duration: 150ms;
   }
 
@@ -567,16 +567,17 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
     padding: 0 14px;
   }
   .site-header__nav {
-    gap: 12px;
+    gap: 8px;
   }
   .site-header__link {
     font-size: 0.80rem;
-    padding: 4px 1px;
+    min-height: 44px;
+    padding: 0 5px;
   }
 }
 
 @media (max-width: 440px) {
-  /* On narrow mobile phones, hide LinkedIn so primary Work, About, Resume, and Copy email fit cleanly */
+  /* Keep primary Work, About, Resume, and Email >=44px tall; LinkedIn stays accessible in the mobile footer */
   .site-header__inner {
     padding: 0 4px;
   }
@@ -584,15 +585,16 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
     display: none;
   }
   .site-header__nav {
-    gap: 5px;
+    gap: 2px;
   }
   .site-header__link {
-    font-size: 0.72rem;
-    padding: 4px 2px;
+    font-size: 0.74rem;
+    min-height: 44px;
+    padding: 0 6px;
   }
 }
 
-/* Site footer landmark (SEO & crawler indexing only, visually hidden) */
+/* Site footer landmark: visually hidden on desktop, clean accessible utility footer on mobile/tablet */
 .site-footer {
   position: absolute !important;
   width: 1px !important;
@@ -604,6 +606,56 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
   clip-path: inset(50%) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+@media (max-width: 1023px) {
+  .site-footer {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 20px var(--page-gutter) calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: visible !important;
+    clip: auto !important;
+    clip-path: none !important;
+    white-space: normal !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+  .site-footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: var(--container-macro, 1160px);
+    margin-inline: auto;
+  }
+  .site-footer-brand {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .site-footer-inner > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .site-footer-inner > div a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .site-footer-inner > div p {
+    margin: 0;
+    color: var(--text-muted);
+  }
 }
 
 .site-footer:focus-within {
@@ -692,36 +744,12 @@ body:not(.is-home) .site-main {
 }
 
 /* -------------------------------------------------------
-   Antigravity-Style Side Pane Readjustment
-   When the AI chat console opens on desktop (>=1100px),
-   readjust the page content to its left smoothly.
-   Below 1100px, the console operates as a right overlay.
+   AI Chat Console Overlay
+   Pure compositor-only transform overlay on all viewports
+   (avoids full-page body margin-right/width/gap reflow)
 --------------------------------------------------------*/
 @media (min-width: 1100px) {
   body {
     --chat-panel-width: 460px;
-    transition: margin-right 360ms var(--ease-drawer);
-  }
-
-  body.rs-chat-drawer-open {
-    margin-right: var(--chat-panel-width);
-  }
-
-  body.rs-chat-drawer-open .site-header {
-    left: calc((100vw - var(--chat-panel-width)) / 2);
-    width: min(960px, calc(100vw - var(--chat-panel-width) - 48px));
-    max-width: min(960px, calc(100vw - var(--chat-panel-width) - 48px));
-  }
-
-  body.rs-chat-drawer-open .site-header::before {
-    width: calc(100vw - var(--chat-panel-width));
-    left: 50%;
-  }
-}
-
-@media (min-width: 1100px) and (max-width: 1320px) {
-  body.rs-chat-drawer-open .site-header__sep,
-  body.rs-chat-drawer-open .site-header__role {
-    display: none;
   }
 }

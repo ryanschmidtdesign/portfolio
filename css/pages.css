@@ -637,7 +637,7 @@ body.is-home {
     bottom: 0;
     width: 100%;
     max-width: none;
-    z-index: 15;
+    z-index: 5;
     pointer-events: none;
     transform: translate3d(calc(-50% + var(--scene-px, 0px)), var(--scene-py, 0px), 0);
   }
@@ -990,7 +990,6 @@ body.is-home {
   margin-left: -11px;
   filter: blur(2.2px);
   opacity: 0;
-  will-change: transform, opacity;
 }
 
 .desk-steam.is-puffing .desk-steam__wisp {
@@ -2215,7 +2214,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
     right: auto;
     transform: translateX(-50%);
     width: min(1200px, 94vw);
-    z-index: 5;
+    z-index: 20;
     pointer-events: none;
     transition: width 360ms var(--ease-drawer);
   }
@@ -2306,7 +2305,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
     scale(var(--card-scale, 1));
   transition:
     transform 180ms var(--ease-out-strong),
-    margin-bottom 180ms var(--ease-out-strong),
     opacity 180ms var(--ease-out-strong),
     box-shadow 180ms var(--ease-out-strong);
 }
@@ -2387,14 +2385,12 @@ body.is-omnibar-focused .desk-monitor__thinking {
   }
 }
 
-/* Card hover/focus: subtle lift & warm shadow elevation while summaries stay visible at rest */
-.home-project-card[data-card-index]:hover,
+/* Card focus-within (always active for keyboard); hover & sibling dimming strictly gated to fine pointers */
 .home-project-card[data-card-index]:focus-within {
   min-height: 100%;
   height: 100%;
   --lift-y: -3px;
   --card-rot: 0deg;
-  margin-bottom: 0;
   border-color: var(--border-subtle);
   box-shadow:
     4px 7px 12px rgba(58, 36, 22, 0.085),
@@ -2402,11 +2398,37 @@ body.is-omnibar-focused .desk-monitor__thinking {
     28px 46px 76px -10px rgba(82, 48, 26, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
   transition:
-    transform 240ms var(--ease-out),
-    margin-bottom 240ms var(--ease-out),
-    opacity 200ms var(--ease-out),
-    box-shadow 240ms var(--ease-out);
+    transform 220ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
   z-index: 30 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-project-card[data-card-index]:hover {
+    min-height: 100%;
+    height: 100%;
+    --lift-y: -3px;
+    --card-rot: 0deg;
+    border-color: var(--border-subtle);
+    box-shadow:
+      4px 7px 12px rgba(58, 36, 22, 0.085),
+      16px 28px 52px -6px rgba(72, 42, 22, 0.175),
+      28px 46px 76px -10px rgba(82, 48, 26, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition:
+      transform 220ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      box-shadow 220ms var(--ease-out);
+    z-index: 30 !important;
+  }
+
+  /* H3: Rack-Focus Depth-of-Field Pull on Neighboring Cards (fine pointer desktop only — never latches on touch) */
+  .home-work-grid:has(.home-project-card:hover)
+    .home-project-card:not(:hover) {
+    opacity: 0.78;
+    filter: saturate(0.84);
+  }
 }
 
 /* H8: Anticipation press-compress before Match-Cut launch */
@@ -2421,14 +2443,13 @@ body.is-omnibar-focused .desk-monitor__thinking {
   transition-timing-function: var(--ease-out-strong);
 }
 
-/* H3: Rack-Focus Depth-of-Field Pull on Neighboring Cards (quiet opacity/saturation only; neighbors stay still) */
-.home-work-grid:has(.home-project-card:hover, .home-project-card:focus-within)
-  .home-project-card:not(:hover):not(:focus-within) {
-  opacity: 0.72;
-  filter: saturate(0.78);
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .home-project-card[data-card-index]:hover,
+  .home-project-card[data-card-index]:focus-within,
+  .home-project-card[data-card-index]:active {
+    --card-scale: 1;
+    --lift-y: 0px;
+  }
   .home-work-grid:has(.home-project-card:hover, .home-project-card:focus-within)
     .home-project-card:not(:hover):not(:focus-within) {
     --card-scale: 1;
@@ -2504,8 +2525,9 @@ body.is-omnibar-focused .desk-monitor__thinking {
 }
 
 @media (max-width: 1023px) {
+  /* Match native 1078x440 thumbnail ratio so mobile never clips left/right UI text */
   .home-project-card__media {
-    aspect-ratio: 2.15 / 1;
+    aspect-ratio: 1078 / 440;
   }
 }
 
@@ -2521,18 +2543,22 @@ body.is-omnibar-focused .desk-monitor__thinking {
     filter 220ms var(--ease-out-strong);
 }
 
-.home-project-card:hover .home-project-card__media img,
 .home-project-card:focus-within .home-project-card__media img {
   filter: saturate(1) contrast(1) sepia(0) brightness(1);
-  transition:
-    transform 360ms var(--ease-out),
-    filter 240ms var(--ease-out-strong);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .home-project-card:hover .home-project-card__media img,
-  .home-project-card:focus-within .home-project-card__media img {
-    transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .home-project-card:hover .home-project-card__media img {
+    filter: saturate(1) contrast(1) sepia(0) brightness(1);
+    transition:
+      transform 240ms var(--ease-out),
+      filter 200ms var(--ease-out-strong);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-project-card:hover .home-project-card__media img {
+      transform: scale(1.03);
+    }
   }
 }
 
@@ -2575,7 +2601,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
 }
 
 .home-project-metric {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--weight-semibold, 600);
   white-space: nowrap;
   overflow: hidden;
@@ -2682,8 +2708,8 @@ body.is-omnibar-focused .desk-monitor__thinking {
   white-space: nowrap;
 }
 
-/* On desktop cards, fade tags smoothly in place while "Read case study" slides into view */
-@media (min-width: 1024px) and (hover: hover) {
+/* On desktop fine-pointer cards, fade tags cleanly while "Read case study" glides in via compositor-only opacity/transform */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-project-card__tags {
     max-width: calc(100% - 22px);
     transition: opacity 150ms var(--ease-out-strong) 40ms;
@@ -2703,17 +2729,17 @@ body.is-omnibar-focused .desk-monitor__thinking {
   }
 
   .home-project-card__cta > span {
-    max-width: 0;
     opacity: 0;
-    overflow: hidden;
-    transition: max-width 180ms var(--ease-out-strong), opacity 130ms var(--ease-out-strong);
+    transform: translate3d(6px, 0, 0);
+    pointer-events: none;
+    transition: transform 160ms var(--ease-out-strong), opacity 130ms var(--ease-out-strong);
   }
 
   .home-project-card:hover .home-project-card__cta > span,
   .home-project-card:focus-within .home-project-card__cta > span {
-    max-width: 150px;
     opacity: 1;
-    transition: max-width 240ms var(--ease-out), opacity 180ms var(--ease-out) 45ms;
+    transform: translate3d(0, 0, 0);
+    transition: transform 180ms var(--ease-out), opacity 160ms var(--ease-out) 30ms;
   }
 }
 
@@ -2777,69 +2803,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
   }
 }
 
-/* -------------------------------------------------------
-   Session Load Sequence (<= 1.5s total, plays once per session)
-   1. Monitor fades in from dark to lit (0ms -> 300ms)
-   2. Connector lines draw outward (200ms -> 600ms)
-   3. Cards rise out of monitor area 80ms apart (460ms -> 1200ms)
-   4. Search bar fades up last (1220ms -> 1420ms)
-   ------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  body.is-desk-intro .desk-monitor-screen {
-    animation: desk-load-monitor 300ms var(--ease-desk) 0ms both;
-  }
-
-  body.is-desk-intro .home-project-card {
-    animation: desk-load-card 500ms var(--ease-desk) calc(340ms + (var(--card-idx, 0) * 80ms)) both;
-  }
-
-  body.is-desk-intro .home-omnibar-section {
-    animation: desk-load-omnibar 200ms var(--ease-desk) 1080ms both;
-  }
-}
-
-@keyframes desk-load-monitor {
-  from {
-    opacity: 0;
-    filter: blur(0.75px) brightness(0.22);
-  }
-  to {
-    opacity: 0.96;
-    filter: blur(0.75px) contrast(0.70) saturate(0.55) sepia(0.14) brightness(0.95);
-  }
-}
-
-@keyframes desk-load-card {
-  from {
-    opacity: 0;
-    transform:
-      translate3d(var(--from-mon-x, 0px), var(--from-mon-y, 130px), 0)
-      rotate(0deg)
-      scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform:
-      translate3d(
-        var(--card-px, 0px),
-        calc(var(--card-arc-y, 0px) + var(--lift-y, 0px) + var(--card-py, 0px)),
-        0
-      )
-      rotate(var(--card-rot, 0deg))
-      scale(var(--card-scale, 1));
-  }
-}
-
-@keyframes desk-load-omnibar {
-  from {
-    opacity: 0;
-    transform: translate3d(-50%, 14px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
-}
+/* Primary work and omnibar render immediately visible at t = 0 (no 1.36s session intro delay) */
 
 /* -------------------------------------------------------
    Shared Persistent Floating CLI & Omnibar Dock
@@ -2875,7 +2839,8 @@ body.is-home .home-omnibar-section {
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
   body.is-home .home-omnibar-shell {
-    height: 44px;
+    min-height: 48px;
+    height: auto;
   }
 }
 
@@ -2895,15 +2860,15 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 .subpage-omnibar-shell {
   position: relative;
   width: 100%;
-  height: 48px;
-  background: rgba(34, 26, 21, 0.80);
+  min-height: 48px;
+  background: rgba(24, 19, 16, 0.92);
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
   border: 1px solid rgba(255, 248, 240, 0.16);
   border-radius: var(--radius-sm, 3px);
   padding: 0;
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   align-items: center;
   transition:
@@ -2920,23 +2885,26 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   left: 0;
   right: 0;
   height: 1px;
+  border-radius: inherit;
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
   pointer-events: none;
   z-index: 3;
 }
 
-.home-omnibar-shell:hover,
-.subpage-omnibar-shell:hover {
-  border-color: rgba(255, 248, 240, 0.26);
-  box-shadow: none;
+@media (hover: hover) and (pointer: fine) {
+  .home-omnibar-shell:hover,
+  .subpage-omnibar-shell:hover {
+    border-color: rgba(255, 248, 240, 0.26);
+    box-shadow: none;
+  }
 }
 
 .home-omnibar-shell:focus-within,
 .subpage-omnibar-shell:focus-within {
-  background: rgba(28, 21, 17, 0.88);
-  border-color: rgba(200, 90, 50, 0.72);
+  background: rgba(22, 17, 14, 0.96);
+  border-color: rgba(200, 90, 50, 0.85);
   outline: none !important;
-  box-shadow: 0 0 0 2px rgba(200, 90, 50, 0.28);
+  box-shadow: 0 0 0 2px rgba(247, 245, 242, 0.85), 0 0 0 4px rgba(200, 90, 50, 0.45);
 }
 
 /* Recessed Input Form (48px total outer shell height) */
@@ -3029,17 +2997,25 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   border: none !important;
 }
 
+.home-omnibar-input::-webkit-search-cancel-button,
+.subpage-omnibar-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .home-omnibar-input::placeholder,
 .subpage-omnibar-input::placeholder {
-  color: #8C8680;
+  color: #C2BAB2;
   font-weight: 400;
   opacity: 1;
   transition: opacity 200ms ease, color 160ms ease;
 }
 
-.home-omnibar-shell:hover .home-omnibar-input::placeholder,
-.subpage-omnibar-shell:hover .subpage-omnibar-input::placeholder {
-  color: #D4CFCA;
+@media (hover: hover) and (pointer: fine) {
+  .home-omnibar-shell:hover .home-omnibar-input::placeholder,
+  .subpage-omnibar-shell:hover .subpage-omnibar-input::placeholder {
+    color: #E5E0DA;
+  }
 }
 
 .home-omnibar-actions,
@@ -3073,7 +3049,7 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #8C8680;
+  color: #C2BAB2;
   background: transparent;
   border: none;
   border-radius: 0;
@@ -3087,10 +3063,12 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   transition: color 160ms var(--ease-out);
 }
 
-.home-omnibar-cmdk:hover .ai-mini-cmdk__kbd {
-  color: #F7F5F2;
-  background: transparent;
-  border: none;
+@media (hover: hover) and (pointer: fine) {
+  .home-omnibar-cmdk:hover .ai-mini-cmdk__kbd {
+    color: #F7F5F2;
+    background: transparent;
+    border: none;
+  }
 }
 
 .home-omnibar-send,
@@ -3132,17 +3110,19 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
     transform 100ms var(--ease-out-strong);
 }
 
-.home-omnibar-send:hover,
-.subpage-omnibar-send:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+@media (hover: hover) and (pointer: fine) {
+  .home-omnibar-send:hover,
+  .subpage-omnibar-send:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .home-omnibar-send:active,
 .subpage-omnibar-send:active {
-  --btn-scale: 0.94;
+  --btn-scale: 0.96;
   background: rgba(255, 255, 255, 0.22);
 }
 
@@ -3159,27 +3139,49 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 }
 
 /* Responsive Breakpoints */
+@media (pointer: coarse) {
+  .home-omnibar-input,
+  .subpage-omnibar-input {
+    font-size: 16px; /* Prevents unwanted iOS Safari viewport auto-zoom on landscape phones & iPads too */
+  }
+}
+
 @media (max-width: 600px) {
   .home-omnibar-section,
   .subpage-omnibar-dock {
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: calc(100% - 20px);
   }
   .home-omnibar-shell,
   .subpage-omnibar-shell {
-    padding: 3px 4px;
-    border-radius: 2px;
+    min-height: 48px;
+    height: auto;
+    padding: 0;
+    border-radius: 6px;
   }
   .home-omnibar-form,
   .subpage-omnibar-form {
-    min-height: 44px;
-    padding: 3px 6px 3px 10px;
-    border-radius: 2px;
+    min-height: 48px;
+    padding: 4px 6px 4px 12px;
+    border-radius: 6px;
+  }
+  .home-omnibar-send,
+  .subpage-omnibar-send {
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .home-omnibar-send::after,
+  .subpage-omnibar-send::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
   }
   .home-omnibar-input,
   .subpage-omnibar-input {
-    font-size: 16px; /* Prevents unwanted iOS Safari viewport auto-zoom on input focus */
-    padding: 1px 2px 2px;
+    font-size: 16px;
+    padding: 2px 2px 2px;
   }
   .omnibar-typewriter {
     left: 28px;

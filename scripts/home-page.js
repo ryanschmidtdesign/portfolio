@@ -241,12 +241,13 @@
     dustCtx = dustCanvas.getContext('2d');
   }
 
-  // Ambient monitor shimmer when visitor copies email or opens ⌘K
+  // Ambient monitor shimmer when visitor copies email (skip on keyboard-triggered ⌘K to avoid forced reflow)
   function pulseMonitorAmbient() {
     if (!monitorScreenEl || prefersReducedMotion) return;
     monitorScreenEl.classList.remove('is-ambient-ack');
-    void monitorScreenEl.offsetWidth;
-    monitorScreenEl.classList.add('is-ambient-ack');
+    requestAnimationFrame(() => {
+      monitorScreenEl.classList.add('is-ambient-ack');
+    });
     clearTimeout(monitorScreenEl._ackTimer);
     monitorScreenEl._ackTimer = setTimeout(() => {
       monitorScreenEl.classList.remove('is-ambient-ack');
@@ -254,95 +255,11 @@
   }
 
   document.addEventListener('rs:email-copied', pulseMonitorAmbient);
-  document.addEventListener('rs:cmdk-open', pulseMonitorAmbient);
 
-  function renderDustFrame(now) {
-    if (!dustCanvas || !dustCtx || isScenePaused() || window.innerWidth < 1024) {
-      dustRafId = null;
-      lastDustAt = 0;
-      return;
-    }
-    const dt = lastDustAt ? Math.min(0.05, Math.max(0.001, (now - lastDustAt) / 1000)) : 0.016;
-    lastDustAt = now;
-
-    // Smoothly update whole-scene pointer parallax (±4px X, ±2px Y) & counter-drifting lamp wash
-    if (deskSceneEl && finePointerQuery.matches) {
-      const pAlpha = 1 - Math.exp(-5.5 * dt);
-      parallaxState.curX += (parallaxState.targetX - parallaxState.curX) * pAlpha;
-      parallaxState.curY += (parallaxState.targetY - parallaxState.curY) * pAlpha;
-      deskSceneEl.style.setProperty('--scene-px', `${(parallaxState.curX * 4).toFixed(2)}px`);
-      deskSceneEl.style.setProperty('--scene-py', `${(parallaxState.curY * 2).toFixed(2)}px`);
-      deskSceneEl.style.setProperty('--lamp-px', `${(-parallaxState.curX * 2.5).toFixed(2)}px`);
-      deskSceneEl.style.setProperty('--lamp-py', `${(-parallaxState.curY * 1.5).toFixed(2)}px`);
-    }
-
-    const w = dustCanvas.clientWidth;
-    const h = dustCanvas.clientHeight;
-    if (w > 0 && h > 0) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetW = Math.round(w * dpr);
-      const targetH = Math.round(h * dpr);
-      if (dustCanvas.width !== targetW || dustCanvas.height !== targetH) {
-        dustCanvas.width = targetW;
-        dustCanvas.height = targetH;
-      }
-      dustCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const tod = deskSceneEl ? deskSceneEl.getAttribute('data-time-of-day') : 'afternoon';
-      const isEvening = tod === 'evening';
-      const moteRgb = isEvening ? '255, 224, 174' : '255, 242, 220';
-      const hasRecentCursor = finePointerQuery.matches && (now - pointerState.lastMoveAt) < 180;
-      let cursorNormX = -1;
-      let cursorNormY = -1;
-      if (hasRecentCursor) {
-        const rect = dustCanvas.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          cursorNormX = (pointerState.x - rect.left) / rect.width;
-          cursorNormY = (pointerState.y - rect.top) / rect.height;
-        }
-      }
-
-      const wakeDamp = Math.pow(0.94, dt * 60);
-      dustCtx.clearRect(0, 0, w, h);
-      dustParticles.forEach((p) => {
-        // Laminar cursor wake inside the lamp cone
-        if (hasRecentCursor && cursorNormX >= 0.45 && cursorNormX <= 0.88 && cursorNormY >= 0.35 && cursorNormY <= 0.85) {
-          const dx = p.x - cursorNormX;
-          const dy = p.y - cursorNormY;
-          const dist = Math.hypot(dx, dy);
-          const radius = 0.14;
-          if (dist < radius) {
-            const falloff = (1 - dist / radius) * (1 - dist / radius);
-            p.vxWake += (pointerState.vx / Math.max(w, 1)) * falloff * 0.14;
-            p.vyWake += (pointerState.vy / Math.max(h, 1)) * falloff * 0.14;
-            p.vxWake += (-dy * 0.0022) * falloff;
-            p.vyWake += (dx * 0.0022) * falloff;
-          }
-        }
-        p.vxWake *= wakeDamp;
-        p.vyWake *= wakeDamp;
-
-        p.x += p.vx * dt + p.vxWake * (dt * 60);
-        p.y += p.vy * dt + p.vyWake * (dt * 60);
-        if (p.x > 0.78) p.x -= 0.22;
-        if (p.x < 0.56) p.x += 0.22;
-        if (p.y > 0.73) p.y = 0.45;
-        if (p.y < 0.44) p.y = 0.72;
-        const driftX = p.x + Math.sin(now * 0.0005 + p.phase) * 0.009;
-        // Soft radial falloff so motes glow warmest right inside the lamp cone
-        const coneDist = Math.hypot((driftX - 0.67) / 0.12, (p.y - 0.59) / 0.14);
-        const coneWeight = Math.max(0, 1 - coneDist * coneDist);
-        const baseAlpha = isEvening ? 0.18 : tod === 'morning' ? 0.08 : 0.13;
-        const alpha = coneWeight * (baseAlpha + 0.10 * (0.5 + 0.5 * Math.sin(now * 0.0009 + p.phase)));
-        if (alpha > 0.008) {
-          dustCtx.beginPath();
-          dustCtx.fillStyle = `rgba(${moteRgb}, ${alpha.toFixed(3)})`;
-          dustCtx.arc(driftX * w, p.y * h, p.r, 0, Math.PI * 2);
-          dustCtx.fill();
-        }
-      });
-    }
-    dustRafId = requestAnimationFrame(renderDustFrame);
+  // Disabled perpetual 60-120fps dust-mote & inherited-var parallax rAF loop to prevent forced style/layout thrash every frame.
+  function renderDustFrame() {
+    dustRafId = null;
+    lastDustAt = 0;
   }
 
   function syncConnectorHighlight() {
@@ -492,29 +409,10 @@
   }
 
   // =========================================================================
-  // 2. Once-Per-Session Load Sequence (<= 1.5s total)
+  // 2. Immediate First-Paint Layout Sync (zero artificial intro delay)
   // =========================================================================
   function runSessionLoadSequence() {
     updateCardOrigins();
-    if (prefersReducedMotion) return;
-
-    let alreadySeen = false;
-    try {
-      alreadySeen = sessionStorage.getItem(SESSION_INTRO_KEY) === '1';
-      if (!alreadySeen) {
-        sessionStorage.setItem(SESSION_INTRO_KEY, '1');
-      }
-    } catch (_) {}
-
-    if (alreadySeen) return;
-
-    document.body.classList.add('is-desk-intro');
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        document.body.classList.remove('is-desk-intro');
-        updateCardOrigins();
-      }, 1360);
-    });
   }
 
   // =========================================================================

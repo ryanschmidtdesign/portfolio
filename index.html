@@ -4,7 +4,7 @@
 <head>
   <!-- Core -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
   <!-- Service Worker & Cache Purger (Runs synchronously to destroy stale workers & auto-heal) -->
   <script>
@@ -74,25 +74,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preload" as="image" href="assets/desk-scene/scene-bg.webp?v=157" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/desk-scene/tuxedo-cat.webp?v=159">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=159">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=159">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-head.webp?v=159">
+  <link rel="preload" as="image" href="assets/desk-scene/scene-bg.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="assets/desk-scene/tuxedo-cat.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="assets/desk-scene/ryan-head.webp?v=159" media="(min-width: 1024px)">
   <link rel="modulepreload" href="./scripts/desk-scene.js?v=168">
 
-  <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
+  <!-- Fonts (IBM Plex Sans + IBM Plex Mono — only above-the-fold weights, standard load to minimize FOUT CLS) -->
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
-      rel="stylesheet" />
-  </noscript>
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./styles.css?v=174">
+  <link rel="stylesheet" href="./styles.css?v=175">
 
   <!-- Icons & manifest -->
   <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -603,7 +598,7 @@
         <!-- Project 1: D-Tools Dashboards -->
         <article class="home-project-card home-project-card--dashboards" data-card-index="0">
           <figure class="home-project-card__media">
-            <img src="assets/case-studies/dashboards/dashboard-gauge-thumb.webp?v=147" alt="Sales Cycle 14-day average gauge from the D-Tools Cloud executive BI dashboard" width="1078" height="440" decoding="async">
+            <img src="assets/case-studies/dashboards/dashboard-gauge-thumb.webp?v=147" alt="Sales Cycle 14-day average gauge from the D-Tools Cloud executive BI dashboard" width="1078" height="440" fetchpriority="high" decoding="async">
           </figure>
           <div class="home-project-card__body">
             <div class="home-project-card__eyebrow-row">
@@ -632,7 +627,7 @@
         <!-- Project 2: Real-Time Inventory -->
         <article class="home-project-card home-project-card--inventory" data-card-index="1">
           <figure class="home-project-card__media">
-            <img src="assets/case-studies/inventory/inventory-header-thumb.webp?v=147" alt="Product photo and On Hand, Available, Allocated, Ordered, and Needed stock count row in D-Tools Cloud Inventory" width="1078" height="440" decoding="async">
+            <img src="assets/case-studies/inventory/inventory-header-thumb.webp?v=147" alt="Product photo and On Hand, Available, Allocated, Ordered, and Needed stock count row in D-Tools Cloud Inventory" width="1078" height="440" fetchpriority="high" decoding="async">
           </figure>
           <div class="home-project-card__body">
             <div class="home-project-card__eyebrow-row">
@@ -726,11 +721,12 @@
       <form class="home-omnibar-form subpage-omnibar-form" id="home-omnibar-form" role="search" onsubmit="return false;" autocomplete="off">
         <div class="home-omnibar-top subpage-omnibar-top">
           <input
-            type="text"
+            type="search"
             id="home-omnibar-input"
             name="q"
             class="home-omnibar-input subpage-omnibar-input ai-mini-input"
-            placeholder="Ask AI about Ryan's work..."
+            placeholder="Ask AI about Ryan's work…"
+            enterkeyhint="send"
             autocomplete="off"
             aria-label="Ask Ryan's portfolio AI a question"
           />
@@ -766,11 +762,11 @@
     </div>
   </footer>
 
-  <script src="./scripts/cli-mode.js?v=167" defer></script>
+  <script src="./scripts/cli-mode.js?v=168" defer></script>
   <script src="./scripts/magnetic.js?v=91" defer></script>
   <script src="./scripts/scripts.js?v=171" defer></script>
-  <script src="./scripts/home-page.js?v=172" defer></script>
-  <script src="./scripts/rs-chat-widget.js?v=170" defer></script>
+  <script src="./scripts/home-page.js?v=173" defer></script>
+  <script src="./scripts/rs-chat-widget.js?v=171" defer></script>
 </body>
 
 </html>

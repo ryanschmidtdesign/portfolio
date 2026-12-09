@@ -133,6 +133,11 @@
           font-size: 16px !important;
         }
       }
+      @media (pointer: coarse) {
+        .text {
+          font-size: 16px !important;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         .panel,
         .panel.open {
@@ -262,6 +267,8 @@
         min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
       }
       @keyframes rs-msg-in {
         from {
