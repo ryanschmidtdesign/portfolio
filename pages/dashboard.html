@@ -365,10 +365,7 @@
             <h2>Defining Decision: Dashboards Before AI</h2>
           </div>
           <p>
-            Leadership originally pushed to skip visual dashboards and ship a chat prompt so Sales would have a headline AI story for enterprise demos. When we put an early chat prototype in front of integrators, they stalled trying to figure out what to ask. Operators logging in at 7:00&nbsp;AM need an immediate visual scan of what is slipping <em>that day</em>, not an open-ended prompt.
-          </p>
-          <p>
-            Bringing those session takeaways back to leadership reframed the trade-off: keep scannable role cards as the primary daily workspace, and position AI as an on-demand summary writer grounded in the active widgets. Sales still got a demo-ready AI feature, without breaking the morning workflow.
+            Leadership pushed to skip visual dashboards for a chat prompt so Sales would have a headline AI demo. In early prototype tests, operators stalled trying to decide what to ask—at 7:00&nbsp;AM they needed an immediate scan of what was slipping. Those sessions reframed the trade-off: visual role cards stayed primary, while AI generated on-demand summaries from active widgets.
           </p>
         </section>
 
@@ -377,7 +374,7 @@
             <h2>Research Insights</h2>
           </div>
           <p class="section-lead" style="margin-bottom: var(--space-5); color: var(--text-secondary); max-width: var(--prose);">
-            To understand why teams abandoned existing analytics, I led 10 semi-structured discovery interviews: 6 with active power users (integrator ops managers, project leads, and accounting controllers) and 4 with internal stakeholders across sales, executives, and customer success.
+            I ran 10 discovery interviews: 6 power users (ops managers, project leads, accounting controllers) and 4 internal stakeholders (sales, executives, customer success).
           </p>
         
           <div class="research-grid u-measure decision-bridges">
@@ -432,7 +429,7 @@
         
           <h3>What I got wrong first</h3>
           <p>
-            Early in wireframing, I pitched three static department layouts: Sales, Service, and Operations. But during user walkthroughs, the approach broke down immediately. A 12-person residential integrator runs completely differently than a 60-person commercial shop; their daily priorities had almost zero overlap. Hardcoded department views would have recreated the exact problem we were trying to fix. That pushed us toward modular role templates that managers could reorganize, filter, and save around their own routines.
+            Early on, I pitched three static department layouts (Sales, Service, Operations). User walkthroughs broke that immediately—residential and commercial shops had almost zero overlap in daily priorities. That pushed us to modular role templates managers could reorganize, filter, and save.
           </p>
 
           <div class="synthesis-matrix">
@@ -489,13 +486,13 @@
             <li data-story-step>
               <span class="step-label">1. Responsive 12-Column Widget Grid</span>
               <p class="step-copy">
-                Rather than building isolated reporting pages, I designed a modular 12-column grid supporting three card footprints (Small counters, Medium trend charts, and Large data tables). Users could start from a role-specific template or a blank canvas, dragging and configuring cards to match their morning routine.
+                I designed a 12-column grid with three card sizes (Small counters, Medium trend charts, Large tables). Users start from a role template or blank canvas and drag cards around their routine.
               </p>
             </li>
             <li data-story-step>
               <span class="step-label">2. Grounded AI Reporting</span>
               <p class="step-copy">
-                Because every integrator combined a different set of widgets and filters, a static report template couldn’t connect trends across cards, like pairing a dip in closed sales with a bottleneck in unshared quotes. To earn trust when margins and billable hours are on the line, I worked with backend engineering to scope the model strictly to the structured JSON returned by active on-screen widgets rather than open-ended database queries, keeping every claim verifiable next to the source chart.
+                Because every integrator combined different widgets and filters, static templates couldn’t connect trends across cards—like a dip in closed sales alongside unshared quotes. With backend engineering, I scoped the model strictly to the active widgets’ JSON rather than open database queries, keeping every claim verifiable beside its source chart.
               </p>
             </li>
           </ul>
@@ -522,11 +519,11 @@
             <h2>Execution Constraints: Role Permissions &amp; Progressive Disclosure</h2>
           </div>
           <p>
-            One layout system had to work for company owners, operations leads, and sales reps without exposing sensitive financial data or leaving awkward blank gaps in shared templates.
+            One layout system had to serve owners, ops leads, and sales reps without exposing restricted financials or leaving blank gaps.
           </p>
           <h3>Gating Restricted Data Without Breaking the Grid</h3>
           <p>
-            Instead of showing locked placeholder cards, we omitted restricted widgets and secondary customization details, such as historical trend data, for roles without permission. The 12-column grid automatically reflowed remaining cards cleanly, and because the AI summary read only from the user’s active on-screen widgets, restricted financial figures stayed out of generated reports as well.
+            Instead of locked placeholder cards, restricted widgets and historical trends are omitted for unauthorized roles. The 12-column grid reflows cleanly, and because AI summaries read only active on-screen widgets, restricted financials stay out of generated reports.
           </p>
 
           <div class="grid-rbac-spec" data-grid-rbac>
@@ -688,7 +685,7 @@
 
           <h3>Iteration: higher data density, tighter control</h3>
           <p>
-            I tested the interactive Figma prototype with five power users. Integrators immediately rejected our early wireframes. They wanted compact counters (unassigned service calls, overdue milestones, low-stock flags) docked at the top of the screen above trend charts. Adding a Small stat card and drag-and-drop reordering took one extra sprint, but turned the dashboard into a daily second-monitor workspace.
+            In Figma prototype testing with 5 power users, integrators rejected the early wireframes—they wanted compact counters (unassigned service calls, overdue milestones, low-stock flags) docked above trend charts. Adding a Small stat card and drag-and-drop took one extra sprint and made it a daily second-monitor workspace.
           </p>
 
           <figure class="case-study-media">
@@ -710,7 +707,7 @@
             <h2>Impact: From Ignored Charts to a Daily Morning Habit</h2>
           </div>
           <p class="impact-lede">
-            Measured at 30 days post-launch, 71% of active integrator accounts had created and maintained multiple custom dashboards, and weekly dashboard views rose 64% across consecutive quarters.
+            At 30 days post-launch, 71% of active accounts maintained multiple custom dashboards, and weekly views rose 64% across consecutive quarters.
           </p>
           <div class="impact-callout" role="region" aria-label="Key business outcomes">
             <div class="impact-metric">
@@ -723,7 +720,7 @@
             </div>
           </div>
           <p style="margin-top: 16px;">
-            Users applied an average of 2.4 custom filter rules per card. Usage data also showed a clear split in daily habits: visual charts peaked between 6:45&nbsp;AM and 8:15&nbsp;AM as managers routed field crews, while AI reporting clicks surged at month-end and quarter-close when leads compiled owner reports. Commercially, the AI report also gave the sales team a concrete story to lead enterprise demos with, satisfying the original stakeholder goal without compromising the daily workspace.
+            Users averaged 2.4 custom filter rules per card. Visual charts peaked between 6:45&nbsp;AM and 8:15&nbsp;AM as managers routed crews, while AI reporting surged at month-end and quarter-close for owner reviews—giving Sales a concrete enterprise demo story without compromising the morning workspace.
           </p>
         </section>
 
@@ -732,7 +729,7 @@
             <h2>Lesson</h2>
           </div>
           <p>
-            Executive excitement for conversational AI rarely matches how field integrators actually work. When operators are under morning time pressure, deterministic visual scanning beats open-ended prompting every time; AI earns trust when it steps in later to summarize verified numbers for stakeholder reviews.
+            Under morning time pressure, deterministic visual scanning beats open-ended prompting. AI earns trust when it steps in later to summarize verified numbers for stakeholder reviews.
           </p>
         </section>
 
@@ -740,7 +737,7 @@
           <div class="section-divider">
             <h2>What’s Next</h2>
           </div>
-          <p>Because usage data showed AI reporting spiking at month-end and quarter-close, the next phase I scoped before leaving D-Tools was automated scheduled email digests and margin-threshold alerts so owners could receive their summary briefs without logging in.</p>
+          <p>Given the month-end AI reporting spikes, the next phase I scoped before leaving D-Tools was scheduled email digests and margin-threshold alerts.</p>
         </section>
 
         <nav class="case-study-pagination" aria-label="Project navigation">
