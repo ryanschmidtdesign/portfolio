@@ -14,8 +14,37 @@ describe('api/track helpers', () => {
     expect(isBotUserAgent('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')).toBe(true);
     expect(isBotUserAgent('Chrome-Lighthouse')).toBe(true);
     expect(isBotUserAgent('HeadlessChrome/120.0')).toBe(true);
+    expect(isBotUserAgent('Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider)')).toBe(true);
+    expect(isBotUserAgent('PetalBot')).toBe(true);
+    expect(isBotUserAgent('python-requests/2.31.0')).toBe(true);
+    expect(isBotUserAgent('curl/8.4.0')).toBe(true);
+    expect(isBotUserAgent('Go-http-client/1.1')).toBe(true);
+    expect(isBotUserAgent('Playwright/1.48')).toBe(true);
+    expect(isBotUserAgent('Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)')).toBe(true);
     expect(isBotUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36')).toBe(false);
     expect(isBotUserAgent('')).toBe(false);
+  });
+
+  it('captures valid 2-letter Vercel geo country header when present', () => {
+    const withCountry = normalizeEventPayload(
+      { event: 'resume_click', source: 'header_nav' },
+      {
+        'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
+        'x-vercel-ip-country': 'us'
+      }
+    );
+    expect(withCountry.ok).toBe(true);
+    expect(withCountry.record.country).toBe('US');
+
+    const withoutCountry = normalizeEventPayload(
+      { event: 'resume_click', source: 'header_nav' },
+      {
+        'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
+        'x-vercel-ip-country': 'invalid'
+      }
+    );
+    expect(withoutCountry.ok).toBe(true);
+    expect('country' in withoutCountry.record).toBe(false);
   });
 
   it('classifies device types from user agent', () => {

@@ -411,7 +411,7 @@
         "Stakeholder fear of removing traditional search",
         "Complex legacy taxonomy"
       ],
-      "role": "CX/UX Designer (Sole Designer)",
+      "role": "CX/UX Designer (Sole Product Designer)",
       "team": [
         "PM",
         "Eng",
@@ -506,7 +506,7 @@
         "No mature design system",
         "Executive push for AI vs User need for trust"
       ],
-      "role": "Product Design Lead (with 1 PM and 4 full-stack engineers)",
+      "role": "Senior Product Designer (lead designer on project, with 1 PM and 4 full-stack engineers)",
       "team": [
         "PM",
         "4 Full-Stack Engineers"
@@ -622,7 +622,7 @@
         "12-week Q4 deadline prevented persistent websocket infrastructure on spotty warehouse Wi-Fi",
         "Conflicting needs of fast residential bulk receiving vs. commercial serialized compliance audits"
       ],
-      "role": "Product Design Lead in team of 3 (with PM and lead engineer)",
+      "role": "Product Designer (lead designer in a squad of 3, with PM and lead engineer)",
       "team": [
         "PM",
         "Lead Engineer"
@@ -1676,7 +1676,7 @@
   "fallback_behavior": {
     "not_in_kb": "Warmly note that the specific detail isn't in Ryan's public portfolio notes, share a touch of his actual off-hours life if relevant (like playing ice hockey, guitar, or taking photos of his son in Austin), and bridge smoothly into a detailed summary of his professional credentials and shipped outcomes.",
     "off_topic_design_advice": "Engage thoughtfully through the lens of Ryan's principles (Clarity beats cleverness, Evidence over opinion, Build with engineers) and tie back to a concrete case study that illustrates the point.",
-    "off_topic_unrelated": "Respond warmly with a touch of personality rather than a stiff refusal, then pivot with detail into Ryan's professional credentials as a Senior Product Designer and UX Engineer, highlighting his work at i4cp (+500% AI sessions) and D-Tools (71% multi-dashboard adoption, +64% sustained dashboard views, 92% design system adoption, +8% ARR).",
+    "off_topic_unrelated": "Respond warmly with a touch of personality rather than a stiff refusal, then pivot with detail into Ryan's professional credentials as a Senior Product Designer, highlighting his work at i4cp (+500% AI sessions) and D-Tools (71% multi-dashboard adoption, +64% sustained dashboard views, 92% design system adoption, +8% ARR).",
     "contact_or_comp": "Point to https://www.linkedin.com/in/ryan-f-schmidt/ for any conversation about availability, comp, start dates, or anything that needs a human."
   },
   "answer_examples": [

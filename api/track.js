@@ -4,7 +4,8 @@
 import crypto from "node:crypto";
 import { put } from "@vercel/blob";
 
-const BOT_UA_RE = /(?:bot\b|\bcrawler|\bspider|headless|lighthouse|pingdom|uptimerobot|vercel-screenshot)/i;
+const BOT_UA_RE =
+  /(?:bot\b|\bcrawler|\bspider|headless|lighthouse|pingdom|uptimerobot|vercel-screenshot|playwright|puppeteer|phantomjs|selenium|webdriver|scrapy|curl\/|wget\/|python-requests|python-urllib|httpx|aiohttp|go-http-client|java\/|libwww-perl|axios\/|node-fetch|undici|bytespider|petalbot|claudebot|gptbot|ccbot|ahrefs|semrush|mj12bot|dotbot|barkrowler|dataforseo|yandex|baiduspider|sogou|360spider|bingpreview)/i;
 const RATE_LIMITS = new Map();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX = 60;
@@ -126,6 +127,11 @@ export function normalizeEventPayload(rawBody, reqHeaders = {}, clientIp = "unkn
   const response = cleanText(body.response || "", 1200);
   const sessionId = cleanText(body.sessionId || body.session_id || "", 64) || null;
 
+  const rawCountry = String(reqHeaders["x-vercel-ip-country"] || reqHeaders["X-Vercel-IP-Country"] || "")
+    .trim()
+    .toUpperCase();
+  const country = /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : "";
+
   const pathname = `events/${datePart}/${tsMs}__${safeEvent}__${safeSource}__${visitorHash}.json`;
   const record = {
     event: safeEvent,
@@ -137,6 +143,7 @@ export function normalizeEventPayload(rawBody, reqHeaders = {}, clientIp = "unkn
     session_id: sessionId,
     visitor_hash: visitorHash,
     device: detectDeviceType(userAgent),
+    ...(country ? { country } : {}),
     ts: tsIso
   };
 

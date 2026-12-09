@@ -1,6 +1,6 @@
 # Ryan Schmidt: Senior SaaS Product Designer
 
-> Ryan Schmidt is a CX/UX designer at i4cp focused on information architecture, member experience, and AI-augmented product UX. He turns messy research and legacy interfaces into systems that scale, with measurable outcomes like task success, component reuse, and adoption. Strengths sit at the seam of design and engineering: token-first design systems, prototyping in code, and AI tooling like Cursor and Claude. Based in Austin, TX.
+> Ryan Schmidt is a Senior Product Designer (sole product designer at i4cp) focused on information architecture, member experience, and AI-augmented product UX. He turns messy research and legacy interfaces into systems that scale, with measurable outcomes like task success, component reuse, and adoption. Strengths sit at the seam of design and engineering: token-first design systems, prototyping in code, and AI tooling like Cursor and Claude. Based in Austin, TX.
 
 ## Site map
 
@@ -29,7 +29,7 @@ Sole designer at i4cp. Owns the design system, UX standards, and shapes product 
 At D-Tools, led weekly design reviews with 5 designers and 6 PMs. Scaled the design system to 100+ production components with 92% engineer adoption across 5 B2B Cloud modules as active users grew from 6,500 to 18,000. Built a design review system that surfaced disagreements early enough to change direction.
 
 Key timeline:
-- Feb 2026 – Present: CX/UX Designer at i4cp (Sole Designer)
+- Feb 2026 – Present: CX/UX Designer (Sole Product Designer) at i4cp
 - Oct 2021 – Feb 2026: Senior Product Designer at D-Tools (Promoted Jan 2025; Product Designer Oct 2021 – Dec 2024)
 - May 2021 – Apr 2026: Senior Design Critique Group Facilitator at Designlab (Mentored 1,500+ designers across 400+ sessions)
 - 2021: Product Designer at Bytemark (Mobile transit ticketing)
@@ -62,7 +62,7 @@ https://ryanschmidt.design/pages/dashboard
 
 **Problem:** Users ignored default dashboards. Teams needed customizable views tailored to their specific business needs.
 
-**Role:** Senior Product Designer (Design Lead alongside PM and delivery triad, 5 months). Owned problem definition, research, design, scope, and delivery alongside 4 engineers.
+**Role:** Senior Product Designer (lead designer on project alongside PM and delivery triad, 5 months). Owned problem definition, research, design, scope, and delivery alongside 4 engineers.
 
 **Research:** 10 user interviews (6 power users, 4 stakeholders). Key insight: users needed to see data first before they could explore or ask questions.
 
@@ -84,7 +84,7 @@ https://ryanschmidt.design/pages/inventory
 
 **Problem:** Integrators spent hours reconciling stock counts across spreadsheets. Equipment went missing because nobody trusted the numbers. Enterprise prospects expected integrated inventory before signing.
 
-**Role:** Product Designer (Design Lead in squad of 3)
+**Role:** Product Designer (lead designer in a squad of 3)
 
 **Research:** 6 user interviews + workflow mapping sessions. One power user maintained a 14-tab spreadsheet with 15-20% error rates. Two distinct user segments: small teams needing quick quantity confidence, larger teams needing asset-level traceability.
 
@@ -110,7 +110,7 @@ https://ryanschmidt.design/pages/member-portal-overhaul
 
 **Problem:** Members couldn't find what they came for. The portal's navigation didn't reflect how content was actually structured. A well-validated content taxonomy existed but wasn't visible in the UI.
 
-**Role:** CX/UX Designer (Sole Design Lead across Product & Engineering). Owning IA, design system tokens, acceptance criteria, and staging QA.
+**Role:** CX/UX Designer (Sole Product Designer across Product & Engineering). Owning IA, design system tokens, acceptance criteria, and staging QA.
 
 **Research:** Validated the existing 4-tier taxonomy through moderated usability testing with 5 enterprise HR executives, finding flat navigation overwhelmed users while progressive disclosure kept entry calm.
 
