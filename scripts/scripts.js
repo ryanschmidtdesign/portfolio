@@ -65,6 +65,14 @@
       });
     }
 
+    const githubLink = e.target.closest('a[href*="github.com/ryanschmidtdesign"]');
+    if (githubLink) {
+      window.rsTrack("github_click", {
+        source: githubLink.closest(".site-footer") ? "footer_link" : "page_link",
+        label: githubLink.getAttribute("href") || ""
+      });
+    }
+
     const card = e.target.closest(".home-project-card");
     if (card) {
       window.rsTrack("case_study_click", {

@@ -1026,7 +1026,7 @@
 
         if (inputs.length === 0) return;
 
-        const STATIC_PLACEHOLDER = "Ask AI about Ryan's work...";
+        const STATIC_PLACEHOLDER = "Ask about fit or paste a JD…";
         inputs.forEach((input) => {
             input.placeholder = STATIC_PLACEHOLDER;
             input.classList.remove('has-typewriter');

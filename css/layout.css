@@ -97,6 +97,10 @@
   scroll-snap-type: none;
 }
 
+.site-main:has(.case-study) {
+  padding-top: clamp(74px, 9vh, 88px);
+}
+
 /* -------------------------------------------------------
    Site Header - Elegant Floating Frosted Navigation Bridge
    Designed to fit seamlessly with the warm sandstone daytime canvas:
@@ -588,9 +592,9 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
     gap: 2px;
   }
   .site-header__link {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     min-height: 44px;
-    padding: 0 6px;
+    padding: 0 4px;
   }
 }
 

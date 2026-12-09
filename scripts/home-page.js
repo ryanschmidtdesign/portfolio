@@ -268,29 +268,10 @@
       line.classList.toggle('is-active', active);
       dot.classList.toggle('is-active', active);
       if (pulse) {
-        if (active && !prefersReducedMotion) {
-          if (typeof pulse.animate === 'function') {
-            pulse.getAnimations().forEach((a) => a.cancel());
-            const len = parseFloat(pulse.style.getPropertyValue('--path-len')) || 360;
-            pulse.animate(
-              [
-                { strokeDashoffset: '26px', opacity: 0 },
-                { opacity: 0.95, offset: 0.18 },
-                { opacity: 0.85, offset: 0.82 },
-                { strokeDashoffset: `${-len}px`, opacity: 0 }
-              ],
-              { duration: 520, delay: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-            );
-          } else {
-            pulse.classList.remove('is-active');
-            pulse.classList.add('is-active');
-          }
-        } else {
-          if (typeof pulse.getAnimations === 'function') {
-            pulse.getAnimations().forEach((a) => a.cancel());
-          }
-          pulse.classList.remove('is-active');
+        if (typeof pulse.getAnimations === 'function') {
+          pulse.getAnimations().forEach((a) => a.cancel());
         }
+        pulse.classList.remove('is-active');
       }
     });
   }

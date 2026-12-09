@@ -2423,12 +2423,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
     z-index: 30 !important;
   }
 
-  /* H3: Rack-Focus Depth-of-Field Pull on Neighboring Cards (fine pointer desktop only — never latches on touch) */
-  .home-work-grid:has(.home-project-card:hover)
-    .home-project-card:not(:hover) {
-    opacity: 0.78;
-    filter: saturate(0.84);
-  }
+  /* Hover lift only — sibling cards stay crisp and scannable at full opacity */
 }
 
 /* H8: Anticipation press-compress before Match-Cut launch */
@@ -2482,23 +2477,15 @@ body.is-omnibar-focused .desk-monitor__thinking {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-/* Warm resting paper wash + persistent 1px warm inner border so white UI backgrounds never read stark pure white */
+/* Crisp neutral inner outline (no muddy sepia/multiply wash so shipped UI pops at rest) */
 .home-project-card__media::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(246, 232, 214, 0.22);
-  mix-blend-mode: multiply;
-  box-shadow: inset 0 0 0 1px rgba(146, 118, 92, 0.28);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.1);
   pointer-events: none;
   z-index: 3;
-  transition: background-color 200ms var(--ease-desk), box-shadow 200ms var(--ease-desk);
-}
-
-.home-project-card:hover .home-project-card__media::before,
-.home-project-card:focus-within .home-project-card__media::before {
-  background: rgba(246, 232, 214, 0);
-  box-shadow: inset 0 0 0 1px rgba(146, 118, 92, 0.20);
 }
 
 /* H1: Cursor-Following Warm Paper Specular Sheen (consumes --mouse-x / --mouse-y from magnetic.js) */
@@ -2537,24 +2524,10 @@ body.is-omnibar-focused .desk-monitor__thinking {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: saturate(0.86) contrast(0.96) sepia(0.06) brightness(1.0);
-  transition:
-    transform 220ms var(--ease-out-strong),
-    filter 220ms var(--ease-out-strong);
-}
-
-.home-project-card:focus-within .home-project-card__media img {
-  filter: saturate(1) contrast(1) sepia(0) brightness(1);
+  transition: transform 220ms var(--ease-out-strong);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home-project-card:hover .home-project-card__media img {
-    filter: saturate(1) contrast(1) sepia(0) brightness(1);
-    transition:
-      transform 240ms var(--ease-out),
-      filter 200ms var(--ease-out-strong);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .home-project-card:hover .home-project-card__media img {
       transform: scale(1.03);
@@ -2664,8 +2637,8 @@ body.is-omnibar-focused .desk-monitor__thinking {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px 8px;
   min-height: 22px;
   margin-top: auto;
   padding-top: 8px;
@@ -2684,7 +2657,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
   font-size: 0.675rem;
   line-height: 1.25;
   color: #26221E;
-  transition: opacity 160ms var(--ease-desk);
 }
 
 .home-project-card__tags li {
@@ -2697,7 +2669,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-project-card__cta {
   display: inline-flex;
   align-items: center;
-  align-self: flex-end;
   gap: 3px;
   flex-shrink: 0;
   margin-left: auto;
@@ -2706,41 +2677,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
   font-weight: var(--weight-semibold);
   color: var(--accent-text);
   white-space: nowrap;
-}
-
-/* On desktop fine-pointer cards, fade tags cleanly while "Read case study" glides in via compositor-only opacity/transform */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .home-project-card__tags {
-    max-width: calc(100% - 22px);
-    transition: opacity 150ms var(--ease-out-strong) 40ms;
-  }
-
-  .home-project-card:hover .home-project-card__tags,
-  .home-project-card:focus-within .home-project-card__tags {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 110ms var(--ease-out-strong) 0ms;
-  }
-
-  .home-project-card__cta {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-  }
-
-  .home-project-card__cta > span {
-    opacity: 0;
-    transform: translate3d(6px, 0, 0);
-    pointer-events: none;
-    transition: transform 160ms var(--ease-out-strong), opacity 130ms var(--ease-out-strong);
-  }
-
-  .home-project-card:hover .home-project-card__cta > span,
-  .home-project-card:focus-within .home-project-card__cta > span {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    transition: transform 180ms var(--ease-out), opacity 160ms var(--ease-out) 30ms;
-  }
 }
 
 /* Responsive desktop height adjustment for shorter viewports (e.g. 1280x800): keeps cards balanced above desk scene */
@@ -2776,12 +2712,15 @@ body.is-omnibar-focused .desk-monitor__thinking {
 }
 
 .home-project-card__cta svg {
-  transition: transform 260ms var(--spring-subtle, var(--ease-out));
+  transition: transform 160ms var(--ease-out-strong);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .home-project-card:hover .home-project-card__cta svg {
-    transform: translateX(3.5px);
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-project-card:hover .home-project-card__cta svg,
+    .home-project-card:focus-within .home-project-card__cta svg {
+      transform: translate3d(2px, 0, 0);
+    }
   }
 }
 
