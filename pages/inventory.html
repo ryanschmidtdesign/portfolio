@@ -5,31 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
-    <!-- Service Worker & Cache Purger (Runs synchronously to destroy stale workers & auto-heal) -->
-    <script>
-      (function () {
-        var hasSW = 'serviceWorker' in navigator;
-        var hadController = hasSW && !!navigator.serviceWorker.controller;
-        if (hasSW) {
-          navigator.serviceWorker.getRegistrations().then(function (regs) {
-            for (var i = 0; i < regs.length; i++) regs[i].unregister();
-          });
-        }
-        if (window.caches) {
-          caches.keys().then(function (keys) {
-            for (var i = 0; i < keys.length; i++) caches.delete(keys[i]);
-          });
-        }
-        if (hadController && !sessionStorage.getItem('__sw_nuked_v62')) {
-          try { sessionStorage.setItem('__sw_nuked_v62', '1'); } catch (_) {}
-          setTimeout(function () {
-            window.location.reload(true);
-          }, 120);
-        }
-      })();
-    </script>
-
-    <title>Inventory, Purchasing &amp; Receiving: B2B UX Case Study | Ryan Schmidt</title>
+    <title>Inventory &amp; Purchase Orders — Ryan Schmidt</title>
     <meta name="description" content="Case study: Connected inventory, purchasing, and receiving system. Unblocked stalled enterprise deals during pilot demos and contributed to platform ARR growth.">
     <meta name="author" content="Ryan Schmidt">
 
@@ -49,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="preload" as="image" href="../assets/case-studies/inventory/inventory-assets-poster.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/case-studies/inventory/inventory-assets-poster.webp" fetchpriority="high">
 
     <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
     <link
@@ -57,18 +33,23 @@
       rel="stylesheet" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../styles.css?v=177">
+    <link rel="stylesheet" href="/css/tokens.css?v=178">
+    <link rel="stylesheet" href="/css/base.css?v=178">
+    <link rel="stylesheet" href="/css/layout.css?v=178">
+    <link rel="stylesheet" href="/css/components.css?v=178">
+    <link rel="stylesheet" href="/css/pages.css?v=178">
+    <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
-    <link rel="icon" href="../favicon.ico" sizes="32x32">
-    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="manifest" href="../site.webmanifest">
-    <link rel="llms" href="/assets/llms.txt" type="text/markdown">
-    <link rel="llms" href="/assets/llms-full.txt" type="text/markdown">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="text/markdown" title="LLM Portfolio Summary" href="/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Full Portfolio Knowledge Base" href="/llms-full.txt">
 
     <!-- Sitemap reference -->
-    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -112,14 +93,13 @@
       "publisher": {
         "@id": "https://ryanschmidt.design/#person"
       },
-      "logo": "https://ryanschmidt.design/assets/logo/logo.svg",
       "inLanguage": "en-US"
     },
     {
       "@type": "WebPage",
       "@id": "https://ryanschmidt.design/pages/inventory#webpage",
       "url": "https://ryanschmidt.design/pages/inventory",
-      "name": "Inventory, Purchasing & Receiving: Ryan Schmidt",
+      "name": "Inventory & Purchase Orders — Ryan Schmidt",
       "isPartOf": {
         "@id": "https://ryanschmidt.design/#website"
       },
@@ -127,32 +107,48 @@
         "@id": "https://ryanschmidt.design/#person"
       },
       "description": "Case study: Connected inventory, purchasing, and receiving system. Unblocked stalled enterprise deals during pilot demos and contributed to an 8% platform ARR lift over the following year.",
-      "primaryImageOfPage": "https://ryanschmidt.design/assets/case-studies/inventory/inventory-assets-poster.webp",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ryanschmidt.design/assets/case-studies/inventory/inventory-og.jpg",
+        "width": 1200,
+        "height": 630
+      },
       "breadcrumb": {
         "@id": "https://ryanschmidt.design/pages/inventory#breadcrumb"
       },
       "mainEntity": {
         "@id": "https://ryanschmidt.design/pages/inventory#work"
       },
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-12",
       "inLanguage": "en-US"
     },
     {
       "@type": "Article",
       "@id": "https://ryanschmidt.design/pages/inventory#work",
-      "name": "Inventory, Purchasing & Receiving",
+      "name": "Inventory & Purchase Orders",
       "description": "Connected purchasing, receiving, and stock tracking in one workflow. Unblocked stalled enterprise deals during pilot demos and contributed to platform ARR growth.",
       "url": "https://ryanschmidt.design/pages/inventory",
       "author": {
         "@id": "https://ryanschmidt.design/#person"
       },
+      "publisher": {
+        "@id": "https://ryanschmidt.design/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ryanschmidt.design/pages/inventory#webpage"
+      },
       "keywords": "Enterprise, Real-time, Inventory, MVP, UX Design, B2B SaaS",
-      "dateModified": "2026-12-02",
-      "headline": "Inventory, Purchasing & Receiving",
+      "dateModified": "2026-12-12",
+      "headline": "Inventory & Purchase Orders",
       "datePublished": "2024-12-01",
       "articleSection": "Case Study",
       "inLanguage": "en-US",
-      "image": "https://ryanschmidt.design/assets/case-studies/inventory/inventory-assets-poster.webp",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ryanschmidt.design/assets/case-studies/inventory/inventory-og.jpg",
+        "width": 1200,
+        "height": 630
+      },
       "about": [
         {
           "@type": "Thing",
@@ -185,13 +181,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Case Studies",
-          "item": "https://ryanschmidt.design/#work"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Inventory, Purchasing & Receiving",
+          "name": "Inventory & Purchase Orders",
           "item": "https://ryanschmidt.design/pages/inventory"
         }
       ]
@@ -224,21 +214,21 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Ryan Schmidt: Senior Product Designer">
-    <meta property="og:title" content="Inventory, Purchasing &amp; Receiving: B2B UX Case Study | Ryan Schmidt">
+    <meta property="og:title" content="Inventory &amp; Purchase Orders — Ryan Schmidt">
     <meta property="og:description" content="Case study: Connected inventory, purchasing, and receiving system. Unblocked stalled enterprise deals during pilot demos and contributed to platform ARR growth.">
     <meta property="og:url" content="https://ryanschmidt.design/pages/inventory">
-    <meta property="og:image" content="https://ryanschmidt.design/assets/case-studies/inventory/inventory-assets-poster.webp">
+    <meta property="og:image" content="https://ryanschmidt.design/assets/case-studies/inventory/inventory-og.jpg">
     <meta property="og:image:alt" content="Connected inventory ledger tracking warehouse stock, asset IDs, and project allocations">
-    <meta property="og:image:width" content="2880">
-    <meta property="og:image:height" content="1496">
-    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inventory, Purchasing &amp; Receiving: B2B UX Case Study | Ryan Schmidt">
+    <meta name="twitter:title" content="Inventory &amp; Purchase Orders — Ryan Schmidt">
     <meta name="twitter:description" content="Case study: Connected inventory, purchasing, and receiving system. Unblocked stalled enterprise deals during pilot demos and contributed to platform ARR growth.">
-    <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/inventory/inventory-assets-poster.webp">
+    <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/inventory/inventory-og.jpg">
     <meta name="twitter:image:alt" content="Connected inventory ledger tracking warehouse stock, asset IDs, and project allocations">
     <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
   <script type="speculationrules">
@@ -265,16 +255,16 @@
     <!-- Conventional Top Navigation Landmark -->
     <header class="site-header">
       <div class="site-header__inner">
-        <a href="../index.html" class="site-header__brand" aria-label="Ryan Schmidt: Home">
-          <span class="site-header__name">Ryan Schmidt</span>
+        <a href="/" class="site-header__brand">
+          <span class="site-header__name">Ryan Schmidt</span><span class="sr-only"> (Home)</span>
           <span class="site-header__sep" aria-hidden="true">/</span>
           <span class="site-header__role">Senior Product Designer</span>
         </a>
 
         <nav class="site-header__nav" aria-label="Main navigation">
-          <a href="../index.html" class="site-header__link is-current" data-nav-underline><span>Work</span></a>
-          <a href="about.html" class="site-header__link" data-nav-underline><span>About</span></a>
-          <a href="../assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
+          <a href="/" class="site-header__link is-current" data-nav-underline><span>Work</span></a>
+          <a href="/pages/about" class="site-header__link" data-nav-underline><span>About</span></a>
+          <a href="/assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
             <span>Resume</span>
             <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
           </a>
@@ -297,11 +287,11 @@
       </div>
     </header>
 
-    <main id="main" class="site-main">
+    <main id="main" class="site-main" tabindex="-1">
       <div class="subpage-ambient-glow" aria-hidden="true"></div>
 
       <article class="case-study case-study--inventory" aria-labelledby="title">
-        <header class="tldr" aria-label="Executive summary">
+        <header class="tldr">
           <p class="tldr-eyebrow">D&#8209;Tools Cloud · B2B SaaS · Shipped</p>
           <h1 id="title">Inventory &amp; <em class="serif-accent">Purchase Orders</em></h1>
           <p class="lead">
@@ -319,7 +309,7 @@
 
             <div class="tldr-kpis">
               <p class="tldr-label label">Impact</p>
-              <ul class="kpis kpis--hero">
+              <ul class="kpis kpis--hero" role="list">
                 <li>
                   <strong class="metric status-label--done" data-animate>4m → 28s</strong>
                   <span class="metric-label">median dock check-in</span>
@@ -335,9 +325,11 @@
         </header>
 
         <figure class="case-study-media">
-          <video autoplay muted playsinline loop preload="metadata" width="2880" height="1496" poster="../assets/case-studies/inventory/inventory-assets-poster.webp" aria-label="Screen recording of connected inventory ledger tracking warehouse stock and project allocations">
-            <source src="../assets/case-studies/inventory/inventory-assets.mp4" type="video/mp4">
-          </video>
+          <div class="case-study-video-wrap">
+            <video autoplay muted playsinline loop preload="metadata" width="2880" height="1496" poster="../assets/case-studies/inventory/inventory-assets-poster.webp" aria-label="Screen recording of connected inventory ledger tracking warehouse stock and project allocations">
+              <source src="../assets/case-studies/inventory/inventory-assets.mp4" type="video/mp4">
+            </video>
+          </div>
           <figcaption>Connected inventory ledger tying warehouse stock directly to purchase orders, project allocations, and job schedules.</figcaption>
         </figure>
 
@@ -413,38 +405,38 @@
             </div>
 
             <div class="stepper-track" role="tablist" aria-label="Inventory lifecycle states">
-              <button type="button" class="stepper-node is-active" id="tab-step-order" data-step="order" role="tab" aria-selected="true" aria-controls="simCardPanel" tabindex="0">
+              <button type="button" class="stepper-node is-active" id="tab-step-order" data-step="order" role="tab" aria-selected="true" aria-controls="simCardPanel-order" tabindex="0">
                 <span class="node-dot"></span>
                 <span class="node-label">1. On Order</span>
                 <span class="node-sub">Committed on PO</span>
               </button>
               <div class="stepper-connector" aria-hidden="true"></div>
-              <button type="button" class="stepper-node" id="tab-step-available" data-step="available" role="tab" aria-selected="false" aria-controls="simCardPanel" tabindex="-1">
+              <button type="button" class="stepper-node" id="tab-step-available" data-step="available" role="tab" aria-selected="false" aria-controls="simCardPanel-available" tabindex="-1">
                 <span class="node-dot"></span>
                 <span class="node-label">2. Available</span>
                 <span class="node-sub">Warehouse shelf</span>
               </button>
               <div class="stepper-connector" aria-hidden="true"></div>
-              <button type="button" class="stepper-node" id="tab-step-allocated" data-step="allocated" role="tab" aria-selected="false" aria-controls="simCardPanel" tabindex="-1">
+              <button type="button" class="stepper-node" id="tab-step-allocated" data-step="allocated" role="tab" aria-selected="false" aria-controls="simCardPanel-allocated" tabindex="-1">
                 <span class="node-dot"></span>
                 <span class="node-label">3. Allocated</span>
                 <span class="node-sub">Locked for project</span>
               </button>
               <div class="stepper-connector" aria-hidden="true"></div>
-              <button type="button" class="stepper-node" id="tab-step-lowstock" data-step="lowstock" role="tab" aria-selected="false" aria-controls="simCardPanel" tabindex="-1">
+              <button type="button" class="stepper-node" id="tab-step-lowstock" data-step="lowstock" role="tab" aria-selected="false" aria-controls="simCardPanel-lowstock" tabindex="-1">
                 <span class="node-dot"></span>
                 <span class="node-label">Threshold Warning</span>
                 <span class="node-sub">Low stock alert</span>
               </button>
             </div>
 
-            <div class="stepper-sim-card" id="simCardPanel" role="tabpanel" tabindex="0" aria-label="Inventory lifecycle state details">
+            <div class="stepper-sim-card" id="simCardPanel-order" data-step-panel="order" role="tabpanel" aria-labelledby="tab-step-order" tabindex="0">
               <div class="sim-card-header">
                 <div class="sim-item-info">
                   <span class="sim-sku">SKU: CR-DM-16X16</span>
                   <p class="sim-name">Crestron 16-Port 4K DigitalMedia Matrix Switcher</p>
                 </div>
-                <div class="sim-status-badge badge--order" id="simStatusBadge">
+                <div class="sim-status-badge badge--order">
                   ● Inbound: PO #4892
                 </div>
               </div>
@@ -452,15 +444,15 @@
               <div class="sim-grid">
                 <div class="sim-cell">
                   <span class="sim-cell-label">Current Location</span>
-                  <strong class="sim-cell-val" id="simLocation">En Route (FedEx Freight · ETA Tomorrow)</strong>
+                  <strong class="sim-cell-val">En Route (FedEx Freight · ETA Tomorrow)</strong>
                 </div>
                 <div class="sim-cell">
                   <span class="sim-cell-label">Available for New Projects</span>
-                  <strong class="sim-cell-val" id="simAvailableCount">0 units (6 expected)</strong>
+                  <strong class="sim-cell-val">0 units (6 expected)</strong>
                 </div>
                 <div class="sim-cell">
                   <span class="sim-cell-label">Project Manager Impact</span>
-                  <strong class="sim-cell-val" id="simSchedule">Visible on calendar for install staging</strong>
+                  <strong class="sim-cell-val">Visible on calendar for install staging</strong>
                 </div>
               </div>
 
@@ -468,8 +460,116 @@
                 <span class="sim-rule-icon" aria-hidden="true">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
                 </span>
-                <span class="sim-rule-text" id="simRuleText">
+                <span class="sim-rule-text">
                   <strong>The Rule:</strong> Incoming POs display on project planning boards before physical arrival so PMs don’t re-order hardware already on trucks.
+                </span>
+              </div>
+            </div>
+
+            <div class="stepper-sim-card" id="simCardPanel-available" data-step-panel="available" role="tabpanel" aria-labelledby="tab-step-available" tabindex="0" hidden>
+              <div class="sim-card-header">
+                <div class="sim-item-info">
+                  <span class="sim-sku">SKU: CR-DM-16X16</span>
+                  <p class="sim-name">Crestron 16-Port 4K DigitalMedia Matrix Switcher</p>
+                </div>
+                <div class="sim-status-badge badge--success">
+                  ● Verified: Shelf A-12
+                </div>
+              </div>
+
+              <div class="sim-grid">
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Current Location</span>
+                  <strong class="sim-cell-val">Main Warehouse (Bay 1 · Shelf A-12)</strong>
+                </div>
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Available for New Projects</span>
+                  <strong class="sim-cell-val">6 units in stock</strong>
+                </div>
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Project Manager Impact</span>
+                  <strong class="sim-cell-val">Ready for immediate staging &amp; checkout</strong>
+                </div>
+              </div>
+
+              <div class="sim-footer">
+                <span class="sim-rule-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </span>
+                <span class="sim-rule-text">
+                  <strong>The Rule:</strong> Checking items in against a PO updates central warehouse stock immediately in the database.
+                </span>
+              </div>
+            </div>
+
+            <div class="stepper-sim-card" id="simCardPanel-allocated" data-step-panel="allocated" role="tabpanel" aria-labelledby="tab-step-allocated" tabindex="0" hidden>
+              <div class="sim-card-header">
+                <div class="sim-item-info">
+                  <span class="sim-sku">SKU: CR-DM-16X16</span>
+                  <p class="sim-name">Crestron 16-Port 4K DigitalMedia Matrix Switcher</p>
+                </div>
+                <div class="sim-status-badge badge--warning">
+                  ● Locked: Job #309
+                </div>
+              </div>
+
+              <div class="sim-grid">
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Current Location</span>
+                  <strong class="sim-cell-val">Staged: Warehouse Bay 2 (Apex Corporate HQ)</strong>
+                </div>
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Available for New Projects</span>
+                  <strong class="sim-cell-val">2 units (4 locked for Job #309)</strong>
+                </div>
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Project Manager Impact</span>
+                  <strong class="sim-cell-val">Locked against duplicate reservations by other PMs</strong>
+                </div>
+              </div>
+
+              <div class="sim-footer">
+                <span class="sim-rule-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </span>
+                <span class="sim-rule-text">
+                  <strong>The Rule:</strong> Staging equipment for an active project immediately deducts it from the available pool while preserving physical count.
+                </span>
+              </div>
+            </div>
+
+            <div class="stepper-sim-card" id="simCardPanel-lowstock" data-step-panel="lowstock" role="tabpanel" aria-labelledby="tab-step-lowstock" tabindex="0" hidden>
+              <div class="sim-card-header">
+                <div class="sim-item-info">
+                  <span class="sim-sku">SKU: CR-DM-16X16</span>
+                  <p class="sim-name">Crestron 16-Port 4K DigitalMedia Matrix Switcher</p>
+                </div>
+                <div class="sim-status-badge badge--alert">
+                  ● Low Stock: Threshold Warning
+                </div>
+              </div>
+
+              <div class="sim-grid">
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Current Location</span>
+                  <strong class="sim-cell-val">Main Warehouse Shelf A-12 (1 unit left)</strong>
+                </div>
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Available for New Projects</span>
+                  <strong class="sim-cell-val">1 unit (&lt; 3 safety minimum)</strong>
+                </div>
+                <div class="sim-cell">
+                  <span class="sim-cell-label">Project Manager Impact</span>
+                  <strong class="sim-cell-val">Triggers purchasing alert while allocations stay active</strong>
+                </div>
+              </div>
+
+              <div class="sim-footer">
+                <span class="sim-rule-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </span>
+                <span class="sim-rule-text">
+                  <strong>The Rule:</strong> Low stock is a threshold warning that coexists with active allocations, alerting purchasing before field crews arrive empty-handed.
                 </span>
               </div>
             </div>
@@ -563,9 +663,11 @@
           </p>
 
           <figure class="case-study-media">
-            <video autoplay muted playsinline loop preload="metadata" width="2880" height="1496" poster="../assets/case-studies/inventory/inventory-modal-poster.webp" aria-label="Screen recording of the Getting Started with Advanced Inventory onboarding checklist modal covering asset conversion, optional serial number capture, and QR label printing">
-              <source src="../assets/case-studies/inventory/inventory-modal.mp4" type="video/mp4">
-            </video>
+            <div class="case-study-video-wrap">
+              <video muted playsinline loop preload="none" data-autoplay="true" width="2880" height="1496" poster="../assets/case-studies/inventory/inventory-modal-poster.webp" aria-label="Screen recording of the Getting Started with Advanced Inventory onboarding checklist modal covering asset conversion, optional serial number capture, and QR label printing">
+                <source data-src="../assets/case-studies/inventory/inventory-modal.mp4" type="video/mp4">
+              </video>
+            </div>
             <figcaption>Advanced Inventory onboarding checklist: guiding teams through asset conversion with optional steps for serial-number capture and QR label printing.</figcaption>
           </figure>
 
@@ -627,12 +729,12 @@
         </section>
 
         <nav class="case-study-pagination" aria-label="Project navigation">
-          <a href="member-portal-overhaul.html" class="case-study-next" aria-label="Next Case Study: i4cp Member Portal &amp; Research Discovery">
+          <a href="/pages/member-portal-overhaul" class="case-study-next" aria-label="Next project: i4cp Member Portal &amp; AI Research Discovery">
             <div class="case-study-next__eyebrow">
               <span>Next Project</span>
             </div>
             <span class="case-study-next__title">
-              i4cp Member Portal &amp; Research Discovery
+              i4cp Member Portal &amp; AI Research Discovery
               <span class="case-study-next__arrow" aria-hidden="true">→</span>
             </span>
             <p class="case-study-next__desc">
@@ -652,8 +754,8 @@
             <input type="search" id="ai-mini-input" name="q" class="subpage-omnibar-input ai-mini-input" placeholder="Ask about fit or paste a JD…" enterkeyhint="send" autocomplete="off" aria-label="Ask Ryan's portfolio AI a question" />
           </div>
           <div class="subpage-omnibar-actions">
-              <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open Command Palette" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
-                <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
+              <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open command palette (⌘K)" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
+                <kbd class="ai-mini-cmdk__kbd" aria-hidden="true">⌘K</kbd>
               </button>
               <button type="submit" id="ai-mini-send" class="home-omnibar-send" aria-label="Send prompt">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -667,15 +769,15 @@
     </div>
 
     <!-- Consolidated JavaScript -->
-    <script src="../scripts/cli-mode.js?v=169" defer></script>
-    <script src="../scripts/scripts.js?v=173" defer></script>
-    <script src="../scripts/magnetic.js?v=92" defer></script>
-    <script src="../scripts/rs-chat-widget.js?v=172" defer></script>
+    <script src="/scripts/cli-mode.js?v=178" defer></script>
+    <script src="/scripts/scripts.js?v=178" defer></script>
+    <script src="/scripts/magnetic.js?v=92" defer></script>
+    <script src="/scripts/rs-chat-widget.js?v=178" defer></script>
     <!-- Utility Footer Landmark -->
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="site-footer-brand" href="../index.html">
-          <img src="../favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
+        <a class="site-footer-brand" href="/">
+          <img src="/favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
           Ryan Schmidt: Senior Product Designer
         </a>
         <div>

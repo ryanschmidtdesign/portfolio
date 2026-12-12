@@ -6,30 +6,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
-  <!-- Service Worker & Cache Purger (Runs synchronously to destroy stale workers & auto-heal) -->
-  <script>
-    (function () {
-      var hasSW = 'serviceWorker' in navigator;
-      var hadController = hasSW && !!navigator.serviceWorker.controller;
-      if (hasSW) {
-        navigator.serviceWorker.getRegistrations().then(function (regs) {
-          for (var i = 0; i < regs.length; i++) regs[i].unregister();
-        });
-      }
-      if (window.caches) {
-        caches.keys().then(function (keys) {
-          for (var i = 0; i < keys.length; i++) caches.delete(keys[i]);
-        });
-      }
-      if (hadController && !sessionStorage.getItem('__sw_nuked_v62')) {
-        try { sessionStorage.setItem('__sw_nuked_v62', '1'); } catch (_) {}
-        setTimeout(function () {
-          window.location.reload(true);
-        }, 120);
-      }
-    })();
-  </script>
-
   <title>Ryan Schmidt: Senior Product Designer</title>
   <meta name="description"
     content="Portfolio of Ryan Schmidt, a Senior Product Designer specializing in research-heavy information architecture, member experience, and scalable design systems.">
@@ -44,7 +20,7 @@
   <meta property="og:site_name" content="Ryan Schmidt: Senior Product Designer">
   <meta property="og:title" content="Ryan Schmidt: Senior Product Designer">
   <meta property="og:description"
-    content="Research‑heavy IA, member experience, and design systems that turn complex B2B workflows into clear, shippable tools.">
+    content="Research-heavy IA, member experience, and design systems that turn complex B2B workflows into clear, shippable tools.">
   <meta property="og:url" content="https://ryanschmidt.design/">
   <meta property="og:image" content="https://ryanschmidt.design/assets/logo/og-image.png">
   <meta property="og:image:alt"
@@ -78,8 +54,7 @@
   <link rel="preload" as="image" href="assets/desk-scene/tuxedo-cat.webp?v=159" media="(min-width: 1024px)">
   <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=159" media="(min-width: 1024px)">
   <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=159" media="(min-width: 1024px)">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-head.webp?v=159" media="(min-width: 1024px)">
-  <link rel="modulepreload" href="./scripts/desk-scene.js?v=169">
+  <link rel="preload" as="image" href="/assets/desk-scene/ryan-head.webp?v=159" media="(min-width: 1024px)">
 
   <!-- Fonts (IBM Plex Sans + IBM Plex Mono — only above-the-fold weights, standard load to minimize FOUT CLS) -->
   <link
@@ -87,18 +62,23 @@
     rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./styles.css?v=177">
+  <link rel="stylesheet" href="/css/tokens.css?v=178">
+  <link rel="stylesheet" href="/css/base.css?v=178">
+  <link rel="stylesheet" href="/css/layout.css?v=178">
+  <link rel="stylesheet" href="/css/components.css?v=178">
+  <link rel="stylesheet" href="/css/pages.css?v=178">
+  <link rel="stylesheet" href="/css/utilities.css?v=160">
 
   <!-- Icons & manifest -->
-  <link rel="icon" href="./favicon.ico" sizes="32x32">
-  <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="manifest" href="./site.webmanifest">
-  <link rel="llms" href="/assets/llms.txt" type="text/markdown">
-  <link rel="llms" href="/assets/llms-full.txt" type="text/markdown">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/markdown" title="LLM Portfolio Summary" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Full Portfolio Knowledge Base" href="/llms-full.txt">
 
   <!-- Sitemap reference -->
-  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -117,6 +97,14 @@
               "https://www.linkedin.com/in/ryan-f-schmidt/",
               "https://github.com/ryanschmidtdesign"
             ],
+            "worksFor": {
+              "@type": "Organization",
+              "name": "i4cp"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Clarion University of Pennsylvania"
+            },
             "homeLocation": {
               "@type": "Place",
               "name": "Austin, TX"
@@ -142,7 +130,6 @@
             "publisher": {
               "@id": "https://ryanschmidt.design/#person"
             },
-            "logo": "https://ryanschmidt.design/assets/logo/logo.svg",
             "inLanguage": "en-US"
           },
           {
@@ -156,9 +143,44 @@
             "about": {
               "@id": "https://ryanschmidt.design/#person"
             },
-            "description": "Portfolio of Ryan Schmidt, Senior Product Designer. Three shipped B2B projects: Custom Dashboards & AI Reporting, Inventory, Purchasing & Receiving, i4cp Member Portal & Research Discovery, plus Building My Portfolio in Code.",
-            "primaryImageOfPage": "https://ryanschmidt.design/assets/images/family-pic.jpg",
-            "dateModified": "2026-12-02",
+            "description": "Portfolio of Ryan Schmidt, Senior Product Designer. Case studies: Custom Dashboards & AI Reporting, Inventory & Purchase Orders, i4cp Member Portal & AI Research Discovery, and Building My Portfolio in Code.",
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ryanschmidt.design/assets/images/family-pic.jpg",
+              "width": 600,
+              "height": 800
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "name": "Selected Case Studies",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Custom Dashboards & AI Reporting",
+                  "url": "https://ryanschmidt.design/pages/dashboard"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Inventory & Purchase Orders",
+                  "url": "https://ryanschmidt.design/pages/inventory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "i4cp Member Portal & AI Research Discovery",
+                  "url": "https://ryanschmidt.design/pages/member-portal-overhaul"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": "Building My Portfolio in Code",
+                  "url": "https://ryanschmidt.design/pages/ai-coding-portfolio"
+                }
+              ]
+            },
+            "dateModified": "2026-12-12",
             "inLanguage": "en-US"
           }
         ]
@@ -215,16 +237,16 @@
   <!-- Conventional Top Navigation Landmark -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="#top" class="site-header__brand" aria-label="Ryan Schmidt: Home">
-        <span class="site-header__name">Ryan Schmidt</span>
+      <a href="#top" class="site-header__brand">
+        <span class="site-header__name">Ryan Schmidt</span><span class="sr-only"> (Home)</span>
         <span class="site-header__sep" aria-hidden="true">/</span>
         <span class="site-header__role">Senior Product Designer</span>
       </a>
 
       <nav class="site-header__nav" aria-label="Main navigation">
         <a href="#top" class="site-header__link is-current" aria-current="page" data-nav-underline><span>Work</span></a>
-        <a href="pages/about.html" class="site-header__link" data-nav-underline><span>About</span></a>
-        <a href="assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
+        <a href="/pages/about" class="site-header__link" data-nav-underline><span>About</span></a>
+        <a href="/assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
           <span>Resume</span>
           <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
         </a>
@@ -247,7 +269,7 @@
     </div>
   </header>
 
-  <main id="main" class="home-main">
+  <main id="main" class="home-main" tabindex="-1">
     <h1 class="sr-only">Ryan Schmidt: Senior Product Designer</h1>
 
     <!-- Floor contact shadows (warm brown multiply directly onto CSS floor beneath desk legs) -->
@@ -582,7 +604,7 @@
 
       <!-- Static fallback layer (used when WebGL is unavailable) -->
       <div class="desk-pose-fallback" id="desk-pose-fallback" hidden>
-        <img class="desk-pose-fallback__bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/desk-scene/scene-bg.webp?v=157" alt="" width="1480" height="1180">
+        <img class="desk-pose-fallback__bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/desk-scene/scene-bg.webp?v=159" alt="" width="1480" height="1180">
       </div>
     </div>
 
@@ -605,7 +627,7 @@
               <span class="home-project-metric">71% multi-dashboard</span>
             </div>
             <h3 class="home-project-card__title">
-              <a href="pages/dashboard.html" class="home-project-card__link">Custom Dashboards & AI Reporting</a>
+              <a href="/pages/dashboard" class="home-project-card__link">Custom Dashboards & AI Reporting</a>
             </h3>
             <p class="home-project-card__summary">
               Kept visual cards first and AI briefs second instead of a chat-only approach. Weekly views up 64%.
@@ -634,7 +656,7 @@
               <span class="home-project-metric">4m → 28s · +8% ARR</span>
             </div>
             <h3 class="home-project-card__title">
-              <a href="pages/inventory.html" class="home-project-card__link">Inventory & Purchase Orders</a>
+              <a href="/pages/inventory" class="home-project-card__link">Inventory & Purchase Orders</a>
             </h3>
             <p class="home-project-card__summary">
               Cut dock check-in from 4 min to 28 sec across bulk receiving and enterprise serial audits, unblocking 5 stalled deals.
@@ -663,7 +685,7 @@
               <span class="home-project-metric">+500% Ahri AI</span>
             </div>
             <h3 class="home-project-card__title">
-              <a href="pages/member-portal-overhaul.html" class="home-project-card__link">Member Portal & AI Research Discovery</a>
+              <a href="/pages/member-portal-overhaul" class="home-project-card__link">Member Portal & AI Research Discovery</a>
             </h3>
             <p class="home-project-card__summary">
               Turned a 4-tier research taxonomy into progressive navigation and streaming AI search, doubling Ahri daily active users.
@@ -692,7 +714,7 @@
               <span class="home-project-metric">99/100 Speed · 74 tests</span>
             </div>
             <h3 class="home-project-card__title">
-              <a href="pages/ai-coding-portfolio.html" class="home-project-card__link">Building My Portfolio in Code</a>
+              <a href="/pages/ai-coding-portfolio" class="home-project-card__link">Building My Portfolio in Code</a>
             </h3>
             <p class="home-project-card__summary">
               Constrained AI coding tools with strict CSS tokens, in-memory RAG search, and 74 guardrail tests so it only answers from real work.
@@ -731,8 +753,8 @@
         </div>
 
         <div class="home-omnibar-actions subpage-omnibar-actions">
-          <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open Command Palette" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
-            <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
+          <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open command palette (⌘K)" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
+            <kbd class="ai-mini-cmdk__kbd" aria-hidden="true">⌘K</kbd>
           </button>
           <button type="submit" id="home-omnibar-send" class="home-omnibar-send subpage-omnibar-send" aria-label="Submit search or question">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -760,11 +782,11 @@
     </div>
   </footer>
 
-  <script src="./scripts/cli-mode.js?v=169" defer></script>
-  <script src="./scripts/magnetic.js?v=92" defer></script>
-  <script src="./scripts/scripts.js?v=173" defer></script>
-  <script src="./scripts/home-page.js?v=175" defer></script>
-  <script src="./scripts/rs-chat-widget.js?v=172" defer></script>
+  <script src="/scripts/cli-mode.js?v=178" defer></script>
+  <script src="/scripts/magnetic.js?v=92" defer></script>
+  <script src="/scripts/scripts.js?v=178" defer></script>
+  <script src="/scripts/home-page.js?v=178" defer></script>
+  <script src="/scripts/rs-chat-widget.js?v=178" defer></script>
 </body>
 
 </html>

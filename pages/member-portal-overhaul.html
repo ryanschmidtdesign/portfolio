@@ -4,32 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
-    <!-- Service Worker & Cache Purger (Runs synchronously to destroy stale workers & auto-heal) -->
-    <script>
-      (function () {
-        var hasSW = 'serviceWorker' in navigator;
-        var hadController = hasSW && !!navigator.serviceWorker.controller;
-        if (hasSW) {
-          navigator.serviceWorker.getRegistrations().then(function (regs) {
-            for (var i = 0; i < regs.length; i++) regs[i].unregister();
-          });
-        }
-        if (window.caches) {
-          caches.keys().then(function (keys) {
-            for (var i = 0; i < keys.length; i++) caches.delete(keys[i]);
-          });
-        }
-        if (hadController && !sessionStorage.getItem('__sw_nuked_v62')) {
-          try { sessionStorage.setItem('__sw_nuked_v62', '1'); } catch (_) {}
-          setTimeout(function () {
-            window.location.reload(true);
-          }, 120);
-        }
-      })();
-    </script>
-
-    <title>i4cp Member Portal &amp; Research Discovery: Ryan Schmidt</title>
-    <meta name="description" content="Case study: Research-led navigation and IA overhaul for i4cp's enterprise HR research portal. Shipped September 1, 2026; Ahri sessions increased 500% and daily activity doubled.">
+    <title>i4cp Member Portal &amp; AI Research Discovery — Ryan Schmidt</title>
+    <meta name="description" content="Case study: Research-led navigation and IA overhaul for i4cp's enterprise HR research portal. Shipped September 1, 2026; Ahri sessions increased 500% and Ahri daily active users doubled.">
     <meta name="author" content="Ryan Schmidt">
 
     <!-- SEO hygiene -->
@@ -55,18 +31,23 @@
       rel="stylesheet" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../styles.css?v=177">
+    <link rel="stylesheet" href="/css/tokens.css?v=178">
+    <link rel="stylesheet" href="/css/base.css?v=178">
+    <link rel="stylesheet" href="/css/layout.css?v=178">
+    <link rel="stylesheet" href="/css/components.css?v=178">
+    <link rel="stylesheet" href="/css/pages.css?v=178">
+    <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
-    <link rel="icon" href="../favicon.ico" sizes="32x32">
-    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="manifest" href="../site.webmanifest">
-    <link rel="llms" href="/assets/llms.txt" type="text/markdown">
-    <link rel="llms" href="/assets/llms-full.txt" type="text/markdown">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="text/markdown" title="LLM Portfolio Summary" href="/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Full Portfolio Knowledge Base" href="/llms-full.txt">
 
     <!-- Sitemap reference -->
-    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <script type="application/ld+json">
 {
@@ -109,47 +90,62 @@
       "publisher": {
         "@id": "https://ryanschmidt.design/#person"
       },
-      "logo": "https://ryanschmidt.design/assets/logo/logo.svg",
       "inLanguage": "en-US"
     },
     {
       "@type": "WebPage",
       "@id": "https://ryanschmidt.design/pages/member-portal-overhaul#webpage",
       "url": "https://ryanschmidt.design/pages/member-portal-overhaul",
-      "name": "i4cp Member Portal & Research Discovery: Ryan Schmidt",
+      "name": "i4cp Member Portal & AI Research Discovery — Ryan Schmidt",
       "isPartOf": {
         "@id": "https://ryanschmidt.design/#website"
       },
       "about": {
         "@id": "https://ryanschmidt.design/#person"
       },
-      "description": "Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and daily activity doubled.",
-      "primaryImageOfPage": "https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new.png?v=2",
+      "description": "Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and Ahri daily active users doubled.",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new-og.jpg?v=2",
+        "width": 1200,
+        "height": 630
+      },
       "breadcrumb": {
         "@id": "https://ryanschmidt.design/pages/member-portal-overhaul#breadcrumb"
       },
       "mainEntity": {
         "@id": "https://ryanschmidt.design/pages/member-portal-overhaul#work"
       },
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-12",
       "inLanguage": "en-US"
     },
     {
       "@type": "Article",
       "@id": "https://ryanschmidt.design/pages/member-portal-overhaul#work",
-      "name": "i4cp Member Portal & Research Discovery",
-      "description": "Reworked navigation and research discovery around member priorities. After launch, Ahri sessions increased 500% and daily activity doubled.",
+      "name": "i4cp Member Portal & AI Research Discovery",
+      "description": "Reworked navigation and research discovery around member priorities. After launch, Ahri sessions increased 500% and Ahri daily active users doubled.",
       "url": "https://ryanschmidt.design/pages/member-portal-overhaul",
       "author": {
         "@id": "https://ryanschmidt.design/#person"
       },
+      "publisher": {
+        "@id": "https://ryanschmidt.design/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ryanschmidt.design/pages/member-portal-overhaul#webpage"
+      },
       "keywords": "IA, Research, Member Experience, UX Strategy, Navigation, HR research, Enterprise",
-      "dateModified": "2026-12-02",
-      "headline": "i4cp Member Portal & Research Discovery",
+      "dateModified": "2026-12-12",
+      "headline": "i4cp Member Portal & AI Research Discovery",
       "datePublished": "2026-09-01",
       "articleSection": "Case Study",
       "inLanguage": "en-US",
-      "image": "https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new.png?v=2",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new-og.jpg?v=2",
+        "width": 1200,
+        "height": 630
+      },
       "about": [
         {
           "@type": "Thing",
@@ -182,13 +178,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Case Studies",
-          "item": "https://ryanschmidt.design/#work"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "i4cp Member Portal & Research Discovery",
+          "name": "i4cp Member Portal & AI Research Discovery",
           "item": "https://ryanschmidt.design/pages/member-portal-overhaul"
         }
       ]
@@ -221,8 +211,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Ryan Schmidt: Senior Product Designer">
-    <meta property="og:title" content="i4cp Member Portal &amp; Research Discovery: Ryan Schmidt">
-    <meta property="og:description" content="Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and daily activity doubled.">
+    <meta property="og:title" content="i4cp Member Portal &amp; AI Research Discovery — Ryan Schmidt">
+    <meta property="og:description" content="Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and Ahri daily active users doubled.">
     <meta property="og:url" content="https://ryanschmidt.design/pages/member-portal-overhaul">
     <meta property="og:image" content="https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new-og.jpg?v=2">
     <meta property="og:image:alt" content="i4cp member portal homepage redesign showing restructured navigation and refreshed UI">
@@ -233,8 +223,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="i4cp Member Portal &amp; Research Discovery: Ryan Schmidt">
-    <meta name="twitter:description" content="Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and daily activity doubled.">
+    <meta name="twitter:title" content="i4cp Member Portal &amp; AI Research Discovery — Ryan Schmidt">
+    <meta name="twitter:description" content="Case study: Reworked navigation and research discovery around member priorities. Shipped September 1, 2026; Ahri sessions increased 500% and Ahri daily active users doubled.">
     <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new-og.jpg?v=2">
     <meta name="twitter:image:alt" content="i4cp member portal homepage redesign">
     <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
@@ -262,16 +252,16 @@
     <!-- Conventional Top Navigation Landmark -->
     <header class="site-header">
       <div class="site-header__inner">
-        <a href="../index.html" class="site-header__brand" aria-label="Ryan Schmidt: Home">
-          <span class="site-header__name">Ryan Schmidt</span>
+        <a href="/" class="site-header__brand">
+          <span class="site-header__name">Ryan Schmidt</span><span class="sr-only"> (Home)</span>
           <span class="site-header__sep" aria-hidden="true">/</span>
           <span class="site-header__role">Senior Product Designer</span>
         </a>
 
         <nav class="site-header__nav" aria-label="Main navigation">
-          <a href="../index.html" class="site-header__link is-current" data-nav-underline><span>Work</span></a>
-          <a href="about.html" class="site-header__link" data-nav-underline><span>About</span></a>
-          <a href="../assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
+          <a href="/" class="site-header__link is-current" data-nav-underline><span>Work</span></a>
+          <a href="/pages/about" class="site-header__link" data-nav-underline><span>About</span></a>
+          <a href="/assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
             <span>Resume</span>
             <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
           </a>
@@ -294,11 +284,11 @@
       </div>
     </header>
 
-    <main id="main" class="site-main">
+    <main id="main" class="site-main" tabindex="-1">
       <div class="subpage-ambient-glow" aria-hidden="true"></div>
 
       <article class="case-study case-study--member-portal" aria-labelledby="title">
-        <header class="tldr" aria-label="Executive summary">
+        <header class="tldr">
           <h1 id="title">i4cp Member Portal &amp; <em class="serif-accent">AI Research Discovery</em></h1>
           <p class="lead">
             Enterprise members were leaning on account managers to find research trapped in an org-chart portal. Rather than dumping 40 links into a mega-menu or forcing 4-second AI waits, I built progressive disclosure navigation and streaming cited Ahri answers alongside keyword search, doubling Ahri daily active users.
@@ -315,7 +305,7 @@
 
             <div class="tldr-kpis">
               <p class="tldr-label label">Impact</p>
-              <ul class="kpis kpis--hero">
+              <ul class="kpis kpis--hero" role="list">
                 <li>
                   <strong class="metric status-label--done" data-animate>+500%</strong>
                   <span class="metric-label">Ahri sessions</span>
@@ -437,30 +427,42 @@
                 <div class="compare-panel ia-level-panel is-active" id="panel-ia-areas" data-compare-state="areas" role="tabpanel" aria-labelledby="crumb-areas" tabindex="0">
                   <div class="ia-tier-preview">
                     <span class="ia-tier-label" data-ia-label="areas">Level 1: Broadest Practice Domains</span>
-                    <ul class="ia-cards-grid" data-ia-list="areas">
-                      <li class="ia-card ia-card--active" data-ia-area="talent">
-                        <strong>Talent Lifecycle</strong>
-                        <span>Executive succession, retention, pipelines</span>
+                    <ul class="ia-cards-grid" data-ia-list="areas" role="list">
+                      <li class="ia-card-item">
+                        <button type="button" class="ia-card ia-card--active" data-ia-area="talent">
+                          <strong>Talent Lifecycle</strong>
+                          <span>Executive succession, retention, pipelines</span>
+                        </button>
                       </li>
-                      <li class="ia-card" data-ia-area="culture">
-                        <strong>Culture &amp; Employee Experience</strong>
-                        <span>Engagement, inclusion, culture change</span>
+                      <li class="ia-card-item">
+                        <button type="button" class="ia-card" data-ia-area="culture">
+                          <strong>Culture &amp; Employee Experience</strong>
+                          <span>Engagement, inclusion, culture change</span>
+                        </button>
                       </li>
-                      <li class="ia-card" data-ia-area="readiness">
-                        <strong>Workforce Readiness</strong>
-                        <span>Upskilling, AI adoption, future of work</span>
+                      <li class="ia-card-item">
+                        <button type="button" class="ia-card" data-ia-area="readiness">
+                          <strong>Workforce Readiness</strong>
+                          <span>Upskilling, AI adoption, future of work</span>
+                        </button>
                       </li>
-                      <li class="ia-card" data-ia-area="strategy">
-                        <strong>HR Strategy</strong>
-                        <span>Business alignment, executive advisory</span>
+                      <li class="ia-card-item">
+                        <button type="button" class="ia-card" data-ia-area="strategy">
+                          <strong>HR Strategy</strong>
+                          <span>Business alignment, executive advisory</span>
+                        </button>
                       </li>
-                      <li class="ia-card" data-ia-area="analytics">
-                        <strong>HR Analytics, Tech, &amp; AI</strong>
-                        <span>People data, tooling, AI integration</span>
+                      <li class="ia-card-item">
+                        <button type="button" class="ia-card" data-ia-area="analytics">
+                          <strong>HR Analytics, Tech, &amp; AI</strong>
+                          <span>People data, tooling, AI integration</span>
+                        </button>
                       </li>
-                      <li class="ia-card" data-ia-area="effectiveness">
-                        <strong>Organization Effectiveness</strong>
-                        <span>Structure, agility, performance models</span>
+                      <li class="ia-card-item">
+                        <button type="button" class="ia-card" data-ia-area="effectiveness">
+                          <strong>Organization Effectiveness</strong>
+                          <span>Structure, agility, performance models</span>
+                        </button>
                       </li>
                     </ul>
                   </div>
@@ -468,7 +470,7 @@
                 <div class="compare-panel ia-level-panel" id="panel-ia-priorities" data-compare-state="priorities" role="tabpanel" aria-labelledby="crumb-priorities" tabindex="0" hidden>
                   <div class="ia-tier-preview">
                     <span class="ia-tier-label" data-ia-label="priorities">Level 2: Strategic Business Priorities (under Talent Lifecycle)</span>
-                    <ul class="ia-cards-grid" data-ia-list="priorities">
+                    <ul class="ia-cards-grid" data-ia-list="priorities" role="list">
                       <li class="ia-card ia-card--active" data-ia-priority="0">
                         <strong>Executive Succession Planning</strong>
                         <span>Preparing bench strength for critical C-suite seats</span>
@@ -487,7 +489,7 @@
                 <div class="compare-panel ia-level-panel" id="panel-ia-topics" data-compare-state="topics" role="tabpanel" aria-labelledby="crumb-topics" tabindex="0" hidden>
                   <div class="ia-tier-preview">
                     <span class="ia-tier-label" data-ia-label="topics">Level 3: Specific Subject Clusters (under Executive Succession Planning)</span>
-                    <ul class="ia-cards-grid" data-ia-list="topics">
+                    <ul class="ia-cards-grid" data-ia-list="topics" role="list">
                       <li class="ia-card ia-card--active" data-ia-topic="0">
                         <strong>C-Suite Turnover Benchmarks</strong>
                         <span>Tenure data and unplanned departure trends</span>
@@ -506,7 +508,7 @@
                 <div class="compare-panel ia-level-panel" id="panel-ia-content" data-compare-state="content" role="tabpanel" aria-labelledby="crumb-content" tabindex="0" hidden>
                   <div class="ia-tier-preview">
                     <span class="ia-tier-label" data-ia-label="content">Level 4: Delivered Content Assets (under C-Suite Turnover Benchmarks)</span>
-                    <ul class="ia-cards-grid" data-ia-list="content">
+                    <ul class="ia-cards-grid" data-ia-list="content" role="list">
                       <li class="ia-card ia-card--deliverable">
                         <span class="deliv-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1.5px;margin-right:5px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Research Report</span>
                         <strong>2026 Executive Succession Benchmark</strong>
@@ -639,7 +641,7 @@
           <p>
             The redesigned portal launched on September 1, 2026. Daily active users doubled within the first month as members found benchmarks without needing account manager assistance.
           </p>
-          <div class="impact-callout" aria-label="Impact metrics">
+          <div class="impact-callout" role="region" aria-label="Impact metrics">
             <div class="impact-metric">
               <strong class="metric" data-animate>+500%</strong>
               <span class="metric-label">Ahri sessions</span>
@@ -679,7 +681,7 @@
         </section>
 
         <nav class="case-study-pagination" aria-label="Project navigation">
-          <a href="ai-coding-portfolio.html" class="case-study-next" aria-label="Next Case Study: Building My Portfolio in Code">
+          <a href="/pages/ai-coding-portfolio" class="case-study-next" aria-label="Next project: Building My Portfolio in Code">
             <div class="case-study-next__eyebrow">
               <span>Next Project</span>
             </div>
@@ -704,8 +706,8 @@
             <input type="search" id="ai-mini-input" name="q" class="subpage-omnibar-input ai-mini-input" placeholder="Ask about fit or paste a JD…" enterkeyhint="send" autocomplete="off" aria-label="Ask Ryan's portfolio AI a question" />
           </div>
           <div class="subpage-omnibar-actions">
-              <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open Command Palette" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
-                <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
+              <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open command palette (⌘K)" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
+                <kbd class="ai-mini-cmdk__kbd" aria-hidden="true">⌘K</kbd>
               </button>
               <button type="submit" id="ai-mini-send" class="home-omnibar-send" aria-label="Send prompt">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -718,15 +720,16 @@
       </div>
     </div>
 
-    <script src="../scripts/cli-mode.js?v=169" defer></script>
-    <script src="../scripts/scripts.js?v=173" defer></script>
-    <script src="../scripts/magnetic.js?v=92" defer></script>
-    <script src="../scripts/rs-chat-widget.js?v=172" defer></script>
+    <script src="/scripts/cli-mode.js?v=178" defer></script>
+    <script src="/scripts/scripts.js?v=178" defer></script>
+    <script src="/scripts/ia-explorer.js?v=178" defer></script>
+    <script src="/scripts/magnetic.js?v=92" defer></script>
+    <script src="/scripts/rs-chat-widget.js?v=178" defer></script>
     <!-- Utility Footer Landmark -->
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="site-footer-brand" href="../index.html">
-          <img src="../favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
+        <a class="site-footer-brand" href="/">
+          <img src="/favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
           Ryan Schmidt: Senior Product Designer
         </a>
         <div>

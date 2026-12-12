@@ -31,28 +31,23 @@ Disallow: /
 User-agent: DataForSeoBot
 Disallow: /
 
-User-agent: CCBot
-Disallow: /
-
 User-agent: Barkrowler
 Disallow: /
 
-# Allow mainstream search engines and recruiter/assistant tools
+# Allow mainstream search engines, open crawlers, and AI assistants
 User-agent: *
 Allow: /
 Allow: /scripts/
 Allow: /css/
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /portfolio-kb.json
 Allow: /assets/llms.txt
 Allow: /assets/llms-full.txt
+Allow: /assets/portfolio-kb.json
 
-# Exclude internal/backend files and error page
-Disallow: /_meta/
-Disallow: /.vscode/
+# Exclude internal API endpoints
 Disallow: /api/
-Disallow: /404
-Disallow: /404.html
 
 # Sitemap
 Sitemap: https://ryanschmidt.design/sitemap.xml

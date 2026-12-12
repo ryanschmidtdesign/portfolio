@@ -1,14 +1,14 @@
-# Ryan Schmidt: Senior SaaS Product Designer
+# Ryan Schmidt: Senior Product Designer
 
-> Ryan Schmidt is a Senior Product Designer (sole product designer at i4cp) focused on information architecture, member experience, and AI-augmented product UX. He turns messy research and legacy interfaces into systems that scale, with measurable outcomes like task success, component reuse, and adoption. Strengths sit at the seam of design and engineering: token-first design systems, prototyping in code, and AI tooling like Cursor and Claude. Based in Austin, TX.
+> Ryan Schmidt is a Senior Product Designer (sole product designer at i4cp; previously D-Tools) focused on information architecture, member experience, and AI-augmented product UX. He turns messy research and legacy interfaces into systems that scale, with measurable outcomes like task success, component reuse, and adoption. Strengths sit at the seam of design and engineering: token-first design systems, prototyping in code, and AI tooling like Cursor and Claude Code. Based in Austin, TX.
 
 ## Site map
 
 - https://ryanschmidt.design/ : Homepage
 - https://ryanschmidt.design/pages/about : About Ryan
 - https://ryanschmidt.design/pages/dashboard : Custom Dashboards & AI Reporting (case study)
-- https://ryanschmidt.design/pages/inventory : Inventory, Purchasing & Receiving (case study)
-- https://ryanschmidt.design/pages/member-portal-overhaul : i4cp Member Portal & Research Discovery (case study)
+- https://ryanschmidt.design/pages/inventory : Inventory & Purchase Orders (case study)
+- https://ryanschmidt.design/pages/member-portal-overhaul : i4cp Member Portal & AI Research Discovery (case study)
 - https://ryanschmidt.design/pages/ai-coding-portfolio : Building My Portfolio in Code (case study)
 - https://ryanschmidt.design/sitemap.xml : XML sitemap
 - https://ryanschmidt.design/robots.txt : Robots exclusion
@@ -17,6 +17,7 @@
 
 - Email: ryanschmidt1989@gmail.com
 - LinkedIn: https://www.linkedin.com/in/ryan-f-schmidt/
+- GitHub: https://github.com/ryanschmidtdesign
 - Resume: https://ryanschmidt.design/assets/ryan-schmidt-resume.pdf
 - AI assistant endpoint: https://ryanschmidt.design/api/chat (POST)
 
@@ -40,7 +41,7 @@ Key timeline:
 
 Makes the shift from designing interfaces to building them. Uses Cursor and Claude Code to take product from concept through to staging without an engineering handoff. This portfolio is entirely hand-coded: no templates, no CMS, no static site generator.
 
-Built a custom AI chat assistant powered by Gemini + in-memory chunked knowledge retrieval (~35 curated chunks) that answers questions about Ryan's work, case studies, and role fit.
+Built a custom AI chat assistant powered by Gemini + in-memory chunked knowledge retrieval (66 curated chunks) that answers questions about Ryan's work, case studies, and role fit.
 
 ### Mentorship
 
@@ -56,117 +57,116 @@ Targets Senior, Lead, or Staff Product Designer and UX Engineer roles; also open
 
 ## Case studies
 
-### AI-Powered Dashboards
+### Custom Dashboards & AI Reporting
 
 https://ryanschmidt.design/pages/dashboard
 
 **Problem:** Users ignored default dashboards. Teams needed customizable views tailored to their specific business needs.
 
-**Role:** Senior Product Designer (lead designer on project alongside PM and delivery triad, 5 months). Owned problem definition, research, design, scope, and delivery alongside 4 engineers.
+**Role:** Senior Product Designer (lead designer on project, working with 1 PM and 4 developers, 5 months). Owned discovery research, information architecture, the 12-column widget grid, and role permissions alongside 4 full-stack engineers.
 
 **Research:** 10 user interviews (6 power users, 4 stakeholders). Key insight: users needed to see data first before they could explore or ask questions.
 
-**Key decision:** Pushed for a hybrid approach (dashboards as foundation, AI layered on top for summarization) instead of the CTO's preferred AI-first direction. Research earned the right to push back.
+**Key decision:** Pushed for a hybrid approach (role-based 12-column widget grids as foundation, one-click AI executive summaries layered on top) instead of leadership's preferred chat-only direction. Research earned the right to push back.
 
-**Design approach:** Role-based templates with fast customization. AI limited to verifiable metrics visible on screen.
+**Design approach:** Role-based templates with fast customization, RBAC-aware grid reflow that omits restricted financial widgets cleanly, and AI summaries scoped strictly to active widget JSON.
 
-**Validation:** End-to-end Figma prototype tested with 5 target users. 4/5 said templates matched their workflow. All users customized without guidance.
+**Validation:** End-to-end Figma prototype tested with 5 target users. 4/5 said templates matched their workflow. All 5 customized and saved a new dashboard without prompting.
 
 **Impact:**
 - Multi-dashboard adoption: 71%
 - Sustained dashboard views: +64%
 
-**Lessons:** Research is how you earn the right to push back. Users don't know what they don't know: they need data visible before they can ask good questions.
+**Lessons:** Under morning time pressure, deterministic visual scanning beats open-ended prompting. AI earns trust when it steps in later to summarize verified numbers for stakeholder reviews.
 
-### Inventory, Purchasing & Receiving
+### Inventory & Purchase Orders
 
 https://ryanschmidt.design/pages/inventory
 
-**Problem:** Integrators spent hours reconciling stock counts across spreadsheets. Equipment went missing because nobody trusted the numbers. Enterprise prospects expected integrated inventory before signing.
+**Problem:** Integrators spent 2–3 hours daily reconciling stock counts across spreadsheets (with 15–20% count errors). Five large enterprise prospects were frozen until D-Tools Cloud shipped post-PO staging visibility.
 
-**Role:** Product Designer (lead designer in a squad of 3)
+**Role:** Product Designer (lead designer in a squad of 3 with PM and lead engineer)
 
-**Research:** 6 user interviews + workflow mapping sessions. One power user maintained a 14-tab spreadsheet with 15-20% error rates. Two distinct user segments: small teams needing quick quantity confidence, larger teams needing asset-level traceability.
+**Research:** 6 operations lead interviews + workflow mapping sessions. Two distinct user segments: small residential teams needing fast bulk check-ins, and larger commercial teams needing asset-level serial traceability.
 
-**Key decision:** Connected purchasing, receiving, and stock tracking in one workflow. Receiving updated the inventory database immediately for the active user and polled in the background for other open client views in the MVP.
+**Key decision:** Connected purchasing, receiving, and stock tracking in one 0-to-1 workflow. Receiving updated the inventory database immediately for the active user and polled in the background for other open client views in the MVP, paired with a conflict dialog and dual-track bulk/serialized receiving.
 
-**Design responses:** Receiving defines truth (inventory updates at PO receipt). Unified data model removes duplication. Low-stock alerts surface risk as an independent threshold warning.
+**Design responses:** Three sequential lifecycle states (On Order, Available, Allocated) plus an independent Threshold Warning for low stock. Unified data model removes duplication while supporting partial shipments and backorders.
 
-**Validation:** 3 rounds of prototype tests. Quantity-first by default, asset-level when needed.
+**Validation:** 3 rounds of prototype tests. Cut median dock receiving time from over 4 minutes to 28 seconds.
 
 **Impact:**
-- Contributed to an 8% increase in recurring revenue and 8% year-over-year adoption growth
-- 28-second median receiving time for dock clerks
+- Contributed to +8% platform ARR and +8% year-over-year adoption growth
+- Unblocked 5 stalled enterprise pilot deals
+- 28-second median dock check-in (down from 4+ minutes)
 - 10 to 15 hours saved weekly per operations lead
 - MVP shipped: December 2024
 
 **Lessons:** Operational products earn trust through state clarity. Users don't just need to know how many: they need to understand why the number is trustworthy.
 
-### i4cp Member Portal & Research Discovery
+### i4cp Member Portal & AI Research Discovery
 
 https://ryanschmidt.design/pages/member-portal-overhaul
 
 **Status:** Shipped, live in production September 1, 2026.
 
-**Problem:** Members couldn't find what they came for. The portal's navigation didn't reflect how content was actually structured. A well-validated content taxonomy existed but wasn't visible in the UI.
+**Problem:** Enterprise members couldn't find what they came for. The legacy portal mirrored internal org-chart committees rather than member tasks, and Ahri lived as a separate tool buried in the nav.
 
-**Role:** CX/UX Designer (Sole Product Designer across Product & Engineering). Owning IA, design system tokens, acceptance criteria, and staging QA.
+**Role:** CX/UX Designer (Sole Product Designer partnering with VP of Product and 4 developers). Owned UX and UI specs from kickoff to release and built working browser prototypes to speed up delivery.
 
-**Research:** Validated the existing 4-tier taxonomy through moderated usability testing with 5 enterprise HR executives, finding flat navigation overwhelmed users while progressive disclosure kept entry calm.
+**Research:** Validated the existing 4-tier taxonomy through moderated usability testing with 5 enterprise HR executives, finding a flat 40+ link mega-menu overwhelmed users while progressive disclosure kept entry calm.
 
 **Content hierarchy (4 levels):**
-1. Areas of Focus: broad practice domains (leadership, talent, culture)
-2. Priorities: strategic questions within each area
+1. Areas of Focus: 6 broad practice domains (Talent Lifecycle, Culture & Employee Experience, Workforce Readiness, HR Strategy, HR Analytics, Tech, & AI, Organization Effectiveness)
+2. Priorities: strategic business challenges within each area
 3. Topics: specific subject clusters within each priority
-4. Individual content: articles, videos, webinars, benchmarks
+4. Individual content assets: research reports, interactive tools, and member roundtables
 
-**Key decision:** Progressive disclosure over flat navigation. Areas of Focus orient at the top level; deeper levels reveal progressively as members narrow intent. Every search starts in Ahri's AI experience, with an explicit "See all results" action to browse traditional results.
+**Key decision:** Progressive disclosure over flat navigation, paired with unified search where Ahri streams cited takeaways immediately while keyword results load quietly in the background.
 
-**Constraints:** Parallel rebrand (third-party consultant evolving visual identity simultaneously). Abstracted UI into strict design tokens to insulate core development from identity shifts.
-
-**Outcomes:** +500% Ahri sessions and doubled daily activity following launch.
+**Outcomes:** +500% Ahri sessions and 2x Ahri daily active users following launch, saving members 10 to 15 minutes per search.
 
 ### Building My Portfolio in Code
 
 https://ryanschmidt.design/pages/ai-coding-portfolio
 
-**Problem:** Design leaders who can execute make better decisions earlier. Needed a portfolio that proved ability to build, not just design.
+**Problem:** Design leaders who can execute make better decisions earlier. Needed a portfolio that proved ability to build, not just design, without AI boilerplate or invented assistant claims.
 
-**Role:** End-to-end: UX, UI, front-end architecture, AI-assisted engineering.
+**Role:** Sole Designer & Builder: visual design, semantic HTML, modular CSS tokens, vanilla JS, and serverless Gemini RAG assistant on Vercel.
 
-**Stack:** HTML, CSS, JavaScript. Tools: Cursor, Vercel, GitHub.
+**Stack:** HTML, CSS, JavaScript. Tools: Cursor, Claude Code, Vercel, GitHub.
 
-**Approach:** Built directly in HTML, CSS, and JavaScript with AI coding tools. Working in the browser allowed testing responsive layouts and keyboard interactions under real rendering conditions.
+**Approach:** Built directly in HTML, CSS, and JavaScript with AI coding tools constrained by explicit rules and design tokens. Working in the browser allowed testing responsive layouts and keyboard interactions under real rendering conditions.
 
-**System architecture:** Prompts → Patterns → Components → Features. Structured prompts connected to real product features.
+**System architecture:** Prompts -> Patterns -> Components -> Features. Structured prompts connected to real product features across 6 modular CSS layers.
 
-**Assistant architecture:** Shifted from monolithic JSON injection to in-memory chunked retrieval and Gemini generation, with 74 Vitest tests verifying guardrails, metric precision, and refusal prompts.
+**Assistant architecture:** Shifted from monolithic 40KB JSON injection to in-memory chunked retrieval (66 chunks) and Gemini generation, with 74 Vitest guardrail tests checking role boundaries, metric precision, and refusal prompts (83 total tests across the repo).
 
-**Key decisions:** Strict coding rules and design tokens established before writing code. In-memory chunked retrieval replaced passing a monolithic JSON payload on every call.
+**Key decisions:** Strict coding rules and design tokens established before writing code; cut extra dark and Windows 95 visual themes to keep focus on the work.
 
-**Impact:** Fully custom site: no templates, no CMS, no static site generator. Reusable page patterns and an assistant connected to project notes.
+**Impact:** <300ms page load with zero framework runtime, reusable page patterns, and an assistant grounded strictly in project notes.
 
-**Lessons:** AI amplifies structure. Speed needs discipline. Iteration is the real advantage.
+**Lessons:** AI amplifies structure. Scope discipline and human judgment in real browsers are what make fast iteration shippable.
 
 ## Design system
 
-Custom CSS custom properties defining:
-- **Spacing:** 8px base grid with 1.5x geometric macro scale (var(--space-1) through var(--space-9))
-- **Typography:** IBM Plex Sans (system UI/display), Newsreader (editorial serif accent), IBM Plex Mono (telemetry & data) with 1.250 Major Third type scale
-- **Line heights:** 1.15 (display) through 1.68 (prose)
-- **Radii:** 2px, 4px (inputs/buttons), 8px, 12px, 999px pill
-- **Motion:** cubic-bezier(0.16, 1, 0.3, 1) easing, 120ms/180ms durations
-- **Colors:** Sandstone Day Canvas (#F2EBE3, #EDE5DC), Obsidian Glass Hotel darks (#050608 to #141110), Terracotta accent (#C85A32 / #8C3B1E), Emerald (#166534), Amber (#92400E)
-- **Shadows:** 3 tiers with 1px border simulation
+Custom CSS custom properties in `css/tokens.css` defining:
+- **Spacing:** 4px (`--space-1`) and 8px (`--space-2`) micro steps with 1.5x geometric macro scale (`var(--space-1)` through `var(--space-8)`, up to 81px)
+- **Typography:** IBM Plex Sans (system UI/display), Newsreader (italic editorial serif accent), IBM Plex Mono (telemetry & data) with 1.250 Major Third type scale (17px base)
+- **Line heights:** 1.05 (display) and 1.15 (tight) through 1.75 (loose prose)
+- **Radii:** 2px (`--radius-xs`), 3px (`--radius-sm`), 4px (`--radius-md`/`--radius-lg`), 999px (`--radius-pill`)
+- **Motion:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`), `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out-strong`), `cubic-bezier(0.32, 0.72, 0, 1)` (`--ease-drawer`), `linear()` subtle spring; durations `100ms`, `150ms`, `200ms`, `280ms`, `420ms`, `560ms`
+- **Colors:** Sandstone Day Canvas (`#F2EBE3`, `#EAE0D5`), Elevated Mineral Surfaces (`#FAF7F2`, `#FCFBF9`), Obsidian Glass (`#141210`), Ember Terracotta accent (`#C85A32`, AA text `#8C3B1E`, AA button fill `#AC4925`), Emerald (`#166534`), Red (`#991B1B`)
+- **Shadows:** Layered warm sandstone shadows + 1px border hairlines
 - **Semantic surfaces:** sandstone canvas, obsidian glass, elevated panels, code surface
-- **Accessibility:** Visible focus rings, WCAG AAA text contrast (7.2:1 to 8.8:1), reduced motion support, skip-to-content link
+- **Accessibility:** Visible focus rings, WCAG AA text contrast tokens (`--accent-text` 6.44:1, `--accent-btn-fill` 5.62:1), reduced motion support, skip-to-content link
 
 ## AI assistant
 
 An AI chat widget powered by Gemini 2.5 Flash is available on every page. It answers questions about Ryan's background, case studies, working style, and role fit using:
-- In-memory chunked retrieval over curated knowledge base entries
+- In-memory chunked retrieval over curated knowledge base entries (66 chunks)
 - An anti-hallucination policy preventing invented metrics or outcomes
-- Structured fit-matching via intent-based routing (28 intents)
+- Structured fit-matching via intent-based routing
 - A deterministic fallback for common questions when the LLM is unavailable
 
 Endpoint: POST /api/chat

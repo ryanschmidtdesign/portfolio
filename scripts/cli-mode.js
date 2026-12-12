@@ -494,9 +494,10 @@
                             autocomplete="off"
                             spellcheck="false"
                         />
-                        <button type="button" class="rs-cmd-esc" id="rsCmdEscBtn" aria-label="Close command palette" title="Close (Esc)">Esc</button>
+                        <button type="button" class="rs-cmd-esc" id="rsCmdEscBtn" aria-label="Esc, close command palette" title="Close (Esc)">Esc</button>
                     </div>
 
+                    <div class="sr-only" id="rsCmdStatus" aria-live="polite" aria-atomic="true"></div>
                     <div class="rs-cmd-results-wrap" id="rsCmdResultsWrap">
                         <div class="rs-cmd-results" id="rsCmdResults" role="listbox" aria-label="Commands"></div>
                     </div>
@@ -510,6 +511,7 @@
             document.body.appendChild(this.overlay);
 
             this.modalEl = this.overlay.querySelector('#rsCmdModal');
+            this.statusEl = this.overlay.querySelector('#rsCmdStatus');
             this.inputEl = this.overlay.querySelector('#rsCmdInput');
             this.resultsWrapEl = this.overlay.querySelector('#rsCmdResultsWrap');
             this.resultsEl = this.overlay.querySelector('#rsCmdResults');
@@ -519,39 +521,38 @@
 
         getCommands() {
             const path = window.location.pathname || '/';
-            const inPagesDir = path.includes('/pages/');
-            const prefix = inPagesDir ? '' : 'pages/';
-            const homeHref = inPagesDir ? '../index.html' : 'index.html';
-            const resumePath = inPagesDir ? '../assets/ryan-schmidt-resume.pdf' : 'assets/ryan-schmidt-resume.pdf';
+            const homeHref = '/';
+            const resumePath = '/assets/ryan-schmidt-resume.pdf';
+            const scrollBehavior = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
             return [
                 // Case Studies
                 {
                     id: 'nav-dashboard',
                     group: 'Case Studies',
-                    title: 'Custom Dashboards & AI Summaries',
+                    title: 'Custom Dashboards & AI Reporting',
                     sub: 'Role-based executive analytics and deterministic AI reporting',
                     meta: 'D-Tools · 71% adoption',
-                    keywords: 'dashboard bi analytics d-tools cloud opportunity signals custom dashboards ai summaries kpi pipeline b2b data visualization metrics revenue 71% sustained views 64%',
-                    action: () => { window.location.href = `${prefix}dashboard.html`; }
+                    keywords: 'dashboard bi analytics d-tools cloud opportunity signals custom dashboards ai reporting kpi pipeline b2b data visualization metrics revenue 71% sustained views 64%',
+                    action: () => { window.location.href = '/pages/dashboard'; }
                 },
                 {
                     id: 'nav-member-portal',
                     group: 'Case Studies',
-                    title: 'i4cp Member Portal & Research Discovery',
+                    title: 'i4cp Member Portal & AI Research Discovery',
                     sub: 'Enterprise research IA and conversational AI search',
                     meta: 'i4cp · +500% sessions',
-                    keywords: 'i4cp member portal ai search synthesis rag overhaul enterprise research membership 500% sessions daily activity',
-                    action: () => { window.location.href = `${prefix}member-portal-overhaul.html`; }
+                    keywords: 'i4cp member portal ai search synthesis rag overhaul enterprise research membership 500% sessions ahri daily active users',
+                    action: () => { window.location.href = '/pages/member-portal-overhaul'; }
                 },
                 {
                     id: 'nav-inventory',
                     group: 'Case Studies',
-                    title: 'Inventory, Purchasing & Receiving',
+                    title: 'Inventory & Purchase Orders',
                     sub: 'Desktop-first supply chain ledger and warehouse receiving',
                     meta: 'D-Tools · +8% ARR',
-                    keywords: 'inventory purchasing po receiving ledger stepper d-tools supply chain warehouse enterprise 8% mrr recurring revenue',
-                    action: () => { window.location.href = `${prefix}inventory.html`; }
+                    keywords: 'inventory purchasing purchase orders po receiving ledger stepper d-tools supply chain warehouse enterprise 8% arr recurring revenue',
+                    action: () => { window.location.href = '/pages/inventory'; }
                 },
                 {
                     id: 'nav-ai-portfolio',
@@ -560,7 +561,7 @@
                     sub: 'Zero-build HTML/CSS/JS · In-memory RAG · Design tokens',
                     meta: 'This site',
                     keywords: 'portfolio architecture zero-build rag grounding coding tokens design systems vanilla web components cursor',
-                    action: () => { window.location.href = `${prefix}ai-coding-portfolio.html`; }
+                    action: () => { window.location.href = '/pages/ai-coding-portfolio'; }
                 },
 
                 // Pages & Navigation
@@ -575,7 +576,7 @@
                         this.close();
                         const target = document.getElementById('work');
                         if (target) {
-                            target.scrollIntoView({ behavior: 'smooth' });
+                            target.scrollIntoView({ behavior: scrollBehavior });
                         } else {
                             window.location.href = `${homeHref}#work`;
                         }
@@ -587,8 +588,8 @@
                     title: 'About Ryan Schmidt',
                     sub: 'Background, seniority, and personal craft',
                     meta: 'Page',
-                    keywords: 'about bio leadership experience career history philosophy background ryan schmidt mentor designlab 6+ years',
-                    action: () => { window.location.href = `${prefix}about.html`; }
+                    keywords: 'about bio leadership experience career history philosophy background ryan schmidt mentor designlab nearly 6 years',
+                    action: () => { window.location.href = '/pages/about'; }
                 },
                 {
                     id: 'nav-home',
@@ -600,8 +601,8 @@
                     action: () => {
                         this.close();
                         const top = document.getElementById('top') || document.body;
-                        if (path.endsWith('index.html') || path === '/' || path.endsWith('/')) {
-                            top.scrollIntoView({ behavior: 'smooth' });
+                        if (path === '/' || path === '/index' || path === '/index.html') {
+                            top.scrollIntoView({ behavior: scrollBehavior });
                         } else {
                             window.location.href = homeHref;
                         }
@@ -702,7 +703,10 @@
                 if (!focusables.length) return;
                 const first = focusables[0];
                 const last = focusables[focusables.length - 1];
-                if (e.shiftKey && document.activeElement === first) {
+                if (!focusables.includes(document.activeElement)) {
+                    e.preventDefault();
+                    (e.shiftKey ? last : first).focus();
+                } else if (e.shiftKey && document.activeElement === first) {
                     e.preventDefault();
                     last.focus();
                 } else if (!e.shiftKey && document.activeElement === last) {
@@ -861,6 +865,11 @@
             }
 
             this.setActiveIndex(0, true);
+            if (this.statusEl) {
+                this.statusEl.textContent = raw
+                    ? `${this.filteredItems.length} result${this.filteredItems.length === 1 ? '' : 's'} for ${raw}`
+                    : `${this.filteredItems.length} commands available`;
+            }
             requestAnimationFrame(() => this.updateScrollCue());
         }
 
@@ -969,7 +978,13 @@
 
         open(initialQuery = '', source = 'programmatic') {
             const wasOpen = this.isOpen;
-            this.lastFocusedEl = document.activeElement;
+            if (!wasOpen) {
+                this.lastFocusedEl = document.activeElement;
+                this._inertSiblings = Array.from(document.body.children).filter(
+                    (el) => el !== this.overlay && !el.inert
+                );
+                this._inertSiblings.forEach((el) => { el.inert = true; });
+            }
             this.isOpen = true;
             document.body.classList.add('rs-cmdk-open');
             this.overlay.classList.add('is-open');
@@ -1003,6 +1018,9 @@
             document.body.classList.remove('rs-cmdk-open');
             this.overlay.classList.remove('is-open');
             this.inputEl.setAttribute('aria-expanded', 'false');
+            if (this.statusEl) this.statusEl.textContent = '';
+            (this._inertSiblings || []).forEach((el) => { el.inert = false; });
+            this._inertSiblings = [];
             this.inputEl.blur();
             if (this.lastFocusedEl && typeof this.lastFocusedEl.focus === 'function') {
                 this.lastFocusedEl.focus();

@@ -124,21 +124,7 @@
     });
   }
 
-  // H6: Subtle Lamp-Cone Ambient Dust Motes (14 particles, DPR-scaled, dt-based laminar wake, paused off-screen)
-  let dustRafId = null;
-  let dustCanvas = null;
-  let dustCtx = null;
-  let lastDustAt = 0;
-  const dustParticles = Array.from({ length: 14 }, (_, i) => ({
-    x: 0.56 + ((i * 0.031) % 0.22),
-    y: 0.45 + ((i * 0.073) % 0.28),
-    r: 0.95 + (i % 3) * 0.45,
-    vx: (i % 2 === 0 ? 1 : -1) * (0.0022 + (i % 4) * 0.0008),
-    vy: 0.0026 + (i % 3) * 0.0011,
-    vxWake: 0,
-    vyWake: 0,
-    phase: i * 1.17
-  }));
+  // H6: Removed dead perpetual dust-mote canvas variables & loop
 
   if (deskSceneEl) {
     // Subtle time-of-day ambient warmth (morning / afternoon / evening)
@@ -149,12 +135,6 @@
         ? 'afternoon'
         : 'evening';
     deskSceneEl.setAttribute('data-time-of-day', timeOfDay);
-
-    dustCanvas = document.createElement('canvas');
-    dustCanvas.className = 'desk-dust-canvas';
-    dustCanvas.setAttribute('aria-hidden', 'true');
-    deskSceneEl.appendChild(dustCanvas);
-    dustCtx = dustCanvas.getContext('2d');
   }
 
   // Ambient monitor shimmer when visitor copies email (skip on keyboard-triggered ⌘K to avoid forced reflow)
@@ -171,12 +151,6 @@
   }
 
   document.addEventListener('rs:email-copied', pulseMonitorAmbient);
-
-  // Disabled perpetual 60-120fps dust-mote & inherited-var parallax rAF loop to prevent forced style/layout thrash every frame.
-  function renderDustFrame() {
-    dustRafId = null;
-    lastDustAt = 0;
-  }
 
   function syncConnectorHighlight() {
     connectorItems.forEach(({ line, pulse, dot }, idx) => {
@@ -199,89 +173,95 @@
 
     ensureConnectors();
 
-    // Prevent wrapped card tag lines from ever starting with a leading middot separator
-    document.querySelectorAll('.home-project-card__tags').forEach((list) => {
-      const items = Array.from(list.querySelectorAll('li'));
+    // Phase 1: Batch initial reset writes before any geometry reads
+    const tagLists = Array.from(document.querySelectorAll('.home-project-card__tags')).map((list) => ({
+      items: Array.from(list.querySelectorAll('li'))
+    }));
+    tagLists.forEach(({ items }) => {
       items.forEach((li) => li.classList.remove('is-wrapped'));
-      items.forEach((li, i) => {
-        if (i === 0) return;
-        const prevRect = items[i - 1].getBoundingClientRect();
-        const currRect = li.getBoundingClientRect();
-        if (currRect.top > prevRect.top + 2) {
-          li.classList.add('is-wrapped');
-        }
-      });
     });
 
+    const anyCardActive = activeCardIndex !== null || cards.some((c) => c.matches(':hover') || c.matches(':focus-within'));
+    if (workGridEl && !anyCardActive) {
+      workGridEl.style.removeProperty('--work-grid-rest-h');
+    }
+
+    // Phase 2: Batch reads for tag wrapping and grid rest height
+    const wrappedToApply = [];
+    tagLists.forEach(({ items }) => {
+      const tops = items.map((li) => li.getBoundingClientRect().top);
+      for (let i = 1; i < items.length; i++) {
+        if (tops[i] > tops[i - 1] + 2) {
+          wrappedToApply.push(items[i]);
+        }
+      }
+    });
+    const maxRestH = (workGridEl && !anyCardActive)
+      ? Math.max(...cards.map((c) => c.offsetHeight || 120))
+      : 0;
+
+    // Phase 3: Batch writes for wrapped tag state & grid rest height
+    wrappedToApply.forEach((li) => li.classList.add('is-wrapped'));
+    if (workGridEl && !anyCardActive && maxRestH > 0) {
+      workGridEl.style.setProperty('--work-grid-rest-h', `${maxRestH}px`);
+    }
+
+    // Phase 4: Batch all remaining DOM geometry & computed style reads before writing CSS vars / SVG paths
     const monRect = monitorScreenEl.getBoundingClientRect();
+    const updatedGridRect = workGridEl ? workGridEl.getBoundingClientRect() : null;
+    const svgRect = connectorsSvgEl ? connectorsSvgEl.getBoundingClientRect() : null;
     const monViewportCenterX = monRect.left + monRect.width * 0.5;
     const monViewportCenterY = monRect.top + monRect.height * 0.5;
-    const gridRect = workGridEl ? workGridEl.getBoundingClientRect() : null;
-    const svgRect = connectorsSvgEl ? connectorsSvgEl.getBoundingClientRect() : null;
 
+    const cardLayouts = cards.map((card) => {
+      const ow = card.offsetWidth;
+      if (updatedGridRect && ow > 0) {
+        const comp = window.getComputedStyle(card);
+        const arcY = parseFloat(comp.getPropertyValue('--card-arc-y')) || 0;
+        const oh = card.offsetHeight;
+        const ol = card.offsetLeft;
+        const summaryEl = card.querySelector('.home-project-card__summary');
+        let summaryExtraH = 0;
+        if ((card.matches(':hover') || card.matches(':focus-within')) && summaryEl && summaryEl.offsetHeight > 0) {
+          const sumComp = window.getComputedStyle(summaryEl);
+          summaryExtraH = summaryEl.offsetHeight + (parseFloat(sumComp.marginTop) || 0);
+        }
+        const restH = Math.max(120, oh - summaryExtraH);
+        const restLeft = updatedGridRect.left + ol;
+        const alignedBottom = updatedGridRect.top + updatedGridRect.height + arcY;
+        const restTop = alignedBottom - restH;
+        return {
+          restCenterX: restLeft + ow * 0.5,
+          restCenterY: restTop + restH * 0.5,
+          restBottomY: alignedBottom - 1
+        };
+      }
+      const rect = card.getBoundingClientRect();
+      return {
+        restCenterX: rect.left + rect.width * 0.5,
+        restCenterY: rect.top + rect.height * 0.5,
+        restBottomY: rect.bottom - 4
+      };
+    });
+
+    // Phase 5: Batch all style & SVG attribute writes
     if (connectorsSvgEl && svgRect && svgRect.width > 0 && svgRect.height > 0) {
       connectorsSvgEl.setAttribute('viewBox', `0 0 ${svgRect.width.toFixed(1)} ${svgRect.height.toFixed(1)}`);
     }
 
-    const anyCardActive = activeCardIndex !== null || cards.some((c) => c.matches(':hover') || c.matches(':focus-within'));
-    if (gridRect && workGridEl && !anyCardActive) {
-      workGridEl.style.removeProperty('--work-grid-rest-h');
-      const maxRestH = Math.max(
-        ...cards.map((c) => c.offsetHeight || 120)
-      );
-      if (maxRestH > 0) {
-        workGridEl.style.setProperty('--work-grid-rest-h', `${maxRestH}px`);
-      }
-    }
-
-    const updatedGridRect = workGridEl ? workGridEl.getBoundingClientRect() : gridRect;
-    const monRectUpdated = monitorScreenEl.getBoundingClientRect();
-
+    const linesToMeasure = [];
     cards.forEach((card, idx) => {
-      let restCenterX;
-      let restCenterY;
-      let restBottomY;
-
-      if (updatedGridRect && card.offsetWidth > 0) {
-        const comp = window.getComputedStyle(card);
-        const arcY = parseFloat(comp.getPropertyValue('--card-arc-y')) || 0;
-        const summaryEl = card.querySelector('.home-project-card__summary');
-        let summaryExtraH = 0;
-        if (card.matches(':hover') || card.matches(':focus-within')) {
-          if (summaryEl && summaryEl.offsetHeight > 0) {
-            const sumComp = window.getComputedStyle(summaryEl);
-            summaryExtraH = summaryEl.offsetHeight + (parseFloat(sumComp.marginTop) || 0);
-          }
-        }
-        const restW = card.offsetWidth;
-        const restH = Math.max(120, card.offsetHeight - summaryExtraH);
-        const restLeft = updatedGridRect.left + card.offsetLeft;
-        const alignedBottom = updatedGridRect.top + updatedGridRect.height + arcY;
-        const restTop = alignedBottom - restH;
-
-        restCenterX = restLeft + restW * 0.5;
-        restCenterY = restTop + restH * 0.5;
-        // Connect cleanly to the pinned bottom-center border edge (hovered card grows upward, bottom stays aligned)
-        restBottomY = alignedBottom - 1;
-      } else {
-        const rect = card.getBoundingClientRect();
-        restCenterX = rect.left + rect.width * 0.5;
-        restCenterY = rect.top + rect.height * 0.5;
-        restBottomY = rect.bottom - 4;
-      }
-
+      const { restCenterX, restCenterY, restBottomY } = cardLayouts[idx];
       const dx = Math.round(monViewportCenterX - restCenterX);
       const dy = Math.round(monViewportCenterY - restCenterY);
       card.style.setProperty('--from-mon-x', `${dx}px`);
       card.style.setProperty('--from-mon-y', `${dy}px`);
 
-      // Compute single smooth upward curve from visible monitor screen point to card bottom-center
-      // For outer right Card 3 (idx === 3), rise steeply first to stay completely clear of the lamp shade
       const item = connectorItems[idx];
-      if (item && svgRect && monRectUpdated.width > 0) {
+      if (item && svgRect && monRect.width > 0) {
         const anchorPct = MONITOR_ANCHOR_PCTS[idx] ?? 0.5;
-        const startX = monRectUpdated.left + monRectUpdated.width * anchorPct - svgRect.left;
-        const startY = monRectUpdated.top + monRectUpdated.height * 0.24 - svgRect.top;
+        const startX = monRect.left + monRect.width * anchorPct - svgRect.left;
+        const startY = monRect.top + monRect.height * 0.24 - svgRect.top;
         const endX = restCenterX - svgRect.left;
         const endY = restBottomY - svgRect.top;
         const vSpan = Math.max(40, startY - endY);
@@ -293,16 +273,26 @@
         const cp2Y = idx === 3 ? endY + vSpan * 0.26 : endY + vSpan * 0.42;
 
         const dAttr = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1X.toFixed(1)} ${cp1Y.toFixed(1)}, ${cp2X.toFixed(1)} ${cp2Y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
-        item.line.setAttribute('d', dAttr);
-        if (item.pulse) item.pulse.setAttribute('d', dAttr);
+        if (item.lastD !== dAttr) {
+          item.lastD = dAttr;
+          item.line.setAttribute('d', dAttr);
+          if (item.pulse) item.pulse.setAttribute('d', dAttr);
+          linesToMeasure.push(item);
+        }
         item.dot.setAttribute('cx', startX.toFixed(1));
         item.dot.setAttribute('cy', startY.toFixed(1));
-
-        const pathLen = Math.ceil(item.line.getTotalLength() || 360);
-        item.line.style.setProperty('--path-len', `${pathLen}px`);
-        if (item.pulse) item.pulse.style.setProperty('--path-len', `${pathLen}px`);
       }
     });
+
+    // Phase 6: Measure path lengths once for changed SVG paths, then apply CSS vars
+    if (linesToMeasure.length) {
+      const lengths = linesToMeasure.map((item) => Math.ceil(item.line.getTotalLength() || 360));
+      linesToMeasure.forEach((item, i) => {
+        const lenPx = `${lengths[i]}px`;
+        item.line.style.setProperty('--path-len', lenPx);
+        if (item.pulse) item.pulse.style.setProperty('--path-len', lenPx);
+      });
+    }
   }
 
   // =========================================================================
@@ -546,11 +536,6 @@
         clearTimeout(monitorTimeoutId);
         monitorTimeoutId = null;
       }
-      if (dustRafId) {
-        cancelAnimationFrame(dustRafId);
-        dustRafId = null;
-        lastDustAt = 0;
-      }
       if (deskSceneEl && prefersReducedMotion) {
         deskSceneEl.style.setProperty('--scene-px', '0px');
         deskSceneEl.style.setProperty('--scene-py', '0px');
@@ -559,9 +544,6 @@
       }
     } else {
       scheduleNextMonitorStep();
-      if (!dustRafId && dustCanvas && window.innerWidth >= 1024) {
-        dustRafId = requestAnimationFrame(renderDustFrame);
-      }
     }
 
     if (scene3DController) {
@@ -629,55 +611,74 @@
       return;
     }
 
-    import('./desk-scene.js?v=169')
-      .then((mod) => {
-        if (mod && typeof mod.initDeskScene3D === 'function') {
-          scene3DController = mod.initDeskScene3D({
-            onMonitorSync: updateCardOrigins,
-            onFallback: activatePoseFallback
-          });
-          syncPauseState();
-          if (scene3DController && activeCardIndex !== null) {
-            scene3DController.setCardTarget(activeCardIndex);
-          }
-          const resyncSceneAndCards = () => {
-            updateCardOrigins();
-            if (scene3DController && typeof scene3DController.syncOverlaysAndResize === 'function') {
-              scene3DController.syncOverlaysAndResize();
-            }
-          };
-          if (document.fonts) {
-            if (document.fonts.ready) {
-              document.fonts.ready.then(resyncSceneAndCards);
-            }
-            if (typeof document.fonts.addEventListener === 'function') {
-              document.fonts.addEventListener('loadingdone', resyncSceneAndCards);
-            }
-          }
-          if (document.readyState !== 'complete') {
-            window.addEventListener('load', resyncSceneAndCards, { once: true });
-          } else {
-            requestAnimationFrame(resyncSceneAndCards);
-          }
-          if (typeof ResizeObserver === 'function' && workGridEl) {
-            let tagResyncRaf = null;
-            const ro = new ResizeObserver(() => {
-              if (activeCardIndex !== null) return;
-              if (tagResyncRaf) return;
-              tagResyncRaf = requestAnimationFrame(() => {
-                tagResyncRaf = null;
-                if (activeCardIndex === null) {
-                  resyncSceneAndCards();
-                }
-              });
+    let sceneBooted = false;
+    const bootScene = () => {
+      if (sceneBooted) return;
+      sceneBooted = true;
+      import('./desk-scene.js?v=178')
+        .then((mod) => {
+          if (mod && typeof mod.initDeskScene3D === 'function') {
+            scene3DController = mod.initDeskScene3D({
+              onMonitorSync: updateCardOrigins,
+              onFallback: activatePoseFallback
             });
-            document.querySelectorAll('.home-project-card__tags').forEach((t) => ro.observe(t));
+            syncPauseState();
+            if (scene3DController && activeCardIndex !== null) {
+              scene3DController.setCardTarget(activeCardIndex);
+            }
+            const resyncSceneAndCards = () => {
+              if (scene3DController && typeof scene3DController.syncOverlaysAndResize === 'function') {
+                scene3DController.syncOverlaysAndResize();
+              } else {
+                updateCardOrigins();
+              }
+            };
+            if (document.fonts) {
+              if (document.fonts.ready) {
+                document.fonts.ready.then(resyncSceneAndCards);
+              }
+              if (typeof document.fonts.addEventListener === 'function') {
+                document.fonts.addEventListener('loadingdone', resyncSceneAndCards);
+              }
+            }
+            if (document.readyState !== 'complete') {
+              window.addEventListener('load', resyncSceneAndCards, { once: true });
+            } else {
+              requestAnimationFrame(resyncSceneAndCards);
+            }
+            if (typeof ResizeObserver === 'function' && workGridEl) {
+              let tagResyncRaf = null;
+              const ro = new ResizeObserver(() => {
+                if (activeCardIndex !== null) return;
+                if (tagResyncRaf) return;
+                tagResyncRaf = requestAnimationFrame(() => {
+                  tagResyncRaf = null;
+                  if (activeCardIndex === null) {
+                    resyncSceneAndCards();
+                  }
+                });
+              });
+              document.querySelectorAll('.home-project-card__tags').forEach((t) => ro.observe(t));
+            }
           }
+        })
+        .catch(() => {
+          activatePoseFallback();
+        });
+    };
+
+    if (window.innerWidth < 1024 && typeof IntersectionObserver === 'function') {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          io.disconnect();
+          bootScene();
         }
-      })
-      .catch(() => {
-        activatePoseFallback();
-      });
+      }, { rootMargin: '250px 0px' });
+      io.observe(deskSceneEl);
+      return;
+    }
+
+    bootScene();
   }
 
   // Initialize immediately for HTML layout and start desk scene in parallel (preloaded in <head>)

@@ -5,6 +5,7 @@ tests/
 .vscode/
 scripts/test-chat-api.js
 scripts/generate-logo.js
+scripts/analytics.js
 vitest.config.js
 opencode.json
 README.md

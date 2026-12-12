@@ -83,6 +83,11 @@ html {
   box-shadow: 0 0 0 4px rgba(200, 90, 50, 0.28) !important;
 }
 
+main[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* Fallbacks for experimental `text-wrap` usages: ensure sensible wrapping in
    browsers that don't support `text-wrap: balance|pretty`. This keeps layout
    stable and prevents overflow/poor wrapping on headings and long paragraphs. */

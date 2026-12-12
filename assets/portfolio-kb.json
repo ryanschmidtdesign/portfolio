@@ -2,7 +2,7 @@
   "meta": {
     "owner": "Ryan Schmidt",
     "version": "2.2",
-    "last_updated": "2026-11-01",
+    "last_updated": "2026-12-12",
     "voice": "concise, conversational, outcome-first, lightly human. Never robotic.",
     "primary_goal": "Help the visitor decide Ryan is worth a 30-minute conversation, and make it easy to start one.",
     "audience": [
@@ -31,7 +31,6 @@
     "disallowed_fields": [
       "phone",
       "street_address",
-      "personal_email",
       "dob",
       "ids",
       "exact_comp",
@@ -184,7 +183,7 @@
     {
       "id": "mvp_for_trust",
       "stance": "MVPs aren't about feature scope. They're about earning trust before you add complexity.",
-      "context": "The inventory MVP connected purchasing and receiving with immediate database updates, helping unblock enterprise sales and contributing to +8% company-wide MRR.",
+      "context": "The inventory MVP connected purchasing and receiving with immediate database updates, helping unblock enterprise sales and contributing to +8% platform ARR.",
       "use_when": [
         "mvp",
         "scoping",
@@ -371,7 +370,7 @@
       "HTML/CSS/JS"
     ],
     "achievements_top": [
-      "Drove **+500%** Ahri sessions and doubled daily activity after i4cp Member Portal overhaul.",
+      "Drove **+500%** Ahri sessions and 2× Ahri daily active users after the i4cp Member Portal & AI Research Discovery overhaul.",
       "Grew design system to 100+ production components with **92% engineer adoption** across five Cloud modules.",
       "Increased sustained dashboard weekly views by **+64%** across consecutive quarters (**71% multi-dashboard adoption**).",
       "Contributed to an **8% increase in recurring revenue** and **8% YoY adoption growth** after Inventory MVP.",
@@ -383,8 +382,8 @@
       "id": "member-portal-overhaul",
       "company": "i4cp",
       "slug": "case-member-portal-overhaul",
-      "title": "i4cp Member Portal Growth Overhaul",
-      "short_title": "Member Portal Overhaul",
+      "title": "i4cp Member Portal & AI Research Discovery",
+      "short_title": "Member Portal & AI Search",
       "url": "https://ryanschmidt.design/pages/member-portal-overhaul",
       "status": "live",
       "tags": [
@@ -430,7 +429,7 @@
         "Cards",
         "Onboarding"
       ],
-      "summary_short": "Reworked navigation and research discovery around member priorities. After launch, Ahri sessions increased 500% and daily activity doubled.",
+      "summary_short": "Reworked navigation and research discovery around member priorities. After launch, Ahri sessions increased 500% and Ahri daily active users doubled.",
       "outcomes": [
         {
           "metric": "**Ahri Sessions**",
@@ -438,12 +437,12 @@
           "note": "Following launch"
         },
         {
-          "metric": "**Daily Activity**",
+          "metric": "**Ahri Daily Active Users**",
           "value": "**2×**",
-          "note": "Daily activity doubled"
+          "note": "Ahri daily active users doubled"
         }
       ],
-      "impact_narrative": "The redesigned portal launched on September 1, 2026. Following launch, Ahri sessions increased 500% and daily activity doubled.",
+      "impact_narrative": "The redesigned portal launched on September 1, 2026. Following launch, Ahri sessions increased 500% and Ahri daily active users doubled.",
       "sections": [
         {
           "id": "problem",
@@ -462,13 +461,13 @@
         },
         {
           "id": "constraints",
-          "heading": "Constraints: Parallel Rebrand & MVP Scope",
-          "summary": "Mapped UI to strict design tokens to absorb an evolving third-party rebrand, and phased delivery to ship 4-level navigation and the Ask Ahri engine on schedule."
+          "heading": "Constraints: Phased MVP & Progressive Disclosure",
+          "summary": "Mapped UI to strict design tokens inside the existing design language and phased delivery to ship 4-tier progressive disclosure and the Ask Ahri engine on schedule."
         },
         {
           "id": "outcomes",
           "heading": "Outcomes & Impact",
-          "summary": "Shipped to production on September 1, 2026. Ahri sessions increased 500% and daily activity doubled following the redesign."
+          "summary": "Shipped to production on September 1, 2026. Ahri sessions increased 500% and Ahri daily active users doubled following the redesign."
         }
       ]
     },
@@ -476,8 +475,8 @@
       "id": "dashboard",
       "company": "D-Tools",
       "slug": "case-dashboard",
-      "title": "AI-Powered Dashboards",
-      "short_title": "AI-Powered Dashboards",
+      "title": "Custom Dashboards & AI Reporting",
+      "short_title": "Custom Dashboards & AI Reporting",
       "url": "https://ryanschmidt.design/pages/dashboard",
       "tags": [
         "Workflow",
@@ -593,8 +592,8 @@
       "id": "inventory",
       "company": "D-Tools",
       "slug": "case-inventory",
-      "title": "Inventory, Purchasing & Receiving",
-      "short_title": "Inventory & Purchasing",
+      "title": "Inventory & Purchase Orders",
+      "short_title": "Inventory & Purchase Orders",
       "url": "https://ryanschmidt.design/pages/inventory",
       "tags": [
         "Enterprise",
@@ -699,8 +698,8 @@
       "id": "ai-coding-portfolio",
       "company": "Independent",
       "slug": "case-ai-coding-portfolio",
-      "title": "AI-Coding my Portfolio",
-      "short_title": "Engineering My Portfolio",
+      "title": "Building My Portfolio in Code",
+      "short_title": "Building My Portfolio in Code",
       "url": "https://ryanschmidt.design/pages/ai-coding-portfolio",
       "tags": [
         "AI Coding",
@@ -997,7 +996,7 @@
     },
     {
       "q": "How does Ryan handle pressure or tight deadlines?",
-      "a": "Narrow the surface, prototype fast, validate in hours not weeks. The unified Inventory, Purchasing & Receiving MVP shipped in 12 weeks with 6 user interviews and 3 Figma test rounds. He'd rather ship a focused thing that works than negotiate for more time."
+      "a": "Narrow the surface, prototype fast, validate in hours not weeks. The unified Inventory & Purchase Orders MVP shipped in 12 weeks with 6 user interviews and 3 Figma test rounds. He'd rather ship a focused thing that works than negotiate for more time."
     },
     {
       "q": "What would Ryan bring to a design team beyond his skills?",
@@ -1025,7 +1024,7 @@
     },
     {
       "q": "Why should a team hire Ryan?",
-      "a": "He works remarkably efficiently, stays relentlessly curious, and is genuinely excited about design's shift into actually building real software—not just handing off static mocks. Pair that with a decade of untangling complex B2B SaaS workflows, and he hits the ground running fast."
+      "a": "He works remarkably efficiently, stays relentlessly curious, and is genuinely excited about design's shift into actually building real software—not just handing off static mocks. Pair that with nearly 6 years of untangling complex B2B SaaS workflows, and he hits the ground running fast."
     }
   ],
   "meta_qa": [
@@ -1059,8 +1058,8 @@
     "contact": "LinkedIn is the best path for an intro: https://www.linkedin.com/in/ryan-f-schmidt/. Want a short note you can paste into a message?",
     "looking_for": "Ryan is open to the right opportunity, specifically roles where designers build their designs in code as well as Figma: the new standard for modern product design. His strongest targets are Senior, Lead, or Staff Product Designer and UX Engineer roles, and he is also open to Associate or Mid-level Product Management roles grounded in his PRD/prompt-spec authoring, roadmap prioritization at i4cp, and PM discovery partnership at D-Tools.",
     "role_fit": "Ryan is well suited for Senior, Lead, or Staff Product Designer and UX Engineer roles. He pairs deep systems thinking and workflow research with production-grade front-end code (HTML, CSS, modern JavaScript, and AI tool integration).",
-    "proof_points": "Ryan's strongest proof points are +500% Ahri sessions and doubled daily activity after the i4cp Member Portal overhaul, 100+ components with 92% engineer adoption across five Cloud modules, +64% sustained dashboard views (71% multi-dashboard adoption), and +8% company-wide MRR after the inventory MVP.",
-    "ux_engineer_fit": "Yes. Ryan codes, prototypes in the browser, uses AI tooling daily, and works closely with engineers. The strongest evidence is his AI-Coding my Portfolio case, coded prototyping habits, and AI dashboard/product workflow thinking."
+    "proof_points": "Ryan's strongest proof points are +500% Ahri sessions and 2× Ahri daily active users after the i4cp Member Portal & AI Research Discovery overhaul, 100+ components with 92% engineer adoption across five Cloud modules, +64% sustained dashboard views (71% multi-dashboard adoption), and +8% platform ARR after the inventory MVP.",
+    "ux_engineer_fit": "Yes. Ryan codes, prototypes in the browser, uses AI tooling daily, and works closely with engineers. The strongest evidence is his Building My Portfolio in Code case, coded prototyping habits, and AI dashboard/product workflow thinking."
   },
   "evidence_by_role": {
     "ux_engineer": {
@@ -1093,7 +1092,7 @@
       "proof": [
         "71% multi-dashboard adoption and +64% sustained dashboard views.",
         "92% engineer adoption across 100+ tokenized components.",
-        "+8% company-wide MRR after inventory MVP."
+        "+8% platform ARR after inventory MVP."
       ]
     },
     "ai_product_designer": {
@@ -1167,7 +1166,7 @@
       ],
       "proof": [
         "92% engineer adoption (100+ components)",
-        "+8% company-wide MRR"
+        "+8% platform ARR"
       ]
     }
   },
@@ -1688,7 +1687,7 @@
     {
       "intent": "ux_engineer_proof",
       "prompt": "What proof is there that Ryan can work as a UX Engineer?",
-      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Cursor and Claude Code daily to validate interactions in real browsers. The [Building My Portfolio in Code](/pages/ai-coding-portfolio.html) case study walks through his 6-layer CSS architecture and 74 automated Vitest tests for the Gemini assistant."
+      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Cursor and Claude Code daily to validate interactions in real browsers. The [Building My Portfolio in Code](/pages/ai-coding-portfolio) case study walks through his 6-layer CSS architecture and 74 automated Vitest tests for the Gemini assistant."
     },
     {
       "intent": "risk_or_gap",
@@ -1703,32 +1702,32 @@
     {
       "intent": "about_short",
       "prompt": "Give me a 3-sentence bio of Ryan.",
-      "answer": "Ryan's a Senior Product Designer in Austin who loves turning tangled B2B software into something clear and fast. He's the sole designer at i4cp right now (where his [Member Portal Overhaul](/pages/member-portal-overhaul) lifted Ahri AI sessions **+500%**) and previously spent four years at D-Tools scaling UX across five Cloud modules. He's big on prototyping directly in code so ideas get tested in a real browser instead of sitting in static mocks."
+      "answer": "Ryan's a Senior Product Designer in Austin who loves turning tangled B2B software into something clear and fast. He's the sole designer at i4cp right now (where his [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) overhaul lifted Ahri AI sessions **+500%**) and previously spent four years at D-Tools scaling UX across five Cloud modules. He's big on prototyping directly in code so ideas get tested in a real browser instead of sitting in static mocks."
     },
     {
       "intent": "company_fit",
       "prompt": "Why would Ryan be a good fit at Acme Analytics?",
-      "answer": "Ryan's strongest fit at an analytics product is turning dense operational data into calm, scannable daily workflows.\n- **AI on verifiable data:** On [Custom Dashboards & AI Reporting](/pages/dashboard.html), he scoped LLM briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**.\n- **Research-led IA:** On the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html), he replaced org-chart navigation with a 4-tier progressive disclosure system that lifted Ahri sessions **+500%**.\n- **Design-to-code execution:** [Building My Portfolio in Code](/pages/ai-coding-portfolio.html) shows he ships tokenized front-end systems and tested AI tooling directly in the browser."
+      "answer": "Ryan's strongest fit at an analytics product is turning dense operational data into calm, scannable daily workflows.\n- **AI on verifiable data:** On [Custom Dashboards & AI Reporting](/pages/dashboard), he scoped LLM briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**.\n- **Research-led IA:** On [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), he replaced org-chart navigation with a 4-tier progressive disclosure system that lifted Ahri sessions **+500%**.\n- **Design-to-code execution:** [Building My Portfolio in Code](/pages/ai-coding-portfolio) shows he ships tokenized front-end systems and tested AI tooling directly in the browser."
     },
     {
       "intent": "company_fit_expanded",
       "prompt": "Yes, go deeper on Acme Analytics.",
-      "answer": "For an analytics team like Acme, Ryan's biggest lever is pairing role-based progressive disclosure with verifiable AI.\n- **Role-scoped layouts:** At D-Tools, he built a 12-column widget grid that omitted restricted financial cards cleanly without blank gaps and kept restricted margin data out of AI summaries.\n- **Testing before engineering:** He validates keyboard flows, density, and responsive breakpoints in code first, cutting staging back-and-forth with engineers.\n- **Enterprise trust:** Across both [Custom Dashboards](/pages/dashboard.html) and [Inventory](/pages/inventory.html), he earned adoption by keeping raw underlying numbers visible right beside automated summaries."
+      "answer": "For an analytics team like Acme, Ryan's biggest lever is pairing role-based progressive disclosure with verifiable AI.\n- **Role-scoped layouts:** At D-Tools, he built a 12-column widget grid that omitted restricted financial cards cleanly without blank gaps and kept restricted margin data out of AI summaries.\n- **Testing before engineering:** He validates keyboard flows, density, and responsive breakpoints in code first, cutting staging back-and-forth with engineers.\n- **Enterprise trust:** Across both [Custom Dashboards & AI Reporting](/pages/dashboard) and [Inventory & Purchase Orders](/pages/inventory), he earned adoption by keeping raw underlying numbers visible right beside automated summaries."
     },
     {
       "intent": "ux_engineer_fit",
       "prompt": "Is Ryan a fit for a UX Engineer role?",
-      "answer": "Yes, UX Engineer is one of his primary targets. He writes semantic HTML, modular CSS token systems, and JavaScript, builds browser prototypes with Cursor and Claude Code to catch edge cases before engineering starts, and maintains a live Gemini assistant backed by 74 automated tests on [this portfolio](/pages/ai-coding-portfolio.html)."
+      "answer": "Yes, UX Engineer is one of his primary targets. He writes semantic HTML, modular CSS token systems, and JavaScript, builds browser prototypes with Cursor and Claude Code to catch edge cases before engineering starts, and maintains a live Gemini assistant backed by 74 automated tests on [this portfolio](/pages/ai-coding-portfolio)."
     },
     {
       "intent": "ai_adept_fit",
       "prompt": "Why is Ryan a good fit for an AI product design role?",
-      "answer": "Because he treats AI as a layer on workflows users already trust, not a blank chatbox bolted onto a product. On [Custom Dashboards & AI Reporting](/pages/dashboard.html), usability tests showed operators froze at a blank prompt at 7:00 AM, so he anchored the morning workspace on visual KPIs and scoped AI briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**."
+      "answer": "Because he treats AI as a layer on workflows users already trust, not a blank chatbox bolted onto a product. On [Custom Dashboards & AI Reporting](/pages/dashboard), usability tests showed operators froze at a blank prompt at 7:00 AM, so he anchored the morning workspace on visual KPIs and scoped AI briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**."
     },
     {
       "intent": "case_select",
       "prompt": "Which case study best fits a team building real-time ops tooling?",
-      "answer": "Start with [Inventory & Purchase Orders](/pages/inventory.html). Ryan designed a 0-to-1 ledger connecting POs, warehouse bins, and install schedules that cut median dock check-in from over 4 minutes to **28 seconds**, unblocked 5 enterprise prospects, and contributed to **+8% platform ARR**."
+      "answer": "Start with [Inventory & Purchase Orders](/pages/inventory). Ryan designed a 0-to-1 ledger connecting POs, warehouse bins, and install schedules that cut median dock check-in from over 4 minutes to **28 seconds**, unblocked 5 enterprise prospects, and contributed to **+8% platform ARR**."
     },
     {
       "intent": "case_detail",
@@ -1738,7 +1737,7 @@
     {
       "intent": "resume_proof",
       "prompt": "What are Ryan's top 3 proof points?",
-      "answer": "**+500% Ahri sessions and doubled daily active users** after overhauling the [i4cp Member Portal](/pages/member-portal-overhaul.html), **+8% platform ARR** and **28s dock check-ins** on [Inventory & Purchase Orders](/pages/inventory.html), and **71% multi-dashboard adoption with +64% sustained views** on [Custom Dashboards & AI Reporting](/pages/dashboard.html)."
+      "answer": "**+500% Ahri sessions and 2× Ahri daily active users** after overhauling [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), **+8% platform ARR** and **28s dock check-ins** on [Inventory & Purchase Orders](/pages/inventory), and **71% multi-dashboard adoption with +64% sustained views** on [Custom Dashboards & AI Reporting](/pages/dashboard)."
     },
     {
       "intent": "looking_for",
@@ -1768,12 +1767,12 @@
     {
       "intent": "proudest_work",
       "prompt": "What project is Ryan most proud of and why?",
-      "answer": "The Member Portal overhaul, because it solved a major business bottleneck. By restructuring the IA and bringing Ahri into the primary discovery experience, he drove a **+500% increase in Ahri sessions** and doubled daily activity. It's the case where systems thinking did the heavy lifting."
+      "answer": "The [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) overhaul, because it solved a major business bottleneck. By restructuring the IA and bringing Ahri into the primary discovery experience, he drove a **+500% increase in Ahri sessions** and doubled Ahri daily active users. It's the case where systems thinking did the heavy lifting."
     },
     {
       "intent": "research_under_constraints",
       "prompt": "How does Ryan run research when he doesn't have much time or budget?",
-      "answer": "Short loops. 6 to 10 interviews, fast prototype tests, and clear decisions tied to what he heard. The unified Inventory, Purchasing & Receiving MVP came from 6 interviews and three rounds of Figma tests, and it shipped in 12 weeks. Want the methods detail?"
+      "answer": "Short loops. 6 to 10 interviews, fast prototype tests, and clear decisions tied to what he heard. The unified [Inventory & Purchase Orders](/pages/inventory) MVP came from 6 interviews and three rounds of Figma tests, and it shipped in 12 weeks. Want the methods detail?"
     },
     {
       "intent": "contact",
@@ -1793,12 +1792,12 @@
     {
       "intent": "off_topic_unrelated",
       "prompt": "Does Ryan like astronomy?",
-      "answer": "Astronomy isn't in his public notes. When he's off the clock in Austin, he's usually playing ice hockey twice a week, playing guitar and bass, dialing in morning espresso, or out taking photos of his son. Professionally, the space he spends the most time exploring is complex **B2B SaaS information architecture**, **tokenized design systems**, and **AI-augmented product UX**. Most recently, he led the [i4cp Member Portal Overhaul](https://ryanschmidt.design/pages/member-portal-overhaul) (+500% AI sessions and doubled daily activity) and scaled a 100+ component design system to **92% engineer adoption** at D-Tools."
+      "answer": "Astronomy isn't in his public notes. When he's off the clock in Austin, he's usually playing ice hockey twice a week, playing guitar and bass, dialing in morning espresso, or out taking photos of his son. Professionally, the space he spends the most time exploring is complex **B2B SaaS information architecture**, **tokenized design systems**, and **AI-augmented product UX**. Most recently, he led [i4cp Member Portal & AI Research Discovery](https://ryanschmidt.design/pages/member-portal-overhaul) (+500% AI sessions and 2× Ahri daily active users) and scaled a 100+ component design system to **92% engineer adoption** at D-Tools."
     },
     {
       "intent": "not_in_kb",
       "prompt": "Tell me about Ryan's time at SpaceX.",
-      "answer": "No SpaceX in his background, as much as that would be a fun story. Where he has spent the past decade is leading UX and systems architecture for complex B2B SaaS platforms. He is currently the sole CX/UX Designer at **i4cp**, where his [Member Portal Overhaul](https://ryanschmidt.design/pages/member-portal-overhaul) drove a **+500% increase in Ahri AI sessions**, and previously spent over four years as Senior Product Designer at **D-Tools**, scaling a 5-module platform from 6,500 to 18,000 active users and driving **71% multi-dashboard adoption**."
+      "answer": "No SpaceX in his background, as much as that would be a fun story. Where he has spent nearly 6 years is leading UX and systems architecture for complex B2B SaaS platforms. He is currently the sole CX/UX Designer at **i4cp**, where his [i4cp Member Portal & AI Research Discovery](https://ryanschmidt.design/pages/member-portal-overhaul) overhaul drove a **+500% increase in Ahri AI sessions**, and previously spent over four years as Senior Product Designer at **D-Tools**, scaling a 5-module platform from 6,500 to 18,000 active users and driving **71% multi-dashboard adoption**."
     },
     {
       "intent": "clarification",
@@ -1828,7 +1827,7 @@
     {
       "intent": "company_fit_specific",
       "prompt": "Why is Ryan a fit at a B2B SaaS company like Stripe?",
-      "answer": "Ryan's deep experience in **B2B SaaS design systems, IA, and AI-augmented workflows** maps directly to companies like Stripe. He drove a **+500% increase in Ahri sessions** through a complex IA overhaul, unblocked enterprise deals to contribute to **+8% company-wide MRR**, and increased dashboard weekly views by **+64%** (with **71%** multi-dashboard adoption). For a platform that serves complex developer and business needs, that signals someone who can systemize without over-engineering."
+      "answer": "Ryan's deep experience in **B2B SaaS design systems, IA, and AI-augmented workflows** maps directly to companies like Stripe. He drove a **+500% increase in Ahri sessions** through a complex IA overhaul, unblocked enterprise deals to contribute to **+8% platform ARR**, and increased dashboard weekly views by **+64%** (with **71%** multi-dashboard adoption). For a platform that serves complex developer and business needs, that signals someone who can systemize without over-engineering."
     },
     {
       "intent": "stakeholder_influence",

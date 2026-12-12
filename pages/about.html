@@ -6,30 +6,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
-  <!-- Service Worker & Cache Purger (Runs synchronously to destroy stale workers & auto-heal) -->
-  <script>
-    (function () {
-      var hasSW = 'serviceWorker' in navigator;
-      var hadController = hasSW && !!navigator.serviceWorker.controller;
-      if (hasSW) {
-        navigator.serviceWorker.getRegistrations().then(function (regs) {
-          for (var i = 0; i < regs.length; i++) regs[i].unregister();
-        });
-      }
-      if (window.caches) {
-        caches.keys().then(function (keys) {
-          for (var i = 0; i < keys.length; i++) caches.delete(keys[i]);
-        });
-      }
-      if (hadController && !sessionStorage.getItem('__sw_nuked_v62')) {
-        try { sessionStorage.setItem('__sw_nuked_v62', '1'); } catch (_) {}
-        setTimeout(function () {
-          window.location.reload(true);
-        }, 120);
-      }
-    })();
-  </script>
-
   <title>About: Ryan Schmidt | Senior Product Designer</title>
   <meta name="description" content="About Ryan Schmidt, a Senior Product Designer who turns messy enterprise workflows into clear, reliable web software.">
   <meta name="author" content="Ryan Schmidt">
@@ -57,18 +33,23 @@
     rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="../styles.css?v=177">
+  <link rel="stylesheet" href="/css/tokens.css?v=178">
+  <link rel="stylesheet" href="/css/base.css?v=178">
+  <link rel="stylesheet" href="/css/layout.css?v=178">
+  <link rel="stylesheet" href="/css/components.css?v=178">
+  <link rel="stylesheet" href="/css/pages.css?v=178">
+  <link rel="stylesheet" href="/css/utilities.css?v=160">
 
   <!-- Icons & manifest -->
-  <link rel="icon" href="../favicon.ico" sizes="32x32">
-  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-  <link rel="manifest" href="../site.webmanifest">
-  <link rel="llms" href="/assets/llms.txt" type="text/markdown">
-  <link rel="llms" href="/assets/llms-full.txt" type="text/markdown">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/markdown" title="LLM Portfolio Summary" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Full Portfolio Knowledge Base" href="/llms-full.txt">
 
   <!-- Sitemap reference -->
-  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -87,6 +68,8 @@
           "https://www.linkedin.com/in/ryan-f-schmidt/",
           "https://github.com/ryanschmidtdesign"
         ],
+        "worksFor": { "@type": "Organization", "name": "i4cp" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Clarion University of Pennsylvania" },
         "homeLocation": { "@type": "Place", "name": "Austin, TX" },
         "knowsAbout": [
           "Information architecture",
@@ -107,22 +90,27 @@
         "url": "https://ryanschmidt.design/",
         "name": "Ryan Schmidt: Senior Product Designer",
         "publisher": { "@id": "https://ryanschmidt.design/#person" },
-        "logo": "https://ryanschmidt.design/assets/logo/logo.svg",
         "inLanguage": "en-US"
       },
       {
-        "@type": "WebPage",
+        "@type": "ProfilePage",
         "@id": "https://ryanschmidt.design/pages/about#webpage",
         "url": "https://ryanschmidt.design/pages/about",
         "name": "About: Ryan Schmidt | Senior Product Designer",
         "isPartOf": { "@id": "https://ryanschmidt.design/#website" },
+        "mainEntity": { "@id": "https://ryanschmidt.design/#person" },
         "about": { "@id": "https://ryanschmidt.design/#person" },
         "description": "About Ryan Schmidt, Senior Product Designer and sole product designer at i4cp focused on research-heavy IA, member experience, and design systems.",
-        "primaryImageOfPage": "https://ryanschmidt.design/assets/images/family-pic.jpg",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://ryanschmidt.design/assets/images/family-pic.jpg",
+          "width": 600,
+          "height": 800
+        },
         "breadcrumb": {
           "@id": "https://ryanschmidt.design/pages/about#breadcrumb"
         },
-        "dateModified": "2026-12-02",
+        "dateModified": "2026-12-12",
         "inLanguage": "en-US"
       },
       {
@@ -214,16 +202,16 @@
   <!-- Conventional Top Navigation Landmark -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="../index.html" class="site-header__brand" aria-label="Ryan Schmidt: Home">
-        <span class="site-header__name">Ryan Schmidt</span>
+      <a href="/" class="site-header__brand">
+        <span class="site-header__name">Ryan Schmidt</span><span class="sr-only"> (Home)</span>
         <span class="site-header__sep" aria-hidden="true">/</span>
         <span class="site-header__role">Senior Product Designer</span>
       </a>
 
       <nav class="site-header__nav" aria-label="Main navigation">
-        <a href="../index.html" class="site-header__link" data-nav-underline><span>Work</span></a>
-        <a href="about.html" class="site-header__link is-current" aria-current="page" data-nav-underline><span>About</span></a>
-        <a href="../assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
+        <a href="/" class="site-header__link" data-nav-underline><span>Work</span></a>
+        <a href="/pages/about" class="site-header__link is-current" aria-current="page" data-nav-underline><span>About</span></a>
+        <a href="/assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
           <span>Resume</span>
           <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
         </a>
@@ -246,7 +234,7 @@
     </div>
   </header>
 
-  <main id="main" class="site-main">
+  <main id="main" class="site-main" tabindex="-1">
     <div class="subpage-ambient-glow" aria-hidden="true"></div>
 
     <!-- Leadership section -->
@@ -268,7 +256,7 @@
         </div>
 
         <div class="leadership-right">
-          <ul class="leadership-metrics">
+          <ul class="leadership-metrics" role="list">
             <li class="leadership-metric">
               <div class="metric kpis kpis--large">
                 <span class="metric-text">Discovery to release</span>
@@ -311,7 +299,7 @@
         </div>
 
         <div class="leadership-right">
-          <ul class="leadership-metrics">
+          <ul class="leadership-metrics" role="list">
             <li class="leadership-metric">
               <div class="metric kpis kpis--large">
                 <span class="metric-text">Browser prototyping</span>
@@ -353,7 +341,7 @@
         </div>
 
         <div class="leadership-right">
-          <ul class="leadership-metrics">
+          <ul class="leadership-metrics" role="list">
             <li class="leadership-metric">
               <div class="metric kpis kpis--large" data-animate>
                 <span class="metric-highlight metric-highlight--xl">18K</span>
@@ -399,14 +387,14 @@
               <time class="timeline-date" datetime="2026-02">Feb 2026 – Present</time>
               <div class="timeline-content">
                 <strong>CX/UX Designer (Sole Product Designer)<span class="timeline-company">Institute for Corporate Productivity (i4cp)</span></strong>
-                <p>Sole designer across two core platforms, working directly with four developers and the VP of Product. Led the <a href="member-portal-overhaul.html" class="timeline-link">member portal and Ahri redesigns</a> (+500% Ahri session growth) and established the company’s first user research practice.</p>
+                <p>Sole designer across two core platforms, working directly with four developers and the VP of Product. Led the <a href="/pages/member-portal-overhaul" class="timeline-link">member portal and Ahri redesigns</a> (+500% Ahri session growth) and established the company’s first user research practice.</p>
               </div>
             </li>
             <li class="timeline-item">
               <time class="timeline-date" datetime="2021-10">Oct 2021 – Feb 2026</time>
               <div class="timeline-content">
                 <strong>Senior Product Designer<span class="timeline-company">D&#8209;Tools, Inc.</span></strong>
-                <p>Promoted from Product Designer (Jan 2025). Led UX across 5 B2B Cloud modules during growth from 6,500 to 18,000 active users. Shipped <a href="inventory.html" class="timeline-link">connected inventory &amp; purchasing</a> (+8% ARR), <a href="dashboard.html" class="timeline-link">custom dashboards</a> (71% multi-dashboard adoption), and a 100+ element component library (92% engineering adoption).</p>
+                <p>Promoted from Product Designer (Jan 2025). Led UX across 5 B2B Cloud modules during growth from 6,500 to 18,000 active users. Shipped <a href="/pages/inventory" class="timeline-link">connected inventory &amp; purchasing</a> (+8% ARR), <a href="/pages/dashboard" class="timeline-link">custom dashboards</a> (71% multi-dashboard adoption), and a 100+ element component library (92% engineering adoption).</p>
               </div>
             </li>
             <li class="timeline-item">
@@ -469,10 +457,9 @@
           <figure class="about-image about-image--featured">
             <picture>
               <source srcset="../assets/images/family-pic.webp" type="image/webp" />
-              <img src="../assets/images/family-pic.jpg" alt="Ryan Schmidt with his family hiking in the woods"
+              <img src="../assets/images/family-pic.jpg" alt="Ryan Schmidt hiking in Austin with his family"
                 loading="lazy" decoding="async" id="about-photo" width="600" height="800" />
             </picture>
-            <figcaption class="sr-only">Ryan Schmidt hiking in Austin with his family</figcaption>
           </figure>
         </div>
 
@@ -484,7 +471,7 @@
           <div class="about-prose">
             <p class="about-lead">
               I live in Austin with my wife, our toddler, and our
-              <span class="polaroid-trigger" tabindex="0">two cats, Pickles and Pesto<span class="polaroid-popup polaroid-popup--cats" aria-hidden="true"><span class="polaroid-frame"><img src="../assets/images/polaroids/pickles-pesto.jpg" alt="Pickles and Pesto" width="640" height="480" loading="lazy" onerror="this.classList.add('is-missing');"><span class="polaroid-fallback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Pickles & Pesto</span></span><span class="polaroid-caption">Pickles &amp; Pesto</span></span></span></span>.
+              <span class="polaroid-trigger" role="button" tabindex="0" aria-expanded="false">two cats, Pickles and Pesto<span class="polaroid-popup polaroid-popup--cats" aria-hidden="true"><span class="polaroid-frame"><img src="../assets/images/polaroids/pickles-pesto.jpg" alt="Pickles and Pesto" width="640" height="480" loading="lazy" onerror="this.classList.add('is-missing');"><span class="polaroid-fallback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Pickles & Pesto</span></span><span class="polaroid-caption">Pickles &amp; Pesto</span></span></span></span>.
               Most of life right now revolves around my son: parks, swimming, bedtime stories,
               “It’s pizza time!”, and getting outside whenever we can.
             </p>
@@ -492,7 +479,7 @@
             <p class="about-lead">
               When I’m not designing, I’m usually captaining a beer-league hockey team,
               trying to learn guitar solos that are definitely above my skill level, or
-              <span class="polaroid-trigger" tabindex="0">cooking recipes taken from our travels<span class="polaroid-popup polaroid-popup--cooking" aria-hidden="true"><span class="polaroid-frame"><img src="../assets/images/polaroids/travel-recipes.jpg" alt="Ryan's toddler son helping cook in the kitchen" width="640" height="557" loading="lazy" onerror="this.classList.add('is-missing');"><span class="polaroid-fallback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Sous-chef</span></span><span class="polaroid-caption">My favorite sous-chef</span></span></span></span>.
+              <span class="polaroid-trigger" role="button" tabindex="0" aria-expanded="false">cooking recipes taken from our travels<span class="polaroid-popup polaroid-popup--cooking" aria-hidden="true"><span class="polaroid-frame"><img src="../assets/images/polaroids/travel-recipes.jpg" alt="Ryan's toddler son helping cook in the kitchen" width="640" height="557" loading="lazy" onerror="this.classList.add('is-missing');"><span class="polaroid-fallback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Sous-chef</span></span><span class="polaroid-caption">My favorite sous-chef</span></span></span></span>.
               I grew up in Pittsburgh, and while I definitely don’t miss scraping ice off my windshield in February, I do miss the snowy Christmases.
             </p>
           </div>
@@ -509,8 +496,8 @@
           <input type="search" id="ai-mini-input" name="q" class="subpage-omnibar-input ai-mini-input" placeholder="Ask about fit or paste a JD…" enterkeyhint="send" autocomplete="off" aria-label="Ask Ryan's portfolio AI a question" />
         </div>
         <div class="subpage-omnibar-actions">
-            <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open Command Palette" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
-              <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
+            <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open command palette (⌘K)" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
+              <kbd class="ai-mini-cmdk__kbd" aria-hidden="true">⌘K</kbd>
             </button>
             <button type="submit" id="ai-mini-send" class="home-omnibar-send" aria-label="Send prompt">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -524,16 +511,16 @@
   </div>
   
   <!-- Consolidated JavaScript -->
-  <script src="../scripts/cli-mode.js?v=169" defer></script>
-  <script src="../scripts/scripts.js?v=173" defer></script>
-  <script src="../scripts/magnetic.js?v=92" defer></script>
-  <script src="../scripts/rs-chat-widget.js?v=172" defer></script>
+  <script src="/scripts/cli-mode.js?v=178" defer></script>
+  <script src="/scripts/scripts.js?v=178" defer></script>
+  <script src="/scripts/magnetic.js?v=92" defer></script>
+  <script src="/scripts/rs-chat-widget.js?v=178" defer></script>
 
   <!-- Utility Footer Landmark -->
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <a class="site-footer-brand" href="../index.html">
-        <img src="../favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
+      <a class="site-footer-brand" href="/">
+        <img src="/favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
         Ryan Schmidt: Senior Product Designer
       </a>
       <div>

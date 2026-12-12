@@ -25,7 +25,12 @@
     rel="stylesheet" />
 
   <!-- Design System -->
-  <link rel="stylesheet" href="/styles.css?v=177">
+  <link rel="stylesheet" href="/css/tokens.css?v=178">
+  <link rel="stylesheet" href="/css/base.css?v=178">
+  <link rel="stylesheet" href="/css/layout.css?v=178">
+  <link rel="stylesheet" href="/css/components.css?v=178">
+  <link rel="stylesheet" href="/css/pages.css?v=178">
+  <link rel="stylesheet" href="/css/utilities.css?v=160">
 
   <!-- Icons & manifest -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -241,7 +246,7 @@
 </head>
 <body class="is-404">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <main id="main-content" class="notfound-shell">
+  <main id="main-content" class="notfound-shell" tabindex="-1">
     <div class="notfound-code" aria-hidden="true">4<span>0</span>4</div>
     <h1 class="notfound-title">This page isn’t <em>here</em></h1>
     <p class="notfound-desc">The link may have moved or been mistyped.</p>
@@ -258,9 +263,9 @@
 
     <nav class="notfound-actions" aria-label="404 recovery navigation">
       <a href="/" class="notfound-btn notfound-btn--primary">Back to work</a>
-      <button type="button" class="notfound-btn notfound-btn--secondary" data-cmdk-trigger aria-label="Open Command Palette" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
+      <button type="button" class="notfound-btn notfound-btn--secondary" data-cmdk-trigger aria-label="Jump anywhere (⌘K)" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
         <span>Jump anywhere</span>
-        <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
+        <kbd class="ai-mini-cmdk__kbd" aria-hidden="true">⌘K</kbd>
       </button>
     </nav>
   </main>
@@ -278,31 +283,31 @@
 
       var routes = [
         {
-          href: "/pages/dashboard.html",
+          href: "/pages/dashboard",
           title: "Custom Dashboards & AI Reporting",
           sub: "D-Tools Cloud · 71% multi-dashboard adoption, scannable role templates & one-click AI briefs.",
           terms: ["dashboard", "dashboards", "reporting", "summaries", "analytics", "bi", "d-tools", "dtools", "metrics", "kpi", "charts"]
         },
         {
-          href: "/pages/member-portal-overhaul.html",
-          title: "Member Portal & Conversational AI",
-          sub: "i4cp · +500% AI search adoption, 4-tier taxonomy turned into progressive navigation.",
+          href: "/pages/member-portal-overhaul",
+          title: "i4cp Member Portal & AI Research Discovery",
+          sub: "i4cp · +500% Ahri AI sessions, 4-tier taxonomy turned into progressive navigation.",
           terms: ["portal", "member", "overhaul", "i4cp", "ahri", "taxonomy", "search", "navigation", "conversational", "ia"]
         },
         {
-          href: "/pages/inventory.html",
+          href: "/pages/inventory",
           title: "Inventory & Purchase Orders",
           sub: "D-Tools Cloud · +8% ARR, bulk receiving & strict enterprise serial audits in one flow.",
           terms: ["inventory", "purchase", "orders", "po", "receiving", "warehouse", "supply", "stock", "serial"]
         },
         {
-          href: "/pages/ai-coding-portfolio.html",
+          href: "/pages/ai-coding-portfolio",
           title: "Building My Portfolio in Code",
-          sub: "This site · Strict CSS design tokens, in-memory RAG search, and 82 automated tests.",
+          sub: "This site · Strict CSS design tokens, in-memory RAG search, and 83 automated tests.",
           terms: ["portfolio", "coding", "code", "tokens", "design-system", "system", "rag", "ai", "site", "build"]
         },
         {
-          href: "/pages/about.html",
+          href: "/pages/about",
           title: "About Ryan Schmidt",
           sub: "Background, leadership approach, Austin life, and contact details.",
           terms: ["about", "bio", "experience", "background", "contact", "ryan", "schmidt", "story"]
@@ -374,6 +379,6 @@
       }
     })();
   </script>
-  <script src="/scripts/cli-mode.js?v=167" defer></script>
+  <script src="/scripts/cli-mode.js?v=178" defer></script>
 </body>
 </html>

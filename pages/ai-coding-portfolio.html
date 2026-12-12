@@ -5,31 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
-    <!-- Service Worker & Cache Purger (Runs synchronously to destroy stale workers & auto-heal) -->
-    <script>
-      (function () {
-        var hasSW = 'serviceWorker' in navigator;
-        var hadController = hasSW && !!navigator.serviceWorker.controller;
-        if (hasSW) {
-          navigator.serviceWorker.getRegistrations().then(function (regs) {
-            for (var i = 0; i < regs.length; i++) regs[i].unregister();
-          });
-        }
-        if (window.caches) {
-          caches.keys().then(function (keys) {
-            for (var i = 0; i < keys.length; i++) caches.delete(keys[i]);
-          });
-        }
-        if (hadController && !sessionStorage.getItem('__sw_nuked_v62')) {
-          try { sessionStorage.setItem('__sw_nuked_v62', '1'); } catch (_) {}
-          setTimeout(function () {
-            window.location.reload(true);
-          }, 120);
-        }
-      })();
-    </script>
-
-    <title>Building a Portfolio with AI &amp; Code: UX Case Study | Ryan Schmidt</title>
+    <title>Building My Portfolio in Code — Ryan Schmidt</title>
     <meta name="description" content="Case study: Building a portfolio from scratch with semantic HTML, modular CSS, vanilla JavaScript, and an integrated AI assistant.">
     <meta name="author" content="Ryan Schmidt">
 
@@ -50,24 +26,31 @@
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 
+    <link rel="preload" as="image" href="/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture.webp" type="image/webp">
+
     <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
       rel="stylesheet" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../styles.css?v=177">
+    <link rel="stylesheet" href="/css/tokens.css?v=178">
+    <link rel="stylesheet" href="/css/base.css?v=178">
+    <link rel="stylesheet" href="/css/layout.css?v=178">
+    <link rel="stylesheet" href="/css/components.css?v=178">
+    <link rel="stylesheet" href="/css/pages.css?v=178">
+    <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
-    <link rel="icon" href="../favicon.ico" sizes="32x32">
-    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="manifest" href="../site.webmanifest">
-    <link rel="llms" href="/assets/llms.txt" type="text/markdown">
-    <link rel="llms" href="/assets/llms-full.txt" type="text/markdown">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="text/markdown" title="LLM Portfolio Summary" href="/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Full Portfolio Knowledge Base" href="/llms-full.txt">
 
     <!-- Sitemap reference -->
-    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -111,14 +94,13 @@
       "publisher": {
         "@id": "https://ryanschmidt.design/#person"
       },
-      "logo": "https://ryanschmidt.design/assets/logo/logo.svg",
       "inLanguage": "en-US"
     },
     {
       "@type": "WebPage",
       "@id": "https://ryanschmidt.design/pages/ai-coding-portfolio#webpage",
       "url": "https://ryanschmidt.design/pages/ai-coding-portfolio",
-      "name": "Building My Portfolio in Code: Ryan Schmidt",
+      "name": "Building My Portfolio in Code — Ryan Schmidt",
       "isPartOf": {
         "@id": "https://ryanschmidt.design/#website"
       },
@@ -126,14 +108,19 @@
         "@id": "https://ryanschmidt.design/#person"
       },
       "description": "Case study: Building a portfolio from scratch with semantic HTML, modular CSS, vanilla JavaScript, and an integrated AI assistant.",
-      "primaryImageOfPage": "https://ryanschmidt.design/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture-og.png",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ryanschmidt.design/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture-og.png",
+        "width": 1200,
+        "height": 630
+      },
       "breadcrumb": {
         "@id": "https://ryanschmidt.design/pages/ai-coding-portfolio#breadcrumb"
       },
       "mainEntity": {
         "@id": "https://ryanschmidt.design/pages/ai-coding-portfolio#work"
       },
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-12",
       "inLanguage": "en-US"
     },
     {
@@ -145,13 +132,24 @@
       "author": {
         "@id": "https://ryanschmidt.design/#person"
       },
+      "publisher": {
+        "@id": "https://ryanschmidt.design/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://ryanschmidt.design/pages/ai-coding-portfolio#webpage"
+      },
       "keywords": "UX Engineering, Front-end, Design Tokens, Vanilla JS, HTML, CSS, AI Workflow",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-12",
       "headline": "Building My Portfolio in Code",
       "datePublished": "2026-01-01",
       "articleSection": "Case Study",
       "inLanguage": "en-US",
-      "image": "https://ryanschmidt.design/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture-og.png",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ryanschmidt.design/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture-og.png",
+        "width": 1200,
+        "height": 630
+      },
       "about": [
         {
           "@type": "Thing",
@@ -184,12 +182,6 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Case Studies",
-          "item": "https://ryanschmidt.design/#work"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": "Building My Portfolio in Code",
           "item": "https://ryanschmidt.design/pages/ai-coding-portfolio"
         }
@@ -223,11 +215,11 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Ryan Schmidt: Senior Product Designer">
-    <meta property="og:title" content="Building a Portfolio with AI &amp; Code: UX Case Study | Ryan Schmidt">
+    <meta property="og:title" content="Building My Portfolio in Code — Ryan Schmidt">
     <meta property="og:description" content="Case study: Building a portfolio from scratch with semantic HTML, modular CSS, vanilla JavaScript, and an integrated AI assistant.">
     <meta property="og:url" content="https://ryanschmidt.design/pages/ai-coding-portfolio">
     <meta property="og:image" content="https://ryanschmidt.design/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture-og.png">
-    <meta property="og:image:alt" content="Building a Portfolio with AI &amp; Code: UX Case Study | Ryan Schmidt">
+    <meta property="og:image:alt" content="Building My Portfolio in Code — Ryan Schmidt">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -235,7 +227,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Building a Portfolio with AI &amp; Code: UX Case Study | Ryan Schmidt">
+    <meta name="twitter:title" content="Building My Portfolio in Code — Ryan Schmidt">
     <meta name="twitter:description" content="Case study: Building a portfolio from scratch with semantic HTML, modular CSS, vanilla JavaScript, and an integrated AI assistant.">
     <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/ai-coding-portfolio/portfolio-code-architecture-og.png">
     <meta name="twitter:image:alt" content="Ryan Schmidt portfolio built with AI coding tools">
@@ -264,16 +256,16 @@
   <!-- Conventional Top Navigation Landmark -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="../index.html" class="site-header__brand" aria-label="Ryan Schmidt: Home">
-        <span class="site-header__name">Ryan Schmidt</span>
+      <a href="/" class="site-header__brand">
+        <span class="site-header__name">Ryan Schmidt</span><span class="sr-only"> (Home)</span>
         <span class="site-header__sep" aria-hidden="true">/</span>
         <span class="site-header__role">Senior Product Designer</span>
       </a>
 
       <nav class="site-header__nav" aria-label="Main navigation">
-        <a href="../index.html" class="site-header__link is-current" data-nav-underline><span>Work</span></a>
-        <a href="about.html" class="site-header__link" data-nav-underline><span>About</span></a>
-        <a href="../assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
+        <a href="/" class="site-header__link is-current" data-nav-underline><span>Work</span></a>
+        <a href="/pages/about" class="site-header__link" data-nav-underline><span>About</span></a>
+        <a href="/assets/ryan-schmidt-resume.pdf" target="_blank" rel="noopener" class="site-header__link site-header__link--ext">
           <span>Resume</span>
           <span class="site-header__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span><span class="sr-only"> (opens in new tab)</span>
         </a>
@@ -296,12 +288,12 @@
     </div>
   </header>
 
-  <main id="main" class="site-main">
+  <main id="main" class="site-main" tabindex="-1">
     <div class="subpage-ambient-glow" aria-hidden="true"></div>
 
     <article class="case-study case-study--ai-coding-portfolio" aria-labelledby="title">
       <!-- TL;DR -->
-      <header class="tldr" aria-label="Executive summary">
+      <header class="tldr">
         <h1 id="title">Building My Portfolio in <em class="serif-accent u-nowrap">Code</em></h1>
 
           <p class="lead">
@@ -320,7 +312,7 @@
 
             <div class="tldr-kpis">
               <p class="tldr-label label">Outcomes</p>
-              <ul class="kpis kpis--hero">
+              <ul class="kpis kpis--hero" role="list">
                 <li>
                   <strong class="metric status-label--done" data-animate>&lt;300ms</strong>
                   <span class="metric-label">page load</span>
@@ -497,7 +489,7 @@
         </section>
 
         <nav class="case-study-pagination" aria-label="Project navigation">
-          <a href="dashboard.html" class="case-study-next" aria-label="Next Case Study: Custom Dashboards &amp; AI Reporting">
+          <a href="/pages/dashboard" class="case-study-next" aria-label="Next project: Custom Dashboards &amp; AI Reporting">
             <div class="case-study-next__eyebrow">
               <span>Next Project</span>
             </div>
@@ -523,8 +515,8 @@
             <input type="search" id="ai-mini-input" name="q" class="subpage-omnibar-input ai-mini-input" placeholder="Ask about fit or paste a JD…" enterkeyhint="send" autocomplete="off" aria-label="Ask Ryan's portfolio AI a question" />
           </div>
           <div class="subpage-omnibar-actions">
-              <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open Command Palette" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
-                <kbd class="ai-mini-cmdk__kbd">⌘K</kbd>
+              <button type="button" class="ai-mini-cmdk home-omnibar-cmdk" data-cmdk-trigger aria-label="Open command palette (⌘K)" aria-keyshortcuts="Control+k Meta+k" title="Open Command Palette (⌘K)">
+                <kbd class="ai-mini-cmdk__kbd" aria-hidden="true">⌘K</kbd>
               </button>
               <button type="submit" id="ai-mini-send" class="home-omnibar-send" aria-label="Send prompt">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -538,15 +530,15 @@
     </div>
 
     <!-- Consolidated JavaScript -->
-    <script src="../scripts/cli-mode.js?v=169" defer></script>
-    <script src="../scripts/scripts.js?v=173" defer></script>
-    <script src="../scripts/magnetic.js?v=92" defer></script>
-    <script src="../scripts/rs-chat-widget.js?v=172" defer></script>
+    <script src="/scripts/cli-mode.js?v=178" defer></script>
+    <script src="/scripts/scripts.js?v=178" defer></script>
+    <script src="/scripts/magnetic.js?v=92" defer></script>
+    <script src="/scripts/rs-chat-widget.js?v=178" defer></script>
     <!-- Utility Footer Landmark -->
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="site-footer-brand" href="../index.html">
-          <img src="../favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
+        <a class="site-footer-brand" href="/">
+          <img src="/favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
           Ryan Schmidt: Senior Product Designer
         </a>
         <div>

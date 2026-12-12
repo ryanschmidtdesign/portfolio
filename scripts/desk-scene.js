@@ -737,6 +737,9 @@ export function initDeskScene3D(options = {}) {
       }
     }
 
+    const omnibarEl = document.querySelector('.home-omnibar-section');
+    const obRect = omnibarEl ? omnibarEl.getBoundingClientRect() : null;
+
     const DESK_WIDTH_IN_SCENE = 936;
     const targetDeskW = Math.min(720, Math.max(280, viewW - 24));
     const scale = targetDeskW / DESK_WIDTH_IN_SCENE;
@@ -761,13 +764,9 @@ export function initDeskScene3D(options = {}) {
     container.style.setProperty('--cat-left', `${((CAT_POS.x / SCENE_W) * 100).toFixed(4)}%`);
     container.style.setProperty('--cat-top', `${((CAT_POS.y / SCENE_H) * 100).toFixed(4)}%`);
 
-    const omnibarEl = document.querySelector('.home-omnibar-section');
-    if (omnibarEl) {
-      const obRect = omnibarEl.getBoundingClientRect();
-      if (obRect.height > 0) {
-        const floorCenterY = (obRect.top + obRect.bottom) * 0.5;
-        document.documentElement.style.setProperty('--floor-center-y', `${floorCenterY.toFixed(1)}px`);
-      }
+    if (obRect && obRect.height > 0) {
+      const floorCenterY = (obRect.top + obRect.bottom) * 0.5;
+      document.documentElement.style.setProperty('--floor-center-y', `${floorCenterY.toFixed(1)}px`);
     }
 
     renderBackgroundPlate();
@@ -881,6 +880,31 @@ export function initDeskScene3D(options = {}) {
     renderCatFrame(now, safeDt);
   }
 
+  const catStripCache = new Map();
+  function getCatStripTable(CW, stripStep) {
+    const key = `${CW}:${stripStep}`;
+    let table = catStripCache.get(key);
+    if (!table) {
+      table = [];
+      for (let dx = 0; dx < CW; dx += stripStep) {
+        const sw = Math.min(stripStep, CW - dx);
+        const sx = 334 + (dx + sw * 0.5) * 0.5;
+        const ribDist = (sx - 418) / 48;
+        const earDist = (sx - 533) / 11;
+        const headDist = (sx - 522) / 36;
+        table.push({
+          dx,
+          sw,
+          ribW: Math.exp(-(ribDist * ribDist)),
+          earW: Math.exp(-(earDist * earDist)),
+          headW: Math.exp(-(headDist * headDist))
+        });
+      }
+      catStripCache.set(key, table);
+    }
+    return table;
+  }
+
   // Natural snoozing ribcage breathing + randomized ear twitch + spring wake lift on 436x200 cat sprite
   function renderCatFrame(now, dt = 0.016) {
     if (!catCanvas || !catCtx || !catImage) return;
@@ -937,19 +961,14 @@ export function initDeskScene3D(options = {}) {
     // 1. Pinned resting lower body & paws (zero lift off shadow)
     catCtx.drawImage(catImage, 0, BASE_PAW_Y, CW, CH - BASE_PAW_Y, 0, BASE_PAW_Y, CW, CH - BASE_PAW_Y);
 
-    // 2. Smooth vertical strips (2px during wake lift for clean curves, 4px at idle)
+    // 2. Smooth vertical strips (2px during wake lift for clean curves, 4px at idle; precomputed Gaussian weights)
     const stripStep = wakeLift > 0.25 ? 2 : 4;
-    for (let dx = 0; dx < CW; dx += stripStep) {
-      const sw = Math.min(stripStep, CW - dx);
-      const sx = 334 + (dx + sw * 0.5) * 0.5;
-      const ribDist = (sx - 418) / 48;
-      const ribW = Math.exp(-(ribDist * ribDist));
-      const earDist = (sx - 533) / 11;
-      const earW = Math.exp(-(earDist * earDist));
-      const headDist = (sx - 522) / 36;
-      const headW = Math.exp(-(headDist * headDist));
-      const lift = breathe * 8.5 * ribW + earFlick * earW + wakeLift * headW;
-      catCtx.drawImage(catImage, dx, 0, sw, BASE_PAW_Y, dx, -lift, sw, BASE_PAW_Y + lift);
+    const strips = getCatStripTable(CW, stripStep);
+    const breathAmp = breathe * 8.5;
+    for (let i = 0; i < strips.length; i++) {
+      const s = strips[i];
+      const lift = breathAmp * s.ribW + earFlick * s.earW + wakeLift * s.headW;
+      catCtx.drawImage(catImage, s.dx, 0, s.sw, BASE_PAW_Y, s.dx, -lift, s.sw, BASE_PAW_Y + lift);
     }
   }
 

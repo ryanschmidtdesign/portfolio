@@ -936,8 +936,9 @@
     </style>
 
     <div class="ui">
-      <div class="panel" role="dialog" aria-label="Ryan’s Portfolio Guide" aria-labelledby="rs-chat-title" aria-describedby="rs-chat-desc" tabindex="-1">
+      <div class="panel" role="dialog" aria-labelledby="rs-chat-title" aria-describedby="rs-chat-desc" tabindex="-1">
         <div class="chat-body">
+          <div id="rs-chat-live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
           <div class="hdr">
             <div class="hdr-title-group">
               <div class="hdr-title-row">
@@ -954,7 +955,7 @@
             </div>
           </div>
 
-          <div class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Chat conversation"></div>
+          <div class="msgs" id="msgs" role="log" aria-live="off" aria-label="Chat conversation"></div>
         </div>
 
         <div class="pills" id="pills"></div>
@@ -963,7 +964,7 @@
           <span class="inp-prompt" aria-hidden="true">❯</span>
           <label for="input" class="visually-hidden">Ask Ryan's portfolio assistant</label>
           <span id="rs-chat-hint" class="visually-hidden">Press Enter to send, Shift+Enter for a new line, Esc to dismiss</span>
-          <textarea rows="1" class="text" id="input" placeholder="Paste a job description or ask about Ryan's work..." aria-label="Ask a question about Ryan" aria-describedby="rs-chat-hint" autocomplete="off"></textarea>
+          <textarea rows="1" class="text" id="input" placeholder="Paste a job description or ask about Ryan's work..." aria-describedby="rs-chat-hint" autocomplete="off"></textarea>
           <button class="send" id="send" type="button" aria-label="Send message">→</button>
         </div>
       </div>
@@ -979,8 +980,19 @@
   const panel    = $('.panel');
   const backdrop = $('.panel-backdrop');
   const msgsEl   = $('#msgs');
+  const liveEl   = $('#rs-chat-live');
   const inputEl  = $('#input');
   const sendBtn  = $('#send');
+  let liveAnnounceTimer = null;
+
+  function announceChat(msg) {
+    if (!liveEl) return;
+    if (liveAnnounceTimer) clearTimeout(liveAnnounceTimer);
+    liveEl.textContent = '';
+    liveAnnounceTimer = setTimeout(() => {
+      if (liveEl) liveEl.textContent = String(msg || '');
+    }, 30);
+  }
 
   // Defensive guards for critical DOM refs
   if (!panel || !backdrop || !msgsEl || !inputEl || !sendBtn) {
@@ -1000,6 +1012,7 @@
 
   function createPillButton(text) {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'pill';
     btn.dataset.prompt = String(text || '');
     btn.textContent = String(text || '');
@@ -1097,16 +1110,32 @@ if (savedHist.length > 0) {
 
   let lastFocusedEl = null;
   let idleResetTimer = null;
+  let inertSiblings = [];
 
   function isDesktopSidePane() {
     return window.innerWidth >= 1100;
   }
 
+  function applyMobileInert(enable) {
+    if (enable) {
+      if (inertSiblings.length) return;
+      inertSiblings = Array.from(document.body.children).filter(
+        (el) => el !== host && !el.inert
+      );
+      inertSiblings.forEach((el) => { el.inert = true; });
+    } else if (inertSiblings.length) {
+      inertSiblings.forEach((el) => { el.inert = false; });
+      inertSiblings = [];
+    }
+  }
+
   function syncPanelModalState() {
     if (isDesktopSidePane()) {
       panel.removeAttribute('aria-modal');
+      applyMobileInert(false);
     } else {
       panel.setAttribute('aria-modal', 'true');
+      applyMobileInert(panel.classList.contains('open'));
     }
   }
 
@@ -1135,9 +1164,9 @@ if (savedHist.length > 0) {
   }
 
   function openPanel(source = 'omnibar'){
-    syncPanelModalState();
     startIdleResetTimer();
     if (panel.classList.contains('open')) {
+      syncPanelModalState();
       requestAnimationFrame(() => (inputEl || panel)?.focus?.({ preventScroll: true }));
       return;
     }
@@ -1154,6 +1183,7 @@ if (savedHist.length > 0) {
 
     panel.classList.add('open');
     backdrop.classList.add('open');
+    syncPanelModalState();
     window.rsTrack?.('cli_open', { source });
 
     const pillsContainer = $('#pills');
@@ -1177,6 +1207,7 @@ if (savedHist.length > 0) {
 
     panel.classList.remove('open');
     backdrop.classList.remove('open');
+    applyMobileInert(false);
     document.body.classList.remove('rs-chat-drawer-open');
 
     try { lastFocusedEl?.focus?.(); } catch {}
@@ -1207,7 +1238,8 @@ if (savedHist.length > 0) {
         window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
         const workEl = document.getElementById('work');
         if (workEl && document.body.classList.contains('is-home')) {
-          workEl.scrollIntoView({ behavior: 'smooth' });
+          const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          workEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
         } else {
           window.rsCommandPalette?.open('', 'cli_command');
         }
@@ -1215,8 +1247,7 @@ if (savedHist.length > 0) {
       }
       if (lower === '/about' || lower === 'about') {
         window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
-        const path = window.location.pathname || '/';
-        window.location.href = path.includes('/pages/') ? 'about.html' : 'pages/about.html';
+        window.location.href = '/pages/about';
         return true;
       }
       if (lower === '/linkedin' || lower === 'linkedin') {
@@ -1228,9 +1259,7 @@ if (savedHist.length > 0) {
       if (lower === '/resume' || lower === 'resume') {
         window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
         window.rsTrack?.('resume_click', { source: 'cli_command', label: val });
-        const path = window.location.pathname || '/';
-        const resumePath = path.includes('/pages/') ? '../assets/ryan-schmidt-resume.pdf' : 'assets/ryan-schmidt-resume.pdf';
-        window.open(resumePath, '_blank', 'noopener');
+        window.open('/assets/ryan-schmidt-resume.pdf', '_blank', 'noopener');
         return true;
       }
       if (lower === '/email' || lower === 'email' || lower === '/contact' || lower === 'contact') {
@@ -1320,26 +1349,26 @@ if (savedHist.length > 0) {
   let idlePillsReset = false;
 
   const PAGE_PILLS = {
-    '/dashboard.html': [
+    '/dashboard': [
       "How did Ryan drive 71% multi-dashboard adoption?",
       "Walk me through Ryan's UX research process",
       "What were the key tradeoffs on this dashboard?"
     ],
-    '/inventory.html': [
+    '/inventory': [
       "Why did Ryan start with an MVP?",
       "How did he get stakeholder buy-in?",
       "What were the biggest tradeoffs?"
     ],
-    '/ai-coding-portfolio.html': [
+    '/ai-coding-portfolio': [
       "What tools and workflow did Ryan use?",
       "Why in-memory JSON over a vector database?",
       "What were the key takeaways?"
     ],
-    '/about.html': [
+    '/about': [
       "What does Ryan's mentorship work look like?",
       "What is Ryan's design philosophy?"
     ],
-    '/member-portal-overhaul.html': [
+    '/member-portal-overhaul': [
       "Why progressive disclosure over flat navigation?",
       "How did Ryan lift Ahri AI sessions by 500%?",
       "What was the hardest tradeoff?"
@@ -1401,6 +1430,12 @@ if (savedHist.length > 0) {
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
     const active = shadow.activeElement;
+
+    if (!focusables.includes(active)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+      return;
+    }
 
     if (e.shiftKey) {
       if (active === first || active === panel) {
@@ -1466,9 +1501,7 @@ if (savedHist.length > 0) {
     if (path === '/index.html' || path === '/index') return '/';
     const pagesMatch = path.match(/^\/pages\/(.+)$/);
     if (pagesMatch) path = '/' + pagesMatch[1];
-    if (path !== '/' && !path.endsWith('.html')) {
-      path = path + '.html';
-    }
+    path = path.replace(/\.html$/i, '') || '/';
     return path;
   }
 
@@ -1492,11 +1525,14 @@ if (savedHist.length > 0) {
         const host = u.hostname.toLowerCase();
         if (host === 'ryanschmidt.design' || host === 'www.ryanschmidt.design' || host.endsWith('.vercel.app') || host === location.hostname.toLowerCase()) {
           let p = u.pathname.replace(/\/$/, '') || '/';
-          if (p.startsWith('/pages/') && !p.endsWith('.html')) p += '.html';
+          if (p === '/index' || p === '/index.html') p = '/';
+          if (p.startsWith('/pages/')) p = p.replace(/\.html$/i, '');
           return p + (u.search || '') + (u.hash || '');
         }
-      } else if (value.startsWith('/pages/') && !value.includes('.html') && !value.includes('?') && !value.includes('#')) {
-        return value.replace(/\/$/, '') + '.html';
+      } else if (value.startsWith('/pages/')) {
+        return value.replace(/\.html(?=[?#]|$)/i, '').replace(/\/$/, '');
+      } else if (value === '/index.html') {
+        return '/';
       }
     } catch {}
     return value;
@@ -1577,11 +1613,11 @@ if (savedHist.length > 0) {
 
       const escapedHref = escapeHtml(safeHref);
       const isExternal = /^https?:\/\//i.test(safeHref);
-      const targetAttrs = isExternal
-        ? ' target="_blank" rel="noopener noreferrer"'
-        : '';
+      if (isExternal) {
+        return `<a href="${escapedHref}" target="_blank" rel="noopener noreferrer">${safeLabel}<span class="visually-hidden"> (opens in new tab)</span></a>`;
+      }
 
-      return `<a href="${escapedHref}"${targetAttrs}>${safeLabel}</a>`;
+      return `<a href="${escapedHref}">${safeLabel}</a>`;
     });
 
     return html;
@@ -1752,7 +1788,7 @@ if (savedHist.length > 0) {
     linkedin.href = 'https://www.linkedin.com/in/ryan-f-schmidt/';
     linkedin.target = '_blank';
     linkedin.rel = 'noopener noreferrer';
-    linkedin.textContent = 'Connect on LinkedIn ↗';
+    linkedin.innerHTML = 'Connect on LinkedIn ↗<span class="visually-hidden"> (opens in new tab)</span>';
     linkedin.addEventListener('click', () => {
       window.rsTrack?.('linkedin_click', { source: 'chat_hire_card', label: 'Connect on LinkedIn' });
     });
@@ -1764,7 +1800,7 @@ if (savedHist.length > 0) {
     resume.href = resumeUrl;
     resume.target = '_blank';
     resume.rel = 'noopener noreferrer';
-    resume.textContent = 'View resume';
+    resume.innerHTML = 'View resume<span class="visually-hidden"> (opens in new tab)</span>';
     resume.addEventListener('click', () => {
       window.rsTrack?.('resume_click', { source: 'chat_hire_card', label: 'View resume' });
     });
@@ -1799,6 +1835,10 @@ if (savedHist.length > 0) {
         if (/^https?:\/\//i.test(navUrl)) {
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
+          const extSpan = document.createElement('span');
+          extSpan.className = 'visually-hidden';
+          extSpan.textContent = ' (opens in new tab)';
+          a.appendChild(extSpan);
         }
         li.appendChild(a);
       } else {
@@ -1833,8 +1873,9 @@ if (savedHist.length > 0) {
   async function renderProgressive(container, finalHtml, rawText) {
     const total = rawText?.length || finalHtml.length;
     const SKIP = total < 80;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   
-    if (SKIP || document.hidden) {
+    if (SKIP || document.hidden || prefersReduced) {
       container.innerHTML = finalHtml;
       scrollToBottom(true);
       return;
@@ -1936,6 +1977,7 @@ if (savedHist.length > 0) {
     const text = (typeof optionalText === 'string' ? optionalText : inputEl.value).trim();
     if (!text) {
       inputEl.classList.add('shake');
+      announceChat('Enter a question before sending.');
       setTimeout(() => inputEl.classList.remove('shake'), 400);
       return;
     }
@@ -1952,6 +1994,8 @@ if (savedHist.length > 0) {
     streamAborted = false;
     sendBtn.disabled = true;
     sendBtn.setAttribute('aria-busy', 'true');
+    msgsEl.setAttribute('aria-busy', 'true');
+    announceChat('Thinking…');
 
     if (currentController) {
       try { currentController.abort(); } catch {}
@@ -2174,29 +2218,29 @@ if (savedHist.length > 0) {
           return "Hey there! Happy to walk you through Ryan's case studies, his work bridging Figma and front-end code, or how his experience maps to an open role on your team. What would you like to explore?";
         }
         if (qLower.includes('500%') || qLower.includes('i4cp') || qLower.includes('member portal') || qLower.includes('ahri')) {
-          return "In the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html), Ryan untangled over a decade of HR research navigation debt by replacing a fragmented 10-category menu with a clean 4-pillar taxonomy and elevating the **Ahri conversational AI assistant** into the primary search flow. Following launch, **Ahri AI sessions increased by +500%** and **daily active usage doubled (2×)**.";
+          return "In [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), Ryan untangled legacy org-chart navigation by introducing a 4-tier progressive disclosure taxonomy and elevating the **Ahri conversational AI assistant** into the primary search flow. Following launch, **Ahri AI sessions increased by +500%** and **Ahri daily active users doubled (2×)**.";
         }
         if (qLower.includes('71%') || qLower.includes('engagement') || qLower.includes('dashboard') || qLower.includes('kpi')) {
-          return "At D-Tools Cloud, Ryan redesigned static reporting into role-based executive [AI-Powered Dashboards](/pages/dashboard.html) with plain-language AI summaries. Following launch, active accounts reached **71% multi-dashboard adoption** and weekly engagement grew to **+64% sustained dashboard views** across consecutive quarters.";
+          return "At D-Tools Cloud, Ryan redesigned static reporting into role-based executive [Custom Dashboards & AI Reporting](/pages/dashboard) with plain-language AI summaries. Following launch, active accounts reached **71% multi-dashboard adoption** and weekly engagement grew to **+64% sustained dashboard views** across consecutive quarters.";
         }
         if (qLower.includes('8%') || qLower.includes('18%') || qLower.includes('revenue') || qLower.includes('arr') || qLower.includes('inventory') || qLower.includes('purchasing')) {
-          return "For D-Tools Cloud's [Real-Time Inventory](/pages/inventory.html) initiative, Ryan designed a connected purchasing, receiving, and multi-location stock-tracking workflow from zero to one. Shipping the MVP unblocked enterprise deals, drove an **+8% lift in recurring revenue**, and reached **+8% year-over-year adoption growth** with a median **28s dock check-in**.";
+          return "For D-Tools Cloud's [Inventory & Purchase Orders](/pages/inventory) initiative, Ryan designed a connected purchasing, receiving, and multi-location stock-tracking workflow from zero to one. Shipping the MVP unblocked enterprise deals, drove an **+8% lift in platform ARR**, and reached **+8% year-over-year adoption growth** with a median **28s dock check-in**.";
         }
         if (qLower.includes('design system') || qLower.includes('token') || qLower.includes('component')) {
           return "Ryan built and governed a token-first design system of **100+ accessible components** at D-Tools, aligning Figma variables directly with CSS and React tokens in code. That system reached **92% engineer adoption** across five Cloud modules.";
         }
         if (qLower.includes('research') || qLower.includes('process')) {
-          return "Ryan's process starts with structural clarity before visual polish: he maps the underlying data model and user jobs-to-be-done with PMs and engineers, validates information architecture with real users, and prototypes in both Figma and code. That approach turned a decade of tangled content at [i4cp](/pages/member-portal-overhaul.html) into a 4-pillar system that boosted **Ahri AI sessions by +500%**.";
+          return "Ryan's process starts with structural clarity before visual polish: he maps the underlying data model and user jobs-to-be-done with PMs and engineers, validates information architecture with real users, and prototypes in both Figma and code. That approach turned tangled legacy navigation at [i4cp](/pages/member-portal-overhaul) into a 4-tier progressive disclosure system that boosted **Ahri AI sessions by +500%**.";
         }
         if (qLower.includes('fit') || qLower.includes('role') || qLower.includes('staff') || qLower.includes('senior') || qLower.includes('ux engineer') || qLower.includes('product manager') || qLower.includes('product management') || qLower.includes('apm')) {
-          return "Ryan brings 6+ years of experience leading product design and front-end execution for complex B2B SaaS platforms, design systems, and AI workflows, targeting **Senior, Lead, or Staff Product Designer** and **UX Engineer** roles. He is also open to **Associate or Mid-level Product Management** roles grounded in his PRD/prompt-spec authoring and roadmap prioritization at i4cp, PM discovery partnership at D-Tools, and coded Cursor prototyping. Shipped outcomes include **+500% AI sessions at i4cp**, **92% engineer adoption** on his **100+ component design system**, and **71% multi-dashboard adoption** at D-Tools.";
+          return "Ryan brings nearly 6 years of experience leading product design and front-end execution for complex B2B SaaS platforms, design systems, and AI workflows, targeting **Senior, Lead, or Staff Product Designer** and **UX Engineer** roles. He is also open to **Associate or Mid-level Product Management** roles grounded in his PRD/prompt-spec authoring and roadmap prioritization at i4cp, PM discovery partnership at D-Tools, and coded Cursor prototyping. Shipped outcomes include **+500% AI sessions at i4cp**, **92% engineer adoption** on his **100+ component design system**, and **71% multi-dashboard adoption** at D-Tools.";
         }
         const topicMatch = raw.match(/\b(?:does\s+ryan\s+(?:like|love|enjoy|play|watch|know\s+about|follow)|is\s+ryan\s+(?:into|interested\s+in|a\s+fan\s+of))\s+([^?.!]+)/i);
         if (topicMatch) {
           const subject = topicMatch[1].trim();
-          return `Ryan hasn't mentioned ${subject} in his portfolio notes. Outside of work in Austin, you'll usually find him playing ice hockey twice a week, playing guitar and bass, dialing in his morning espresso, or taking photos of his son. On the professional side, he's a Senior Product Designer and UX Engineer with 6+ years of experience turning complex B2B and AI workflows into clear, high-adoption products, including the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) (**+500% Ahri AI sessions**, **2× daily activity**) and D-Tools [AI-Powered Dashboards](/pages/dashboard.html) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**).`;
+          return `Ryan hasn't mentioned ${subject} in his portfolio notes. Outside of work in Austin, you'll usually find him playing ice hockey twice a week, playing guitar and bass, dialing in his morning espresso, or taking photos of his son. On the professional side, he's a Senior Product Designer and UX Engineer with nearly 6 years of experience turning complex B2B and AI workflows into clear, high-adoption products, including [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% Ahri AI sessions**, **2× Ahri daily active users**) and D-Tools [Custom Dashboards & AI Reporting](/pages/dashboard) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**).`;
         }
-        return "That specific detail isn't in Ryan's public portfolio notes. Outside the studio in Austin, he's usually on the ice playing hockey twice a week, playing guitar, or out photographing with his son. Professionally, Ryan is a Senior Product Designer and UX Engineer with 6+ years of experience shipping complex B2B SaaS systems, design token architectures, and AI-native workflows, including the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) (**+500% Ahri AI sessions**), [AI-Powered Dashboards](/pages/dashboard.html) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**), and a **100+ component design system** with **92% engineer adoption**.";
+        return "That specific detail isn't in Ryan's public portfolio notes. Outside the studio in Austin, he's usually on the ice playing hockey twice a week, playing guitar, or out photographing with his son. Professionally, Ryan is a Senior Product Designer and UX Engineer with nearly 6 years of experience shipping complex B2B SaaS systems, design token architectures, and AI-native workflows, including [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% Ahri AI sessions**), [Custom Dashboards & AI Reporting](/pages/dashboard) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**), and a **100+ component design system** with **92% engineer adoption**.";
       }
 
       if (!data || typeof data !== 'object') {
@@ -2262,7 +2306,7 @@ if (savedHist.length > 0) {
       actBar.className = 'chat-action-bar';
       actBar.innerHTML = `
         <button type="button" class="chat-copy-btn" title="Copy response" aria-label="Copy response">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -2278,6 +2322,7 @@ if (savedHist.length > 0) {
             await navigator.clipboard.writeText(cleanAns);
             copyBtn.classList.add('is-copied');
             if (copyLbl) copyLbl.textContent = 'Copied';
+            announceChat('Response copied to clipboard');
             setTimeout(() => {
               copyBtn.classList.remove('is-copied');
               if (copyLbl) copyLbl.textContent = 'Copy';
@@ -2299,11 +2344,12 @@ if (savedHist.length > 0) {
       }
 
       // Phase 2: DOM-Aware Navigation & Highlighting
+      const chatScrollBehavior = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
       if (data && data.action_scroll_to) {
         try {
           const target = document.querySelector(data.action_scroll_to);
           if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.scrollIntoView({ behavior: chatScrollBehavior, block: 'center' });
             // Close widget on mobile so they can see the scrolled content
             if (window.innerWidth < 768) closePanel();
           }
@@ -2333,7 +2379,7 @@ if (savedHist.length > 0) {
           }
 
           if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.scrollIntoView({ behavior: chatScrollBehavior, block: 'center' });
 
             // Apply visual highlight using CSS class
             target.classList.add('rs-chat-highlight');
@@ -2346,6 +2392,7 @@ if (savedHist.length > 0) {
 
       state.history.push({ role:'assistant', content: cleanAns });
       saveHistory();
+      announceChat(thinking.textContent.replace(/Copy\s*Verified Project Outcomes/i, '').trim() || cleanAns);
     } catch (e) {
       if (timeoutTimer) clearTimeout(timeoutTimer);
       if (e.name === 'AbortError') {
@@ -2356,8 +2403,10 @@ if (savedHist.length > 0) {
           state.history.push({ role: 'assistant', content: partial });
           saveHistory();
           scrollToBottom(false);
+          announceChat(thinking.textContent.trim() || partial);
         } else {
           thinking.remove();
+          announceChat('Response stopped');
         }
       } else {
         clearInterval(phraseInterval);
@@ -2365,19 +2414,21 @@ if (savedHist.length > 0) {
           const raw = String(text || '').trim();
           const topicMatch = raw.match(/\b(?:does\s+ryan\s+(?:like|love|enjoy|play|watch|know\s+about|follow)|is\s+ryan\s+(?:into|interested\s+in|a\s+fan\s+of))\s+([^?.!]+)/i);
           if (topicMatch) {
-            return `Ryan hasn't mentioned ${topicMatch[1].trim()} in his portfolio notes. Outside of work in Austin, you'll usually find him playing ice hockey twice a week, playing guitar and bass, dialing in his morning espresso, or taking photos of his son. On the professional side, he's a Senior Product Designer and UX Engineer with 6+ years of experience turning complex B2B and AI workflows into clear, high-adoption products, including the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) (**+500% Ahri AI sessions**, **2× daily activity**) and D-Tools [AI-Powered Dashboards](/pages/dashboard.html) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**).`;
+            return `Ryan hasn't mentioned ${topicMatch[1].trim()} in his portfolio notes. Outside of work in Austin, you'll usually find him playing ice hockey twice a week, playing guitar and bass, dialing in his morning espresso, or taking photos of his son. On the professional side, he's a Senior Product Designer and UX Engineer with nearly 6 years of experience turning complex B2B and AI workflows into clear, high-adoption products, including [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% Ahri AI sessions**, **2× Ahri daily active users**) and D-Tools [Custom Dashboards & AI Reporting](/pages/dashboard) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**).`;
           }
-          return "Ryan Schmidt is an Austin-based Senior Product Designer and UX Engineer with 6+ years of experience shipping complex B2B SaaS systems, design token architectures, and AI-native workflows. Highlights of his work include the [i4cp Member Portal Overhaul](/pages/member-portal-overhaul.html) (**+500% Ahri AI sessions** and **2× daily active usage**), [AI-Powered Dashboards](/pages/dashboard.html) at D-Tools (**71% multi-dashboard adoption**, **+64% sustained dashboard views**), and a **100+ component design system** that reached **92% engineer adoption**.";
+          return "Ryan Schmidt is an Austin-based Senior Product Designer and UX Engineer with nearly 6 years of experience shipping complex B2B SaaS systems, design token architectures, and AI-native workflows. Highlights of his work include [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% Ahri AI sessions** and **2× Ahri daily active users**), [Custom Dashboards & AI Reporting](/pages/dashboard) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**), and a **100+ component design system** that reached **92% engineer adoption**.";
         })();
         thinking.innerHTML = parseMarkdown(sanitizeAnswer(fallbackAns));
         state.history.push({ role: 'assistant', content: fallbackAns });
         saveHistory();
         scrollToBottom(true);
+        announceChat(thinking.textContent.trim() || fallbackAns);
       }
     } finally {
       inFlight = false;
       sendBtn.disabled = false;
       sendBtn.removeAttribute('aria-busy');
+      msgsEl.removeAttribute('aria-busy');
       clearInterval(phraseInterval);
     }
   }

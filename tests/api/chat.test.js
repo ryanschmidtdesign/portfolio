@@ -398,9 +398,10 @@ describe('api/chat serverless helpers', () => {
     ];
     const sanitized = sanitizeSources(sources);
     expect(sanitized.length).toBe(3);
-    expect(sanitized[0].url).toBe('https://ryanschmidt.design/pages/dashboard.html');
-    expect(sanitized[1].url).toBe('https://ryanschmidt.design/pages/inventory.html');
+    expect(sanitized[0].url).toBe('https://ryanschmidt.design/pages/dashboard');
+    expect(sanitized[1].url).toBe('https://ryanschmidt.design/pages/inventory');
     expect(sanitized[2].title).toBe('Member Portal');
+    expect(sanitized[2].url).toBe('https://ryanschmidt.design/pages/member-portal-overhaul');
   });
 
   it('validateAnswerMetrics preserves documented metrics and rejects hallucinated numbers', () => {
@@ -454,7 +455,7 @@ describe('api/chat serverless helpers', () => {
     });
     expect(res.answer.toLowerCase()).toContain('astronomy');
     expect(res.answer).toContain('hockey');
-    expect(res.answer).toContain('i4cp Member Portal Overhaul');
+    expect(res.answer).toContain('i4cp Member Portal & AI Research Discovery');
     expect(res.answer).toContain('+500%');
     expect(res.answer).toContain('92% engineer adoption');
 
@@ -464,7 +465,7 @@ describe('api/chat serverless helpers', () => {
       kb
     });
     expect(res2.answer.toLowerCase()).toContain('snowboarding');
-    expect(res2.answer).toContain('i4cp Member Portal Overhaul');
+    expect(res2.answer).toContain('i4cp Member Portal & AI Research Discovery');
     expect(res2.answer).toContain('92% engineer adoption');
   });
 
@@ -483,6 +484,8 @@ describe('api/chat serverless helpers', () => {
   it('chooseCaseIdsFromText prioritizes current case study page even when intent is general', () => {
     const picked = chooseCaseIdsFromText(kb, [], 'What were the hardest tradeoffs?', 2, '/pages/inventory.html', 'general');
     expect(picked[0]).toBe('inventory');
+    const pickedClean = chooseCaseIdsFromText(kb, [], 'What were the hardest tradeoffs?', 2, '/pages/inventory', 'general');
+    expect(pickedClean[0]).toBe('inventory');
   });
 
   it('buildFocusedCaseContext includes case study sections, company, and timeline', () => {
