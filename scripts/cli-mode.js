@@ -109,13 +109,16 @@
                 }
 
                 .rs-cmd-search:focus-within {
-                    border-bottom-color: rgba(28, 25, 23, 0.16);
+                    border-bottom-color: var(--accent-btn-fill, #AC4925);
+                    box-shadow: inset 0 -2px 0 var(--accent-btn-fill, #AC4925);
+                    outline: 2px solid var(--accent-btn-fill, #AC4925);
+                    outline-offset: -2px;
                 }
 
                 .rs-cmd-search-icon {
                     width: 16px;
                     height: 16px;
-                    color: #8A8076;
+                    color: var(--text-muted, #635A52);
                     flex-shrink: 0;
                     transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1);
                 }
@@ -146,8 +149,9 @@
                 }
 
                 .rs-cmd-input::placeholder {
-                    color: #8A8076;
+                    color: var(--text-muted, #635A52);
                     font-weight: 400;
+                    opacity: 1;
                 }
 
                 .rs-cmd-esc {
@@ -160,7 +164,7 @@
                     letter-spacing: 0.03em;
                     border-radius: 4px;
                     background: transparent;
-                    color: #8A8076;
+                    color: var(--text-muted, #635A52);
                     border: none;
                     flex-shrink: 0;
                     user-select: none;
@@ -237,7 +241,7 @@
                     font-weight: 600;
                     text-transform: uppercase;
                     letter-spacing: 0.08em;
-                    color: #8A8076;
+                    color: var(--text-muted, #635A52);
                     padding: 12px 12px 5px;
                     user-select: none;
                 }
@@ -364,7 +368,7 @@
                     font-family: var(--font-sans);
                     font-size: 0.74rem;
                     font-weight: 400;
-                    color: #8A8076;
+                    color: var(--text-muted, #635A52);
                     white-space: nowrap;
                     transition: color 140ms var(--ease-out-strong, cubic-bezier(0.23, 1, 0.32, 1));
                 }
@@ -400,7 +404,7 @@
                     border-top: 1px solid rgba(28, 25, 23, 0.08);
                     background: transparent;
                     font-size: 0.71rem;
-                    color: #8A8076;
+                    color: var(--text-muted, #635A52);
                     font-family: var(--font-sans);
                     letter-spacing: 0.01em;
                     user-select: none;

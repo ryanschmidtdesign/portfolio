@@ -1137,7 +1137,7 @@ figure.case-study-media {
 
 .splitter-badge--after {
   right: 14px;
-  background: var(--accent);
+  background: var(--accent-btn-fill, #AC4925);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 2px 8px rgba(24, 18, 14, 0.18);
@@ -1234,7 +1234,7 @@ figure.case-study-media {
 
 [data-compare] button[data-compare-button] {
   background: var(--surface-elevated, #FAF7F2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control, rgba(28, 22, 18, 0.48));
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   padding: var(--space-3) var(--space-4);
@@ -1693,7 +1693,7 @@ figure.case-study-media {
   letter-spacing: 0.06em;
   padding: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text, #8C3B1E);
   margin-top: 1px;
 }
 
@@ -1754,7 +1754,7 @@ figure.case-study-media {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent);
+  color: var(--accent-text, #8C3B1E);
 }
 
 .stepper-instruction {
@@ -1813,7 +1813,7 @@ figure.case-study-media {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(28, 22, 18, 0.24);
+  background: rgba(28, 22, 18, 0.52);
   transition: background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
@@ -1826,7 +1826,7 @@ figure.case-study-media {
 
 .node-sub {
   font-size: var(--fs-2xs, 12px);
-  color: var(--text-muted, #70665D);
+  color: var(--text-muted, #635A52);
   font-family: var(--font-mono);
   white-space: nowrap;
 }
@@ -1939,7 +1939,7 @@ figure.case-study-media {
   font-size: var(--fs-2xs, 12px);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent);
+  color: var(--accent-text, #8C3B1E);
   margin-right: var(--space-1);
 }
 
@@ -2096,7 +2096,7 @@ figure.case-study-media {
   min-width: 30px;
   min-height: 30px;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control, rgba(28, 22, 18, 0.48));
   background: var(--surface-elevated, #FAF7F2);
   font-size: 15px;
   font-weight: 600;
@@ -2111,8 +2111,8 @@ figure.case-study-media {
 }
 
 .stepper-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-btn-fill, #AC4925);
+  border-color: var(--accent-btn-fill, #AC4925);
   color: #ffffff;
   transform: scale(1.05);
   box-shadow: 0 4px 10px rgb(var(--rgb-cool) / 0.22);
@@ -2158,7 +2158,7 @@ figure.case-study-media {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   padding: 6px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control, rgba(28, 22, 18, 0.48));
   border-radius: var(--radius-xs);
   background: var(--surface-elevated, #FAF7F2);
   color: var(--text);
@@ -2230,7 +2230,7 @@ figure.case-study-media {
 
 .crumb-segment:hover,
 .crumb-segment.is-active {
-  background: var(--accent);
+  background: var(--accent-btn-fill, #AC4925);
   color: #ffffff;
   font-weight: 600;
   box-shadow: 0 1px 4px rgb(var(--rgb-cool) / 0.15);
@@ -2384,7 +2384,7 @@ button.ia-card,
   min-height: 36px;
   padding: 6px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control, rgba(28, 22, 18, 0.48));
   background: var(--surface-elevated, #FAF7F2);
   color: var(--text);
   font-family: var(--font-mono);
@@ -2414,7 +2414,7 @@ button.ia-card,
   font-size: var(--fs-2xs, 12px);
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text, #8C3B1E);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 4px;
@@ -2581,7 +2581,7 @@ button.ia-card,
 }
 
 .case-study-next:hover .case-study-next__title {
-  color: var(--accent);
+  color: var(--accent-text, #8C3B1E);
 }
 
 .case-study-next__arrow {
@@ -2607,8 +2607,8 @@ button.ia-card,
 
 .case-study-next:hover .case-study-next__arrow {
   transform: translateX(4px);
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-btn-fill, #AC4925);
+  border-color: var(--accent-btn-fill, #AC4925);
   color: #FFFFFF;
   box-shadow: 0 2px 8px rgba(28, 20, 15, 0.16);
 }
@@ -2689,7 +2689,7 @@ button.ia-card,
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-text, #8C3B1E);
 }
 
 .synthesis-matrix__meta {
@@ -2946,7 +2946,7 @@ button.ia-card,
 
 .rbac-tag--accent {
   background: color-mix(in srgb, var(--accent, #B8522E) 12%, transparent);
-  color: var(--accent, #B8522E);
+  color: var(--accent-text, #8C3B1E);
 }
 
 .rbac-card__title {

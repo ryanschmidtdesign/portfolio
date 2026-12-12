@@ -348,7 +348,7 @@
       .msg.bot a {
         color: #E07844;
         text-decoration: underline;
-        text-decoration-color: rgba(224, 120, 68, 0.4);
+        text-decoration-color: rgba(224, 120, 68, 0.78);
         text-underline-offset: 2px;
         font-weight: 600;
         transition: color 150ms ease, text-decoration-color 150ms ease;
@@ -395,9 +395,9 @@
           transform var(--dur-press, 100ms) var(--ease-out-strong);
       }
       .chat-copy-btn:hover {
-        background: var(--accent);
+        background: var(--accent-btn-fill, #AC4925);
         color: #FFFFFF;
-        border-color: var(--accent);
+        border-color: var(--accent-btn-fill, #AC4925);
       }
       .chat-copy-btn:active {
         transform: scale(0.96);
@@ -518,7 +518,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: var(--accent, #C85A32);
+        color: #E07844;
         margin-bottom: 6px;
       }
       .seed-badges {
@@ -633,7 +633,7 @@
         font-size: 13.5px;
         line-height: 1.45;
         background: rgba(28, 24, 21, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.45);
         color: #F7F5F2;
         border-radius: 2px;
         white-space: pre-wrap;
@@ -665,8 +665,9 @@
         80% { transform: translateX(6px); }
       }
       .text::placeholder {
-        color: #68635B;
+        color: #A8A29E;
         font-weight: 400;
+        opacity: 1;
       }
       .send:focus-visible,
       .chat-copy-btn:focus-visible,
@@ -681,7 +682,7 @@
         border-radius: 2px;
         width: 30px;
         height: 30px;
-        background: var(--accent, #C85A32);
+        background: var(--accent-btn-fill, #AC4925);
         color: #FFFFFF;
         border: none;
         font-size: 1rem;
@@ -777,7 +778,7 @@
           opacity 140ms var(--ease-out-strong);
       }
       .hire-card-actions a:first-child {
-        background: var(--accent);
+        background: var(--accent-btn-fill, #AC4925);
         color: #ffffff;
       }
       .hire-card-actions a:first-child:hover {
@@ -843,8 +844,8 @@
           transform 120ms var(--ease-out-strong);
       }
       .chat-sources-list a:hover {
-        background: var(--accent);
-        border-color: var(--accent);
+        background: var(--accent-btn-fill, #AC4925);
+        border-color: var(--accent-btn-fill, #AC4925);
         color: #FFFFFF;
         transform: translateY(-1px);
       }
@@ -908,7 +909,7 @@
       .stop-btn:hover {
         background: rgba(200, 60, 40, 0.15);
         border-color: rgba(200, 60, 40, 0.35);
-        color: #E05238;
+        color: #F07A64;
       }
       .stop-btn:active {
         transform: scale(0.96);

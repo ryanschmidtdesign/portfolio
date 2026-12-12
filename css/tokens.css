@@ -186,6 +186,7 @@
   --border-subtle: rgba(28, 22, 18, 0.065);
   --border: rgba(28, 22, 18, 0.095);
   --border-strong: rgba(28, 22, 18, 0.18);
+  --border-control: rgba(28, 22, 18, 0.48);
 
   --border-w-strong: 2px;
   --dot-size: 14px;
@@ -228,7 +229,7 @@
   --text: var(--slate-900);
   --text-primary: var(--text);
   --text-secondary: #5C554E;
-  --text-muted: #70665D;
+  --text-muted: #635A52;
   --text-inverse: #F7F5F2;
   --text-on-accent: #FFFFFF;
 
