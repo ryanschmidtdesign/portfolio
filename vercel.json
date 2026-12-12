@@ -59,13 +59,27 @@
       ]
     },
     {
-      "source": "/(?:assets/)?(llms(?:-full)?\\.txt)",
+      "source": "/(llms\\.txt|llms-full\\.txt)",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
       ]
     },
     {
-      "source": "/(?:assets/)?(llms\\.txt|llms-full\\.txt|portfolio-kb\\.json)",
+      "source": "/assets/(llms\\.txt|llms-full\\.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt|portfolio-kb\\.json)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/assets/(llms\\.txt|llms-full\\.txt|portfolio-kb\\.json)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
