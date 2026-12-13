@@ -2434,15 +2434,13 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-project-card__eyebrow-row {
   display: flex;
   align-items: baseline;
-  flex-wrap: nowrap;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 2px 4px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.61rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
+  letter-spacing: 0.025em;
+  line-height: 1.25;
 }
 
 .home-project-eyebrow {
@@ -2465,9 +2463,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-project-metric {
   color: var(--accent-text);
   font-weight: var(--weight-semibold, 600);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .home-project-card__read-badge {

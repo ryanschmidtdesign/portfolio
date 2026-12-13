@@ -1412,18 +1412,26 @@ setTimeout(() => {
     if (popup) popup.setAttribute('aria-hidden', hidden ? 'true' : 'false');
   };
 
-  const openTrigger = (t) => {
-    t.classList.remove('is-dismissed');
-    t.classList.add('is-open');
-    t.setAttribute('aria-expanded', 'true');
-    setPopupHidden(t, false);
+  const syncAria = (t) => {
+    const active = t.classList.contains('is-open') || t.classList.contains('is-hover');
+    t.setAttribute('aria-expanded', active ? 'true' : 'false');
+    setPopupHidden(t, !active);
   };
 
-  const closeTrigger = (t, dismiss) => {
-    t.classList.remove('is-open');
+  const openTrigger = (t, mode = 'open') => {
+    t.classList.remove('is-dismissed');
+    t.classList.add(mode === 'hover' ? 'is-hover' : 'is-open');
+    syncAria(t);
+  };
+
+  const closeTrigger = (t, dismiss, mode = 'all') => {
+    if (mode === 'hover') {
+      t.classList.remove('is-hover');
+    } else {
+      t.classList.remove('is-open', 'is-hover');
+    }
     if (dismiss) t.classList.add('is-dismissed');
-    t.setAttribute('aria-expanded', 'false');
-    setPopupHidden(t, true);
+    syncAria(t);
   };
 
   triggers.forEach((trigger) => {
@@ -1433,36 +1441,33 @@ setTimeout(() => {
       img.addEventListener('error', () => img.classList.add('is-missing'));
     }
 
-    trigger.addEventListener('mouseenter', () => openTrigger(trigger));
-    trigger.addEventListener('focus', () => openTrigger(trigger));
+    trigger.addEventListener('mouseenter', () => openTrigger(trigger, 'hover'));
     trigger.addEventListener('mouseleave', () => {
       trigger.classList.remove('is-dismissed');
-      if (document.activeElement !== trigger) {
-        closeTrigger(trigger, false);
-      }
+      closeTrigger(trigger, false, 'hover');
     });
     trigger.addEventListener('blur', () => {
       trigger.classList.remove('is-dismissed');
-      closeTrigger(trigger, false);
+      closeTrigger(trigger, false, 'all');
     });
     trigger.addEventListener('click', (e) => {
       if (e.target.closest('.polaroid-popup')) return;
       if (trigger.classList.contains('is-open')) {
-        closeTrigger(trigger, true);
+        closeTrigger(trigger, true, 'all');
       } else {
-        openTrigger(trigger);
+        openTrigger(trigger, 'open');
       }
     });
     trigger.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        closeTrigger(trigger, true);
+        closeTrigger(trigger, true, 'all');
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (trigger.classList.contains('is-open')) {
-          closeTrigger(trigger, true);
+          closeTrigger(trigger, true, 'all');
         } else {
-          openTrigger(trigger);
+          openTrigger(trigger, 'open');
         }
       }
     });
@@ -1472,7 +1477,7 @@ setTimeout(() => {
     if (e.key !== 'Escape') return;
     triggers.forEach((trigger) => {
       if (trigger.getAttribute('aria-expanded') === 'true' || trigger.matches(':hover') || trigger.matches(':focus-within')) {
-        closeTrigger(trigger, true);
+        closeTrigger(trigger, true, 'all');
       }
     });
   });
