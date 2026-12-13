@@ -14,15 +14,19 @@
     <style>
       :host {
         all: initial;
+        color-scheme: dark;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
         --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         --font-mono: 'IBM Plex Mono', 'SF Mono', Monaco, Consolas, monospace;
         --accent: #C85A32;
-        --accent-hover: #AC4925;
+        --accent-hover: var(--obsidian-accent-hover, #B54E28);
         --accent-soft: rgba(200, 90, 50, 0.14);
         --accent-strong: rgba(200, 90, 50, 0.25);
-        --text-primary: #F7F5F2;
-        --text-secondary: #A8A29E;
+        --text-primary: var(--obsidian-text, #F7F5F2);
+        --text-secondary: var(--obsidian-text-muted, #A8A29E);
         --text-on-accent: #FFFFFF;
+        --radius-sheet: 12px;
         --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
         --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -54,6 +58,9 @@
 
       /* Drawer: Stuck to right edge (Antigravity-style side pane) */
       .panel {
+        color-scheme: dark;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
         position: fixed;
         top: 0;
         right: 0;
@@ -66,7 +73,7 @@
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        background: rgba(18, 15, 13, 0.88);
+        background: var(--obsidian-glass, rgba(18, 15, 13, 0.88));
         backdrop-filter: blur(24px) saturate(160%);
         -webkit-backdrop-filter: blur(24px) saturate(160%);
         color: #F7F5F2;
@@ -111,6 +118,9 @@
           opacity 260ms var(--ease-out),
           visibility 0s linear 0s;
       }
+      .sheet-handle {
+        display: none;
+      }
       @media (max-width: 768px) {
         .panel {
           top: auto;
@@ -122,12 +132,32 @@
           max-height: 85dvh;
           border-left: none;
           border-top: 1px solid rgba(255, 255, 255, 0.16);
-          border-radius: 2px 2px 0 0;
+          border-radius: var(--radius-sheet, 12px) var(--radius-sheet, 12px) 0 0;
           transform: translateY(100%);
           transform-origin: bottom center;
         }
         .panel.open {
           transform: translateY(0);
+        }
+        .panel.is-dragging {
+          transition: none !important;
+        }
+        .sheet-handle {
+          display: flex;
+          justify-content: center;
+          padding: 9px 0 3px;
+          touch-action: none;
+          cursor: grab;
+          flex-shrink: 0;
+        }
+        .sheet-handle span {
+          width: 36px;
+          height: 4px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.28);
+        }
+        .hdr-close-kbd {
+          display: none;
         }
         .text {
           font-size: 16px !important;
@@ -183,7 +213,9 @@
       .hdr-title-group {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
+        min-width: 0;
+        flex: 1 1 auto;
       }
       .hdr-title-row {
         display: flex;
@@ -205,18 +237,24 @@
       }
       .hdr-sub {
         margin: 0;
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-size: 12px;
+        line-height: 1.35;
         color: #A8A29E;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
+        letter-spacing: 0;
+        text-transform: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .hdr-actions {
         display: flex;
         align-items: center;
         gap: 6px;
+        flex-shrink: 0;
       }
       .hdr-close {
+        position: relative;
         height: 28px;
         padding: 0 9px;
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -240,13 +278,30 @@
           box-shadow 160ms var(--ease-out-strong),
           transform var(--dur-press, 100ms) var(--ease-out-strong);
       }
-      .hdr-close:hover {
-        background: rgba(200, 90, 50, 0.2);
-        border-color: rgba(200, 90, 50, 0.5);
-        color: #F7F5F2;
+      .hdr-close::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 40px;
+        min-height: 40px;
+      }
+      @media (pointer: coarse), (max-width: 768px) {
+        .hdr-close::after {
+          min-width: 44px;
+          min-height: 44px;
+        }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .hdr-close:hover {
+          background: rgba(200, 90, 50, 0.2);
+          border-color: rgba(200, 90, 50, 0.5);
+          color: #F7F5F2;
+        }
       }
       .hdr-close:active {
-        transform: scale(0.95);
+        transform: scale(0.96);
       }
       .hdr-close:focus-visible {
         outline: 2px solid var(--accent);
@@ -376,6 +431,7 @@
         color: #A8A29E;
       }
       .chat-copy-btn {
+        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -394,10 +450,27 @@
           color 140ms var(--ease-out-strong),
           transform var(--dur-press, 100ms) var(--ease-out-strong);
       }
-      .chat-copy-btn:hover {
-        background: var(--accent-btn-fill, #AC4925);
-        color: #FFFFFF;
-        border-color: var(--accent-btn-fill, #AC4925);
+      .chat-copy-btn::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 40px;
+        min-height: 40px;
+      }
+      @media (pointer: coarse), (max-width: 768px) {
+        .chat-copy-btn::after {
+          min-width: 44px;
+          min-height: 44px;
+        }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .chat-copy-btn:hover {
+          background: var(--accent-btn-fill, #AC4925);
+          color: #FFFFFF;
+          border-color: var(--accent-btn-fill, #AC4925);
+        }
       }
       .chat-copy-btn:active {
         transform: scale(0.96);
@@ -414,20 +487,11 @@
         text-transform: uppercase;
       }
       .chat-kpi-badge {
-        display: inline-flex;
-        align-items: baseline;
-        font-family: var(--font-mono);
-        font-size: 0.88em;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        color: #E07844;
-        background: rgba(200, 90, 50, 0.15);
-        border: 1px solid rgba(200, 90, 50, 0.35);
-        padding: 1px 5px;
-        border-radius: 4px;
-        margin: 0 1px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #F7F5F2;
       }
-      .msg p { margin: 0; }
+      .msg p { margin: 0; text-wrap: pretty; }
       .msg p + p { margin-top: 0.55em; }
       .msg h2,
       .msg h3,
@@ -448,7 +512,7 @@
       .msg ul,
       .msg ol { margin: 0.4em 0 0; padding-left: 1.35em; }
       .msg ol { list-style-type: decimal; }
-      .msg li { margin-bottom: 0.35em; }
+      .msg li { margin-bottom: 0.35em; text-wrap: pretty; }
       .msg li:last-child { margin-bottom: 0; }
       .msg code {
         font-family: var(--font-mono);
@@ -588,7 +652,17 @@
       .pills.show .pill:nth-child(2) { transition-delay: 85ms; }
       .pills.show .pill:nth-child(3) { transition-delay: 130ms; }
       .pills.show .pill:nth-child(4) { transition-delay: 175ms; }
-      .pill:hover,
+      @media (hover: hover) and (pointer: fine) {
+        .pill:hover {
+          background: rgba(200, 90, 50, 0.18);
+          border-color: rgba(200, 90, 50, 0.45);
+          color: #F7F5F2;
+          transform: translateY(-1px);
+          transition-duration: 140ms;
+          transition-timing-function: var(--ease-out-strong);
+          transition-delay: 0ms !important;
+        }
+      }
       .pill:focus-visible {
         background: rgba(200, 90, 50, 0.18);
         border-color: rgba(200, 90, 50, 0.45);
@@ -649,10 +723,13 @@
         transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
       }
       .text:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: var(--obsidian-elevated, #201B18);
+      }
+      .text:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 1px;
-        border-color: var(--accent);
-        background: #201B18;
       }
       .text.shake {
         animation: shake 0.4s ease;
@@ -697,6 +774,21 @@
           background-color 140ms var(--ease-out-strong),
           opacity 140ms var(--ease-out-strong);
       }
+      .send::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 40px;
+        min-height: 40px;
+      }
+      @media (pointer: coarse), (max-width: 768px) {
+        .send::after {
+          min-width: 44px;
+          min-height: 44px;
+        }
+      }
       @media (hover: hover) and (pointer: fine) {
         .send:hover {
           background: var(--accent-hover, #B54E28);
@@ -726,16 +818,16 @@
       }
       @media (min-width: 1100px) {
         .panel-backdrop {
-          display: none !important;
+          background: rgba(24, 20, 18, 0.26);
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
         }
       }
-      @media (max-width: 1099px) {
-        .panel-backdrop.open {
-          opacity: 1;
-          visibility: visible;
-          pointer-events: auto;
-          transition: opacity 360ms var(--ease-drawer), visibility 0s linear 0s;
-        }
+      .panel-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 300ms var(--ease-drawer), visibility 0s linear 0s;
       }
 
       /* Hire Intent CTA Card */
@@ -781,19 +873,23 @@
         background: var(--accent-btn-fill, #AC4925);
         color: #ffffff;
       }
-      .hire-card-actions a:first-child:hover {
-        opacity: 0.92;
-        transform: translateY(-1px);
+      @media (hover: hover) and (pointer: fine) {
+        .hire-card-actions a:first-child:hover {
+          opacity: 0.92;
+          transform: translateY(-1px);
+        }
       }
       .hire-card-actions a:last-child {
         background: rgba(255, 255, 255, 0.06);
         color: #F7F5F2;
         border: 1px solid rgba(255, 255, 255, 0.14);
       }
-      .hire-card-actions a:last-child:hover {
-        background: rgba(255, 255, 255, 0.11);
-        border-color: rgba(255, 255, 255, 0.24);
-        transform: translateY(-1px);
+      @media (hover: hover) and (pointer: fine) {
+        .hire-card-actions a:last-child:hover {
+          background: rgba(255, 255, 255, 0.11);
+          border-color: rgba(255, 255, 255, 0.24);
+          transform: translateY(-1px);
+        }
       }
       .hire-card-actions a:active {
         transform: scale(0.97);
@@ -843,11 +939,13 @@
           color 150ms var(--ease-out-strong),
           transform 120ms var(--ease-out-strong);
       }
-      .chat-sources-list a:hover {
-        background: var(--accent-btn-fill, #AC4925);
-        border-color: var(--accent-btn-fill, #AC4925);
-        color: #FFFFFF;
-        transform: translateY(-1px);
+      @media (hover: hover) and (pointer: fine) {
+        .chat-sources-list a:hover {
+          background: var(--accent-btn-fill, #AC4925);
+          border-color: var(--accent-btn-fill, #AC4925);
+          color: #FFFFFF;
+          transform: translateY(-1px);
+        }
       }
       .chat-sources-list a:active {
         transform: scale(0.97);
@@ -939,6 +1037,7 @@
     <div class="ui">
       <div class="panel" role="dialog" aria-labelledby="rs-chat-title" aria-describedby="rs-chat-desc" tabindex="-1">
         <div class="chat-body">
+          <div class="sheet-handle" id="sheetHandle" aria-hidden="true"><span></span></div>
           <div id="rs-chat-live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
           <div class="hdr">
             <div class="hdr-title-group">
@@ -952,7 +1051,7 @@
               </p>
             </div>
             <div class="hdr-actions">
-              <button class="hdr-close" id="hdrClose" aria-label="Close chat" type="button">Esc ✕</button>
+              <button class="hdr-close" id="hdrClose" aria-label="Close chat" type="button"><span class="hdr-close-kbd">Esc </span>✕</button>
             </div>
           </div>
 
@@ -1201,6 +1300,8 @@ if (savedHist.length > 0) {
       miniInput.value = inputEl.value;
     }
 
+    panel.classList.remove('is-dragging');
+    panel.style.transform = '';
     panel.classList.remove('open');
     backdrop.classList.remove('open');
     applyMobileInert(false);
@@ -1209,6 +1310,64 @@ if (savedHist.length > 0) {
     try { lastFocusedEl?.focus?.(); } catch {}
     lastFocusedEl = null;
   }
+
+  // Mobile bottom-sheet pointer-captured drag-to-dismiss (C30)
+  (function setupSheetDrag() {
+    const handle = $('#sheetHandle');
+    const hdrEl = $('.hdr');
+    const targets = [handle, hdrEl].filter(Boolean);
+    if (!targets.length) return;
+
+    let dragging = false;
+    let pointerId = null;
+    let startY = 0;
+    let startTime = 0;
+    let lastDy = 0;
+
+    const isMobileSheet = () => window.matchMedia('(max-width: 768px)').matches;
+
+    const onDown = (e) => {
+      if (!isMobileSheet() || !panel.classList.contains('open')) return;
+      if (e.target.closest('button, a, input, textarea')) return;
+      if (e.button && e.button !== 0) return;
+      dragging = true;
+      pointerId = e.pointerId;
+      startY = e.clientY;
+      startTime = performance.now();
+      lastDy = 0;
+      panel.classList.add('is-dragging');
+      try { e.currentTarget.setPointerCapture(pointerId); } catch {}
+    };
+
+    const onMove = (e) => {
+      if (!dragging || e.pointerId !== pointerId) return;
+      const rawDy = e.clientY - startY;
+      lastDy = rawDy < 0 ? rawDy * 0.18 : rawDy;
+      panel.style.transform = `translateY(${Math.round(lastDy)}px)`;
+    };
+
+    const onEnd = (e) => {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dragging = false;
+      try { e.currentTarget.releasePointerCapture(pointerId); } catch {}
+      panel.classList.remove('is-dragging');
+      const dt = Math.max(1, performance.now() - startTime);
+      const velocity = lastDy / dt;
+      panel.style.transform = '';
+      if (lastDy > 96 || velocity > 0.45) {
+        closePanel();
+      }
+      pointerId = null;
+      lastDy = 0;
+    };
+
+    targets.forEach((el) => {
+      el.addEventListener('pointerdown', onDown);
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerup', onEnd);
+      el.addEventListener('pointercancel', onEnd);
+    });
+  })();
   
   function wireExternalTrigger() {
     function handleOmnibarCommand(val) {
@@ -1333,6 +1492,13 @@ if (savedHist.length > 0) {
         } else {
           openPanel('omnibar');
         }
+      });
+    });
+
+    document.querySelectorAll('.omnibar-mobile-launcher').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPanel('omnibar_mobile');
       });
     });
   }

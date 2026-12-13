@@ -98,7 +98,7 @@
 }
 
 .site-main:has(.case-study) {
-  padding-top: clamp(74px, 9vh, 88px);
+  padding-top: clamp(64px, 7vh, 76px);
 }
 
 /* -------------------------------------------------------
@@ -148,6 +148,9 @@
 /* Keep solid sandstone backdrop active on subpages so scrolling headings/metrics never bleed through */
 body:not(.is-home) .site-header::before {
   opacity: 1;
+  background: var(--bg, #F2EBE3);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .site-header.is-scrolled::before {
@@ -568,33 +571,35 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
   }
   .site-header__inner {
     height: 44px;
-    padding: 0 14px;
+    padding: 0 6px;
+  }
+  .site-header__role {
+    display: none;
+  }
+  .site-header__copy-prefix {
+    display: none;
   }
   .site-header__nav {
     gap: 8px;
   }
   .site-header__link {
-    font-size: 0.80rem;
+    font-size: 0.8125rem;
     min-height: 44px;
-    padding: 0 5px;
+    padding: 0 4px;
   }
 }
 
 @media (max-width: 440px) {
-  /* Keep primary Work, About, Resume, and Email >=44px tall; LinkedIn stays accessible in the mobile footer */
   .site-header__inner {
-    padding: 0 4px;
-  }
-  .site-header__link[href*="linkedin"] {
-    display: none;
+    padding: 0 2px;
   }
   .site-header__nav {
-    gap: 2px;
+    gap: 6px;
   }
   .site-header__link {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     min-height: 44px;
-    padding: 0 4px;
+    padding: 0 2px;
   }
 }
 

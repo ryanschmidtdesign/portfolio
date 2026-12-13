@@ -128,6 +128,7 @@
   --radius-sm: 3px;
   --radius-md: 4px;
   --radius-lg: 4px;
+  --radius-sheet: 12px;
   --radius-pill: 999px;
 
   --focus-outline-offset: 3px;
@@ -171,8 +172,13 @@
   /* Obsidian Architecture System (Smoked Black Glass & Polished Basalt) */
   --obsidian-bg: #141210;
   --obsidian-glass: rgba(18, 15, 13, 0.88);
-  --obsidian-border: rgba(255, 255, 255, 0.11);
-  --obsidian-border-strong: rgba(255, 255, 255, 0.19);
+  --obsidian-dock: rgba(24, 19, 16, 0.92);
+  --obsidian-elevated: #201B18;
+  --obsidian-border: rgba(255, 255, 255, 0.14);
+  --obsidian-border-strong: rgba(255, 255, 255, 0.22);
+  --obsidian-text: #F7F5F2;
+  --obsidian-text-muted: #A8A29E;
+  --obsidian-accent-hover: #B54E28;
 
   /* KPI system */
   --kpi-gap: 3.25rem;

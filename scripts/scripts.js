@@ -543,6 +543,18 @@
       return baseText;
     }
 
+    let lightboxCloseTimer = null;
+
+    function finishCloseLightbox() {
+      if (!lightboxEl || lightboxEl.classList.contains('is-open')) return;
+      lightboxEl.hidden = true;
+      if (mediaSlot) mediaSlot.innerHTML = '';
+      if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+      }
+    }
+
     function closeLightbox() {
       if (!lightboxEl || lightboxEl.hidden) return;
       const activeVideo = mediaSlot && mediaSlot.querySelector('video');
@@ -560,21 +572,44 @@
       sourceVideoEl = null;
       sourceVideoWasPlaying = false;
 
+      if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+      }
+
       lightboxEl.classList.remove('is-open');
-      lightboxEl.hidden = true;
       document.body.classList.remove('rs-lightbox-open');
       lightboxInertSiblings.forEach((el) => { el.inert = false; });
       lightboxInertSiblings = [];
-      if (mediaSlot) mediaSlot.innerHTML = '';
 
       if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
         lastFocusedEl.focus();
       }
       lastFocusedEl = null;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        finishCloseLightbox();
+      } else {
+        const onEnd = (e) => {
+          if (e.target !== lightboxEl || e.propertyName !== 'opacity') return;
+          lightboxEl.removeEventListener('transitionend', onEnd);
+          finishCloseLightbox();
+        };
+        lightboxEl.addEventListener('transitionend', onEnd);
+        lightboxCloseTimer = setTimeout(() => {
+          lightboxEl.removeEventListener('transitionend', onEnd);
+          finishCloseLightbox();
+        }, 210);
+      }
     }
 
     openLightbox = function ({ type, src, alt, caption, videoEl }) {
       ensureLightbox();
+      if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+      }
       lastFocusedEl = document.activeElement;
       mediaSlot.innerHTML = '';
 
@@ -751,17 +786,22 @@
         wrap.appendChild(video);
       }
 
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      pill.className = 'video-loop-pill';
-      wrap.appendChild(pill);
+      const bar = document.createElement('div');
+      bar.className = 'case-study-video-bar';
 
       const zoomPill = document.createElement('button');
       zoomPill.type = 'button';
       zoomPill.className = 'video-zoom-pill';
       zoomPill.setAttribute('aria-label', 'Expand video in enlarged view');
       zoomPill.innerHTML = `${EXPAND_ICON}<span>Expand</span>`;
-      wrap.appendChild(zoomPill);
+      bar.appendChild(zoomPill);
+
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'video-loop-pill';
+      bar.appendChild(pill);
+
+      wrap.insertBefore(bar, video);
 
       const openVideoZoom = () => {
         if (typeof openLightbox !== 'function') return;
@@ -1349,14 +1389,14 @@ setTimeout(() => {
     }
   }
 
-  // 3. Surface understated "Read" continuity indicator on homepage cards on return visits
+  // 3. Surface understated "Read" continuity indicator inline in homepage card footer on return visits
   if (document.body.classList.contains('is-home')) {
     const completed = readSet();
     if (completed.size > 0) {
       document.querySelectorAll('.home-project-card').forEach((card) => {
         const link = card.querySelector('.home-project-card__link');
-        const media = card.querySelector('.home-project-card__media');
-        if (!link || !media) return;
+        const ctaRow = card.querySelector('.home-project-card__cta-row') || card.querySelector('.home-project-card__footer');
+        if (!link || !ctaRow) return;
         const slug = getCaseSlugFromPath(link.getAttribute('href'));
         if (!slug || !completed.has(slug)) return;
         if (card.querySelector('.home-project-card__read-badge')) return;
@@ -1366,7 +1406,12 @@ setTimeout(() => {
         badge.className = 'home-project-card__read-badge';
         badge.setAttribute('aria-label', 'Previously read');
         badge.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.2 8.5 6.5 11.8 12.8 4.6"/></svg><span>Read</span>';
-        media.appendChild(badge);
+        const ctaEl = ctaRow.querySelector('.home-project-card__cta');
+        if (ctaEl) {
+          ctaRow.insertBefore(badge, ctaEl);
+        } else {
+          ctaRow.appendChild(badge);
+        }
       });
     }
   }

@@ -110,9 +110,6 @@
 
                 .rs-cmd-search:focus-within {
                     border-bottom-color: var(--accent-btn-fill, #AC4925);
-                    box-shadow: inset 0 -2px 0 var(--accent-btn-fill, #AC4925);
-                    outline: 2px solid var(--accent-btn-fill, #AC4925);
-                    outline-offset: -2px;
                 }
 
                 .rs-cmd-search-icon {
@@ -155,6 +152,7 @@
                 }
 
                 .rs-cmd-esc {
+                    position: relative;
                     display: inline-flex;
                     align-items: center;
                     padding: 3px 6px;
@@ -170,6 +168,16 @@
                     user-select: none;
                     cursor: pointer;
                     transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms cubic-bezier(0.16, 1, 0.3, 1), transform 90ms cubic-bezier(0.16, 1, 0.3, 1);
+                }
+
+                .rs-cmd-esc::after {
+                    content: "";
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    min-width: 40px;
+                    min-height: 40px;
                 }
 
                 .rs-cmd-esc:hover,
