@@ -741,12 +741,29 @@ export function initDeskScene3D(options = {}) {
     const obRect = omnibarEl ? omnibarEl.getBoundingClientRect() : null;
 
     const DESK_WIDTH_IN_SCENE = 936;
-    const targetDeskW = Math.min(720, Math.max(280, viewW - 24));
-    const scale = targetDeskW / DESK_WIDTH_IN_SCENE;
-    drawW = SCENE_W * scale;
-    drawH = SCENE_H * scale;
-    drawX = (viewW - drawW) * 0.5;
-    drawY = isDesktop ? viewH - drawH + 130 : Math.max(0, viewH - drawH);
+    const widthTargetDeskW = Math.min(720, Math.max(280, viewW - 24));
+    let scale = widthTargetDeskW / DESK_WIDTH_IN_SCENE;
+    if (isDesktop) {
+      const workEl = document.querySelector('.home-section#work');
+      const cardsBottom = workEl ? workEl.getBoundingClientRect().bottom : 0;
+      const VISIBLE_BOTTOM_Y = SCENE_H - 169;
+      const HEAD_TO_BOTTOM = VISIBLE_BOTTOM_Y - HEAD_BOUNDS.y0;
+      const MIN_HEAD_GAP = 26;
+      if (cardsBottom > 0) {
+        const availH = viewH - cardsBottom - MIN_HEAD_GAP;
+        scale = availH > 0 ? Math.max(0.42, Math.min(scale, availH / HEAD_TO_BOTTOM)) : 0.42;
+      }
+      drawW = SCENE_W * scale;
+      drawH = SCENE_H * scale;
+      drawX = (viewW - drawW) * 0.5;
+      drawY = viewH - VISIBLE_BOTTOM_Y * scale;
+      document.documentElement.style.setProperty('--desk-rendered-w', `${(DESK_WIDTH_IN_SCENE * scale).toFixed(1)}px`);
+    } else {
+      drawW = SCENE_W * scale;
+      drawH = SCENE_H * scale;
+      drawX = (viewW - drawW) * 0.5;
+      drawY = Math.max(0, viewH - drawH);
+    }
 
     container.style.setProperty('--stage-left', `${((drawX / viewW) * 100).toFixed(4)}%`);
     container.style.setProperty('--stage-top', `${((drawY / viewH) * 100).toFixed(4)}%`);

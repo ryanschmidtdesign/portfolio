@@ -1404,9 +1404,13 @@ setTimeout(() => {
         card.classList.add('is-read');
         const badge = document.createElement('span');
         badge.className = 'home-project-card__read-badge';
-        badge.setAttribute('aria-label', 'Previously read');
-        badge.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.2 8.5 6.5 11.8 12.8 4.6"/></svg><span>Read</span>';
+        badge.setAttribute('aria-label', 'Previously viewed');
+        badge.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.2 8.5 6.5 11.8 12.8 4.6"/></svg><span>Viewed</span>';
         const ctaEl = ctaRow.querySelector('.home-project-card__cta');
+        const ctaLabel = ctaEl ? ctaEl.querySelector('span') : null;
+        if (ctaLabel) {
+          ctaLabel.textContent = 'Read again';
+        }
         if (ctaEl) {
           ctaRow.insertBefore(badge, ctaEl);
         } else {

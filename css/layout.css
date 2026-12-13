@@ -206,9 +206,9 @@ body:not(.is-home) .site-header::before {
 
 .site-header__sep {
   display: inline-block;
-  color: rgba(28, 22, 18, 0.22);
+  color: rgba(28, 22, 18, 0.42);
   font-size: 0.75rem;
-  font-weight: 300;
+  font-weight: 400;
   margin: 0 1px;
   user-select: none;
   transition: opacity 200ms var(--ease-desk);

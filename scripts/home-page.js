@@ -615,7 +615,7 @@
     const bootScene = () => {
       if (sceneBooted) return;
       sceneBooted = true;
-      import('./desk-scene.js?v=178')
+      import('./desk-scene.js?v=184')
         .then((mod) => {
           if (mod && typeof mod.initDeskScene3D === 'function') {
             scene3DController = mod.initDeskScene3D({
