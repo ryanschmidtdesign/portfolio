@@ -21,24 +21,15 @@
     <meta name="theme-color" content="#F2EBE3">
 
     <!-- Performance hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-
-    <link rel="preload" as="image" href="/assets/case-studies/dashboards/dashboard-hero-ai.webp?v=177" type="image/webp">
-
-    <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
-      rel="stylesheet" />
+    <link rel="preload" as="image" href="/assets/case-studies/dashboards/dashboard-hero-ai.webp?v=177" type="image/webp" fetchpriority="high">
 
     <!-- CSS -->
+    <link rel="stylesheet" href="/css/fonts.css?v=180">
     <link rel="stylesheet" href="/css/tokens.css?v=179">
-    <link rel="stylesheet" href="/css/base.css?v=179">
-    <link rel="stylesheet" href="/css/layout.css?v=178">
-    <link rel="stylesheet" href="/css/components.css?v=179">
-    <link rel="stylesheet" href="/css/pages.css?v=179">
+    <link rel="stylesheet" href="/css/base.css?v=180">
+    <link rel="stylesheet" href="/css/layout.css?v=180">
+    <link rel="stylesheet" href="/css/components.css?v=180">
+    <link rel="stylesheet" href="/css/pages.css?v=180">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -69,6 +60,8 @@
         "https://www.linkedin.com/in/ryan-f-schmidt/",
         "https://github.com/ryanschmidtdesign"
       ],
+      "worksFor": { "@type": "Organization", "name": "i4cp" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Clarion University of Pennsylvania" },
       "homeLocation": {
         "@type": "Place",
         "name": "Austin, TX"
@@ -110,7 +103,7 @@
       "description": "Case study: Custom operational dashboards. 71% multi-dashboard adoption.",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png",
+        "url": "https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png?v=2",
         "width": 1440,
         "height": 754
       },
@@ -146,7 +139,7 @@
       "inLanguage": "en-US",
       "image": {
         "@type": "ImageObject",
-        "url": "https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png",
+        "url": "https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png?v=2",
         "width": 1440,
         "height": 754
       },
@@ -219,7 +212,7 @@
     <meta property="og:title" content="Custom Dashboards &amp; AI Reporting — Ryan Schmidt">
     <meta property="og:description" content="Case study: Operational dashboard surfacing high-frequency tasks and prioritized alerts. 71% multi-dashboard adoption.">
     <meta property="og:url" content="https://ryanschmidt.design/pages/dashboard">
-    <meta property="og:image" content="https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png">
+    <meta property="og:image" content="https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png?v=2">
     <meta property="og:image:alt" content="Custom dashboard showing role-based templates and live metric tiles">
     <meta property="og:image:width" content="1440">
     <meta property="og:image:height" content="754">
@@ -230,7 +223,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Custom Dashboards &amp; AI Reporting — Ryan Schmidt">
     <meta name="twitter:description" content="Case study: Operational dashboard surfacing high-frequency tasks and prioritized alerts. 71% multi-dashboard adoption.">
-    <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png">
+    <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/dashboards/dashboard-hero-ai.png?v=2">
     <meta name="twitter:image:alt" content="Custom dashboard showing role-based templates and live metric tiles">
     <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
   <script type="speculationrules">
@@ -754,6 +747,13 @@
               How connecting warehouse receiving to active project schedules unblocked five enterprise pilot deals and contributed to +8% platform ARR.
             </p>
           </a>
+          <div class="case-study-pager-meta">
+            <a href="/pages/ai-coding-portfolio">← Previous: Building My Portfolio in Code</a>
+            <div class="case-study-pager-meta__group">
+              <a href="/">All work</a>
+              <a href="/pages/about">About Ryan</a>
+            </div>
+          </div>
         </nav>
 
       </article>
@@ -783,23 +783,9 @@
 
     <!-- Consolidated JavaScript -->
     <script src="/scripts/cli-mode.js?v=179" defer></script>
-    <script src="/scripts/scripts.js?v=178" defer></script>
+    <script src="/scripts/scripts.js?v=180" defer></script>
     <script src="/scripts/magnetic.js?v=92" defer></script>
-    <script src="/scripts/rs-chat-widget.js?v=179" defer></script>
-    <!-- Utility Footer Landmark -->
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <a class="site-footer-brand" href="/">
-          <img src="/favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
-          Ryan Schmidt: Senior Product Designer
-        </a>
-        <div>
-          <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
-          <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-          <p>&copy; 2026 Ryan Schmidt</p>
-        </div>
-      </div>
-    </footer>
+    <script src="/scripts/rs-chat-widget.js?v=180" defer></script>
   </body>
 </html>
 

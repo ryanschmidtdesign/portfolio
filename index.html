@@ -46,27 +46,19 @@
   <meta name="theme-color" content="#F2EBE3">
 
   <!-- Performance hints -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preload" as="image" href="assets/desk-scene/scene-bg.webp?v=159" media="(min-width: 1024px)">
-  <link rel="preload" as="image" href="assets/desk-scene/tuxedo-cat.webp?v=159" media="(min-width: 1024px)">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-neck-bed.webp?v=159" media="(min-width: 1024px)">
-  <link rel="preload" as="image" href="assets/desk-scene/ryan-body.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="/assets/desk-scene/scene-bg.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="/assets/desk-scene/tuxedo-cat.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="/assets/desk-scene/ryan-neck-bed.webp?v=159" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="/assets/desk-scene/ryan-body.webp?v=159" media="(min-width: 1024px)">
   <link rel="preload" as="image" href="/assets/desk-scene/ryan-head.webp?v=159" media="(min-width: 1024px)">
 
-  <!-- Fonts (IBM Plex Sans + IBM Plex Mono — only above-the-fold weights, standard load to minimize FOUT CLS) -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-
   <!-- CSS -->
+  <link rel="stylesheet" href="/css/fonts.css?v=180">
   <link rel="stylesheet" href="/css/tokens.css?v=179">
-  <link rel="stylesheet" href="/css/base.css?v=179">
-  <link rel="stylesheet" href="/css/layout.css?v=178">
-  <link rel="stylesheet" href="/css/components.css?v=179">
-  <link rel="stylesheet" href="/css/pages.css?v=179">
+  <link rel="stylesheet" href="/css/base.css?v=180">
+  <link rel="stylesheet" href="/css/layout.css?v=180">
+  <link rel="stylesheet" href="/css/components.css?v=180">
+  <link rel="stylesheet" href="/css/pages.css?v=180">
   <link rel="stylesheet" href="/css/utilities.css?v=160">
 
   <!-- Icons & manifest -->
@@ -146,9 +138,9 @@
             "description": "Portfolio of Ryan Schmidt, Senior Product Designer. Case studies: Custom Dashboards & AI Reporting, Inventory & Purchase Orders, i4cp Member Portal & AI Research Discovery, and Building My Portfolio in Code.",
             "primaryImageOfPage": {
               "@type": "ImageObject",
-              "url": "https://ryanschmidt.design/assets/images/family-pic.jpg",
-              "width": 600,
-              "height": 800
+              "url": "https://ryanschmidt.design/assets/logo/og-image.png?v=2",
+              "width": 1200,
+              "height": 630
             },
             "mainEntity": {
               "@type": "ItemList",
@@ -711,7 +703,7 @@
             <div class="home-project-card__eyebrow-row">
               <span class="home-project-eyebrow">THIS SITE</span>
               <span class="home-project-card__dot" aria-hidden="true">·</span>
-              <span class="home-project-metric">99/100 Speed · 74 tests</span>
+              <span class="home-project-metric">&lt;300ms load · 74 guardrail tests</span>
             </div>
             <h3 class="home-project-card__title">
               <a href="/pages/ai-coding-portfolio" class="home-project-card__link">Building My Portfolio in Code</a>
@@ -767,26 +759,11 @@
     </div>
   </div>
 
-  <!-- SEO Landmark Footer (visually hidden) -->
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <a class="site-footer-brand" href="/">
-        <img src="./favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
-        Ryan Schmidt: Senior Product Designer
-      </a>
-      <div>
-        <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-        <p>&copy; 2026 Ryan Schmidt</p>
-      </div>
-    </div>
-  </footer>
-
   <script src="/scripts/cli-mode.js?v=179" defer></script>
   <script src="/scripts/magnetic.js?v=92" defer></script>
-  <script src="/scripts/scripts.js?v=178" defer></script>
+  <script src="/scripts/scripts.js?v=180" defer></script>
   <script src="/scripts/home-page.js?v=178" defer></script>
-  <script src="/scripts/rs-chat-widget.js?v=179" defer></script>
+  <script src="/scripts/rs-chat-widget.js?v=180" defer></script>
 </body>
 
 </html>

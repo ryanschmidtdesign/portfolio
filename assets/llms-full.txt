@@ -1,6 +1,6 @@
 # Ryan Schmidt: Senior Product Designer
 
-> Ryan Schmidt is a Senior Product Designer (sole product designer at i4cp; previously D-Tools) focused on information architecture, member experience, and AI-augmented product UX. He turns messy research and legacy interfaces into systems that scale, with measurable outcomes like task success, component reuse, and adoption. Strengths sit at the seam of design and engineering: token-first design systems, prototyping in code, and AI tooling like Cursor and Claude Code. Based in Austin, TX.
+> Ryan Schmidt is a Senior Product Designer (sole product designer at i4cp; previously D-Tools) focused on information architecture, member experience, and AI-augmented product UX. He turns messy research and legacy interfaces into systems that scale, with measurable outcomes like task success, component reuse, and adoption. Strengths sit at the seam of design and engineering: token-first design systems, prototyping in code, and AI tooling like Cursor, Claude Code, and Antigravity. Based in Austin, TX.
 
 ## Site map
 
@@ -27,7 +27,7 @@
 
 Sole designer at i4cp. Owns the design system, UX standards, and shapes product decisions early. Writes PRDs, influences the roadmap, and plays a big role in product and UX strategy.
 
-At D-Tools, led weekly design reviews with 5 designers and 6 PMs. Scaled the design system to 100+ production components with 92% engineer adoption across 5 B2B Cloud modules as active users grew from 6,500 to 18,000. Built a design review system that surfaced disagreements early enough to change direction.
+At D-Tools, led weekly design reviews with 5 designers and 6 PMs, partnering with 10+ engineers across D-Tools and i4cp. Scaled the design system to 100+ production components with 92% engineer adoption across 5 B2B Cloud modules as active users grew from 6,500 to 18,000. Built a design review system that surfaced disagreements early enough to change direction.
 
 Key timeline:
 - Feb 2026 – Present: CX/UX Designer (Sole Product Designer) at i4cp
@@ -39,7 +39,7 @@ Key timeline:
 
 ### Builder
 
-Makes the shift from designing interfaces to building them. Uses Cursor and Claude Code to take product from concept through to staging without an engineering handoff. This portfolio is entirely hand-coded: no templates, no CMS, no static site generator.
+Makes the shift from designing interfaces to building them. Uses Cursor, Claude Code, and Antigravity to prototype in the browser without waiting on static handoffs. This portfolio is entirely hand-coded: no templates, no CMS, no static site generator.
 
 Built a custom AI chat assistant powered by Gemini + in-memory chunked knowledge retrieval (66 curated chunks) that answers questions about Ryan's work, case studies, and role fit.
 
@@ -134,7 +134,7 @@ https://ryanschmidt.design/pages/ai-coding-portfolio
 
 **Role:** Sole Designer & Builder: visual design, semantic HTML, modular CSS tokens, vanilla JS, and serverless Gemini RAG assistant on Vercel.
 
-**Stack:** HTML, CSS, JavaScript. Tools: Cursor, Claude Code, Vercel, GitHub.
+**Stack:** HTML, CSS, JavaScript. Tools: Cursor, Claude Code, Antigravity, Gemini API, Vercel, GitHub.
 
 **Approach:** Built directly in HTML, CSS, and JavaScript with AI coding tools constrained by explicit rules and design tokens. Working in the browser allowed testing responsive layouts and keyboard interactions under real rendering conditions.
 
@@ -183,7 +183,7 @@ Endpoint: POST /api/chat
 
 Information architecture, Design systems, Onboarding and member experience, Content discovery, Data visualization, UX strategy, Design tokens, Prototyping in code, Research synthesis, AI-augmented product UX.
 
-Engineering skills: HTML, CSS, JavaScript, React fundamentals, working knowledge of TypeScript, Tailwind, Radix, and shadcn. AI tooling: Cursor, Claude Code.
+Engineering skills: HTML, CSS, and JavaScript. AI tooling: Cursor, Claude Code, Antigravity, and Gemini API.
 
 ## Languages
 

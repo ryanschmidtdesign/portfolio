@@ -2471,18 +2471,27 @@ body.is-omnibar-focused .desk-monitor__thinking {
 }
 
 .home-project-card__read-badge {
-  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.60rem;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.60rem;
-  font-weight: var(--weight-medium, 500);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #44604E;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.94);
+  border: 1px solid rgba(28, 22, 18, 0.14);
+  box-shadow: 0 1px 4px rgba(28, 20, 15, 0.10);
+  color: #2D4A38;
   opacity: 1;
   white-space: nowrap;
+  pointer-events: none;
 }
 
 .home-project-card__read-badge svg {
@@ -2858,6 +2867,7 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
 
 .home-omnibar-cmdk {
   position: static;
+  min-width: 24px;
   height: 30px;
   padding: 0 2px;
   background: transparent;
@@ -2865,6 +2875,7 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   transition: transform var(--dur-press, 100ms) var(--ease-out-strong);
 }
 
@@ -3061,8 +3072,14 @@ body.rs-chat-drawer-open .subpage-omnibar-dock {
   }
 }
 
+@media (max-width: 1023px) {
+  body.is-home main {
+    padding-bottom: 84px;
+  }
+}
+
 body:not(.is-home) main {
-  padding-bottom: var(--space-5);
+  padding-bottom: 96px;
 }
 
 /* About page metric & timeline spacing utilities (replaces inline styles) */
@@ -3098,27 +3115,10 @@ body:not(.is-home) main {
   text-decoration-color: currentColor;
 }
 
-/* H6: Subtle Window-Beam Ambient Dust Motes Canvas */
-.desk-dust-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.85;
-}
-
 /* H7: Interactive Cat Micro-Delight Hit Target */
 @media (min-width: 1024px) and (pointer: fine) {
   #desk-cat-layer {
     pointer-events: auto;
     cursor: pointer;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .desk-dust-canvas {
-    display: none !important;
   }
 }

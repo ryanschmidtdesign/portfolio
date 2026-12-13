@@ -13,23 +13,13 @@
   <meta name="theme-color" content="#F2EBE3">
   <meta name="prerender-status" content="404">
 
-  <!-- Performance hints -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-
-  <!-- Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
-    rel="stylesheet" />
-
   <!-- Design System -->
+  <link rel="stylesheet" href="/css/fonts.css?v=180">
   <link rel="stylesheet" href="/css/tokens.css?v=179">
-  <link rel="stylesheet" href="/css/base.css?v=179">
-  <link rel="stylesheet" href="/css/layout.css?v=178">
-  <link rel="stylesheet" href="/css/components.css?v=179">
-  <link rel="stylesheet" href="/css/pages.css?v=179">
+  <link rel="stylesheet" href="/css/base.css?v=180">
+  <link rel="stylesheet" href="/css/layout.css?v=180">
+  <link rel="stylesheet" href="/css/components.css?v=180">
+  <link rel="stylesheet" href="/css/pages.css?v=180">
   <link rel="stylesheet" href="/css/utilities.css?v=160">
 
   <!-- Icons & manifest -->
@@ -44,7 +34,7 @@
   <meta property="og:title" content="Page not found: Ryan Schmidt">
   <meta property="og:description" content="The requested page could not be found on Ryan Schmidt’s portfolio. Explore featured SaaS case studies, systems architecture, and UX engineering work.">
   <meta property="og:url" content="https://ryanschmidt.design/404">
-  <meta property="og:image" content="https://ryanschmidt.design/assets/logo/og-image.png">
+  <meta property="og:image" content="https://ryanschmidt.design/assets/logo/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
@@ -54,7 +44,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page not found: Ryan Schmidt">
   <meta name="twitter:description" content="The requested page could not be found on Ryan Schmidt’s portfolio. Explore featured SaaS case studies, systems architecture, and UX engineering work.">
-  <meta name="twitter:image" content="https://ryanschmidt.design/assets/logo/og-image.png">
+  <meta name="twitter:image" content="https://ryanschmidt.design/assets/logo/og-image.png?v=2">
 
   <style>
     body.is-404 {
@@ -234,14 +224,6 @@
       border: 1px solid var(--border, rgba(28, 22, 18, 0.12));
       color: var(--text-secondary, #5C554E);
     }
-
-    .notfound-footer {
-      position: fixed;
-      bottom: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted, #70665D);
-    }
   </style>
 </head>
 <body class="is-404">
@@ -269,8 +251,6 @@
       </button>
     </nav>
   </main>
-
-  <footer class="notfound-footer">&copy; 2026 Ryan Schmidt</footer>
 
   <script>
     (function () {

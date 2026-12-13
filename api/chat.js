@@ -1551,12 +1551,12 @@ function buildEvidenceByRoleContext(kb, lastUserMsg = "") {
     strengths: [
       "Open to Associate or Mid-level Product Management roles alongside Senior/Lead/Staff Product Designer and UX Engineer roles.",
       "Authors PRDs and prompt specs and shapes roadmap priorities directly with executive stakeholders.",
-      "Validates product requirements early using coded Cursor prototypes before engineering commits sprint capacity."
+      "Validates product requirements early using coded browser prototypes before engineering commits sprint capacity."
     ],
     proof: [
-      "At i4cp, established the first user research practice, authored PRDs/prompt specs, and prioritized roadmap work around the Ahri conversational AI search experience (+500% AI sessions, 2x Ahri daily active users).",
+      "At i4cp, authored PRDs/prompt specs and prioritized roadmap work around the Ahri conversational AI search experience (+500% AI sessions, 2x Ahri daily active users).",
       "At D-Tools, partnered closely with PMs on discovery, scoping, and delivery across five Cloud modules (Custom Dashboards & AI Reporting: 71% multi-dashboard adoption and +64% sustained dashboard views; Inventory & Purchase Orders MVP: +8% platform ARR).",
-      "Shipped HTML/CSS/JS prototypes in Cursor to validate requirements before engineering builds, saving ~4 hours of engineering QA per week."
+      "Built HTML/CSS/JS prototypes in Cursor, Claude Code, and Antigravity to validate requirements early with engineering."
     ]
   };
   const matched = roleMatchers
@@ -1694,9 +1694,9 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
       return assistantPayload({
         answer: [
           "Alongside Senior, Lead, and Staff Product Designer and UX Engineer roles, Ryan is also open to **Associate or Mid-level Product Management** roles where hands-on discovery, requirements validation, and close engineering partnership matter.",
-          "- At **i4cp**, he authored PRDs and prompt specs, built the organization's first user research practice, and worked with executive stakeholders on roadmap prioritization around [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% AI sessions** and **2× Ahri daily active users**).",
+          "- At **i4cp**, he authored PRDs and prompt specs and worked with executive stakeholders on roadmap prioritization around [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% AI sessions** and **2× Ahri daily active users**).",
           "- At **D-Tools**, he partnered closely with PMs on discovery, scoping, and delivery across five Cloud modules, helping ship [Custom Dashboards & AI Reporting](/pages/dashboard) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**) and the [Inventory & Purchase Orders MVP](/pages/inventory) (**+8% platform ARR**).",
-          "- He also validates product requirements early with coded prototypes in Cursor before engineering builds, saving roughly 4 hours of engineering QA per week."
+          "- He also validates product requirements early with coded browser prototypes in Cursor, Claude Code, and Antigravity alongside engineering."
         ].join("\n"),
         suggested_pills: [
           "Walk me through the i4cp Member Portal overhaul",
@@ -1718,7 +1718,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
         `Ryan is a strong match ${targetPhrase} because he pairs nearly 6 years of enterprise B2B systems design with hands-on front-end engineering.`,
         "- At **i4cp**, he rebuilt the member portal's information architecture and elevated the Ahri conversational AI assistant into the primary search bar, driving **+500% more AI sessions** and doubling Ahri daily active users.",
         "- At **D-Tools**, he authored a token-first design system of **100+ components** that reached **92% engineer adoption** across five Cloud modules.",
-        "- He also shipped **Custom Dashboards & AI Reporting** (**71% multi-dashboard adoption**, **+64% sustained dashboard views**) and **Inventory & Purchase Orders** (**+8% platform ARR**), working directly in production HTML, CSS, JavaScript, and React alongside engineering."
+        "- He also shipped **Custom Dashboards & AI Reporting** (**71% multi-dashboard adoption**, **+64% sustained dashboard views**) and **Inventory & Purchase Orders** (**+8% platform ARR**), partnering with 10+ engineers across D-Tools and i4cp using HTML, CSS, and JavaScript prototypes."
       ].join("\n"),
       suggested_pills: [
         "Walk me through the i4cp Member Portal overhaul",
@@ -1775,7 +1775,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
 
   if (/\b(design system|tokens?|component library|figma variables)\b/i.test(t)) {
     return assistantPayload({
-      answer: "Ryan built and governed a token-first design system of **100+ accessible components** at D-Tools, aligning Figma variables directly with CSS and React tokens in code. By pairing clear documentation with code-aligned primitives, the system reached **92% engineer adoption** across five Cloud modules.",
+      answer: "Ryan built and governed a token-first design system of **100+ accessible components** at D-Tools, aligning Figma variables directly with CSS tokens in code. By pairing clear documentation with code-aligned primitives, the system reached **92% engineer adoption** across five Cloud modules.",
       suggested_pills: [
         "How does Ryan work between Figma and production code?",
         "Show me the Custom Dashboards & AI Reporting case study"
@@ -1789,7 +1789,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
   // 4. Intent-based conversational answers
   if (intent === "ux_engineer_fit" || intent === "technical_depth") {
     return assistantPayload({
-      answer: "Ryan works across the full design-to-code spectrum: he architects systems in Figma and builds production-grade HTML, CSS, JavaScript, and React components directly in the repo using AI-native workflows like Cursor and Claude Code. At D-Tools, that fluency helped his **100+ component token system** reach **92% engineer adoption**, and on [Building My Portfolio in Code](/pages/ai-coding-portfolio) he engineered the entire front-end and RAG assistant end-to-end.",
+      answer: "Ryan works across the full design-to-code spectrum: he architects systems in Figma and builds browser prototypes and modular front-end code in HTML, CSS, and JavaScript using AI-native workflows like Cursor, Claude Code, and Antigravity (with Gemini API powering the portfolio assistant). At D-Tools, that fluency helped his **100+ component token system** reach **92% engineer adoption**, and on [Building My Portfolio in Code](/pages/ai-coding-portfolio) he engineered the entire front-end and RAG assistant end-to-end.",
       suggested_pills: [
         "How did he build this portfolio and AI assistant?",
         "Walk me through the i4cp Member Portal overhaul"
@@ -2526,7 +2526,7 @@ VOICE & CRAFT
 - Never use formulaic closing questions like "Want the longer version?", "Want me to go deeper?", or "Should I expand?".
 
 CORE PHILOSOPHY & POSITIONING
-- Building designs in code as well as Figma is the modern standard for product design. Ryan bridges system architecture in Figma with production HTML, CSS, JavaScript, and React in code.
+- Building designs in code as well as Figma is the modern standard for product design. Ryan bridges system architecture in Figma with HTML, CSS, and JavaScript in code.
 - Target roles: Senior Product Designer, Lead Product Designer, Staff Product Designer, and UX Engineer. He is also open to Associate or Mid-level Product Management roles, grounded in his experience authoring PRDs and prompt specs and shaping roadmap priorities at i4cp, partnering with PMs on discovery and delivery across five Cloud modules at D-Tools, and validating product requirements early with coded Cursor prototypes.
 
 MULTI-TURN CONTINUITY & ADAPTIVE DEPTH
@@ -2597,14 +2597,17 @@ function setCorsHeaders(req, res) {
   const origin = req.headers?.origin || "";
   const isAllowed = origin === "https://ryanschmidt.design" ||
     origin === "https://www.ryanschmidt.design" ||
-    (origin.startsWith("https://ryanschmidt-portfolio") && origin.endsWith(".vercel.app")) ||
+    /^https:\/\/ryanschmidt-portfolio-[a-z0-9-]+-ryanschmidt1989-8863s-projects\.vercel\.app$/.test(origin) ||
     origin.startsWith("http://localhost:") ||
     origin.startsWith("http://127.0.0.1:");
-  
-  res.setHeader("Access-Control-Allow-Origin", isAllowed ? origin : "https://ryanschmidt.design");
+
+  if (isAllowed) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Vary", "Origin");
+  res.setHeader("Cache-Control", "no-store");
 }
 
 function sendChatResponse(res, wantsStream, payloadObj, alreadyOpenedStream = false) {

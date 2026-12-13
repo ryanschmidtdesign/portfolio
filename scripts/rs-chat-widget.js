@@ -1131,13 +1131,8 @@ if (savedHist.length > 0) {
   }
 
   function syncPanelModalState() {
-    if (isDesktopSidePane()) {
-      panel.removeAttribute('aria-modal');
-      applyMobileInert(false);
-    } else {
-      panel.setAttribute('aria-modal', 'true');
-      applyMobileInert(panel.classList.contains('open'));
-    }
+    panel.setAttribute('aria-modal', 'true');
+    applyMobileInert(panel.classList.contains('open'));
   }
 
   function startIdleResetTimer() {
@@ -1385,7 +1380,7 @@ if (savedHist.length > 0) {
   async function ensureKbLoaded() {
     if (state.kb) return state.kb;
     try {
-      const r = await fetch('/assets/portfolio-kb.json', { cache: 'force-cache' });
+      const r = await fetch('/assets/portfolio-kb.json?v=180');
       if (!r.ok) return null;
       const j = await r.json();
       state.kb = j;
@@ -1423,8 +1418,6 @@ if (savedHist.length > 0) {
   shadow.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
     if (!panel.classList.contains('open')) return;
-    // Desktop side-pane (>=1100px) is non-modal alongside page content; do not trap Tab
-    if (isDesktopSidePane()) return;
     const focusables = getFocusable();
     if (!focusables.length) return;
 
@@ -2115,6 +2108,7 @@ if (savedHist.length > 0) {
       function ensureStreamContainer() {
         if (streamBodyEl) return streamBodyEl;
         clearInterval(phraseInterval);
+        const hadStopFocus = shadow.activeElement?.classList?.contains('stop-btn');
         thinking.innerHTML = `
           <div class="msg-stream-body is-streaming"></div>
           <div class="msg-stream-footer">
@@ -2130,6 +2124,7 @@ if (savedHist.length > 0) {
               currentController.abort();
             }
           });
+          if (hadStopFocus) stopBtn.focus();
         }
         return streamBodyEl;
       }

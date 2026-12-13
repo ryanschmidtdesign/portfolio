@@ -66,7 +66,7 @@
     "one_liner": "Senior Product Designer who builds and tests coded prototypes in Cursor to resolve design questions before engineering starts.",
     "elevator_30s": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. He builds and tests coded prototypes in Cursor to resolve design questions before engineering starts. Sole designer at i4cp; previously owned UX across five D-Tools Cloud modules as the platform grew from 6,500 to 18,000 active users.",
     "bio_75_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. He builds and tests coded prototypes in Cursor to resolve design questions before engineering starts. Sole designer at i4cp; previously owned UX across five D-Tools Cloud modules as active users grew from 6,500 to 18,000. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
-    "bio_150_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. As the sole designer at i4cp (Institute for Corporate Productivity), he owns platform experience across the member portal and internal admin tools, designing Ahri conversational AI (+500% sessions and 2x daily active users), replacing legacy Bootstrap UI patterns with a CSS token system across 2 core platforms to give 4 developers one shared set of standardized components, and shipping coded prototypes in Cursor saving ~4 hours QA weekly. Previously, he owned UX across five D-Tools Cloud modules as the platform scaled from 6,500 to 18,000 active users, designing customizable executive dashboards and deterministic AI summaries (71% multi-dashboard adoption, +64% sustained weekly views), a unified inventory, purchasing, and receiving MVP (+8% recurring revenue, 8% YoY adoption growth), and a 100+ component design system with 92% engineering adoption. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
+    "bio_150_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. As the sole designer at i4cp (Institute for Corporate Productivity), he owns platform experience across the member portal and internal admin tools, designing Ahri conversational AI (+500% sessions and 2x daily active users), replacing legacy Bootstrap UI patterns with a CSS token system across 2 core platforms to give 4 developers one shared set of standardized components, and building coded prototypes in Cursor, Claude Code, and Antigravity. Previously, he owned UX across five D-Tools Cloud modules as the platform scaled from 6,500 to 18,000 active users, designing customizable executive dashboards and deterministic AI summaries (71% multi-dashboard adoption, +64% sustained weekly views), a unified inventory, purchasing, and receiving MVP (+8% recurring revenue, 8% YoY adoption growth), and a 100+ component design system with 92% engineering adoption. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
     "specialties": [
       "Information Architecture",
       "Design Systems",
@@ -92,9 +92,9 @@
       "design engineer",
       "prototyping in code",
       "Figma",
-      "React",
       "Cursor",
-      "Claude"
+      "Claude Code",
+      "Antigravity"
     ],
     "principles": [
       "**Clarity beats cleverness**",
@@ -256,8 +256,7 @@
     "summary": "Ryan codes, prototypes in the browser, and works comfortably alongside engineers. He sees the design-engineering boundary as a place to ship faster, not a wall.",
     "skills": [
       "HTML, CSS (including modern layout, custom properties, design tokens in CSS)",
-      "JavaScript and React fundamentals for prototyping and component work",
-      "Working knowledge of TypeScript, Tailwind, and component libraries like Radix and shadcn",
+      "JavaScript for browser prototyping and interactive component work",
       "Familiar with backend tradeoffs (Vercel, Netlify, serverless functions) for prototype-to-product handoff"
     ],
     "ai_tooling": [
@@ -279,8 +278,7 @@
       "highlights": [
         "Designed the conversational AI experience for Ahri, replacing legacy search with prompt-driven access to HR research and driving +500% sessions and 2x daily active users.",
         "Replaced rigid legacy Bootstrap UI patterns with a CSS token system across 2 core platforms, giving our 4 developers one shared set of standardized components.",
-        "Shipped HTML/CSS/JS prototypes to staging through Cursor so developers could work from functioning examples, saving approximately 4 hours of engineering QA per week.",
-        "Established the organization’s first user research practice and used findings to shape product priorities with executive stakeholders."
+        "Built HTML/CSS/JS prototypes in Cursor, Claude Code, and Antigravity so developers could work from functioning browser examples."
       ]
     },
     "prior": [
@@ -366,15 +364,13 @@
       "Research Ops",
       "Data Visualization",
       "Token Architecture",
-      "Figma to React handoff",
-      "HTML/CSS/JS"
+      "HTML/CSS/JS prototyping"
     ],
     "achievements_top": [
       "Drove **+500%** Ahri sessions and 2× Ahri daily active users after the i4cp Member Portal & AI Research Discovery overhaul.",
       "Grew design system to 100+ production components with **92% engineer adoption** across five Cloud modules.",
       "Increased sustained dashboard weekly views by **+64%** across consecutive quarters (**71% multi-dashboard adoption**).",
-      "Contributed to an **8% increase in recurring revenue** and **8% YoY adoption growth** after Inventory MVP.",
-      "Shipped coded prototypes to staging via Cursor, saving **~4 hours of engineering QA per week**."
+      "Contributed to an **8% increase in recurring revenue** and **8% YoY adoption growth** after Inventory MVP."
     ]
   },
   "cases": [
@@ -719,7 +715,7 @@
       "proof_points": [
         "Rebuilt the portfolio from scratch without templates or a CMS.",
         "Created reusable UI and code patterns across all case studies.",
-        "Integrated AI coding tools (Cursor, Gemini, Antigravity) into a repeatable workflow, not one-off generation.",
+        "Integrated AI coding tools (Cursor, Claude Code, Antigravity) into a repeatable workflow, with Gemini API powering the chat assistant.",
         "Built end-to-end features including the AI chat widget, SEO structure, and interactive home experience."
       ],
       "constraints": [
@@ -768,7 +764,7 @@
         {
           "id": "approach",
           "heading": "Approach",
-          "summary": "Treated the portfolio like a product build: Cursor for development, Gemini for debugging, Antigravity for alternate implementations."
+          "summary": "Treated the portfolio like a product build: Cursor, Claude Code, and Antigravity for development, modular CSS tokens, and Gemini API for the grounded assistant."
         },
         {
           "id": "system-architecture",
@@ -929,7 +925,6 @@
         "html",
         "css",
         "javascript",
-        "react",
         "component system"
       ]
     },
@@ -972,7 +967,7 @@
     },
     {
       "q": "Does Ryan code?",
-      "a": "Yes. HTML, CSS, JavaScript and React fundamentals, plus comfort with TypeScript, Tailwind, Radix, and shadcn. He prototypes in the browser and uses Cursor and Claude daily."
+      "a": "Yes — HTML, CSS, and JavaScript. He prototypes directly in the browser and uses Cursor, Claude Code, and Antigravity daily."
     },
     {
       "q": "Preferred ways of working?",
@@ -988,7 +983,7 @@
     },
     {
       "q": "Has Ryan managed or led design teams?",
-      "a": "Ryan has led design strategy and mentored designers (including 5 years as a UX Mentor at Designlab), but hasn't held a formal people-manager title. He's interested in growing into staff-level influence and is open to both IC and leadership-track roles."
+      "a": "Ryan has led design strategy and mentored designers (including 5 years as a Senior Design Critique Group Facilitator at Designlab), but hasn't held a formal people-manager title. He's interested in growing into staff-level influence and is open to both IC and leadership-track roles."
     },
     {
       "q": "Does Ryan work remotely?",
@@ -1069,11 +1064,11 @@
       ],
       "strengths": [
         "Prototypes in code and understands implementation tradeoffs.",
-        "Uses HTML, CSS, JavaScript, React fundamentals, Tailwind, Radix, shadcn, Cursor, and Claude.",
+        "Uses HTML, CSS, JavaScript, Cursor, Claude Code, and Antigravity.",
         "Can bridge design intent, component systems, and engineering feasibility."
       ],
       "proof": [
-        "Built this portfolio end-to-end in code with Cursor, Gemini, and Antigravity.",
+        "Built this portfolio end-to-end in code with Cursor, Claude Code, and Antigravity (Gemini API for chat).",
         "Partners early with engineers instead of relying on handoffs.",
         "Built AI chat features end-to-end, including prompts, KB, and routing."
       ]
@@ -1127,7 +1122,7 @@
       "proof": [
         "92% engineer adoption (100+ components)",
         "scaled across 5 Cloud modules",
-        "partnered with 10+ engineers"
+        "partnered with 10+ engineers across D-Tools and i4cp"
       ]
     },
     "ai_products": {
@@ -1592,9 +1587,6 @@
         "ai-coding-portfolio",
         "dashboard"
       ],
-      "react": [
-        "ai-coding-portfolio"
-      ],
       "code": [
         "ai-coding-portfolio",
         "dashboard"
@@ -1747,7 +1739,7 @@
     {
       "intent": "tools_and_stack",
       "prompt": "What tools does Ryan use?",
-      "answer": "Figma for design, IBM Plex Sans for everything he can get away with, and Cursor plus Claude for AI-assisted building. On the code side, HTML, CSS, JS, React fundamentals, Tailwind, Radix, and shadcn. Want the portfolio-build version or the AI-tooling version?"
+      "answer": "Figma for design, IBM Plex Sans for typography, and Cursor, Claude Code, and Antigravity for AI-assisted building (with Gemini API powering the chat assistant). On the code side, HTML, CSS, and JavaScript. Want the portfolio-build version or the AI-tooling version?"
     },
     {
       "intent": "process",

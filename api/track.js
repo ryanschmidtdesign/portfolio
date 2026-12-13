@@ -168,11 +168,13 @@ function setCorsHeaders(req, res) {
   const isAllowed =
     origin === "https://ryanschmidt.design" ||
     origin === "https://www.ryanschmidt.design" ||
-    (origin.startsWith("https://ryanschmidt-portfolio") && origin.endsWith(".vercel.app")) ||
+    /^https:\/\/ryanschmidt-portfolio-[a-z0-9-]+-ryanschmidt1989-8863s-projects\.vercel\.app$/.test(origin) ||
     origin.startsWith("http://localhost:") ||
     origin.startsWith("http://127.0.0.1:");
 
-  res.setHeader("Access-Control-Allow-Origin", isAllowed ? origin : "https://ryanschmidt.design");
+  if (isAllowed) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Vary", "Origin");

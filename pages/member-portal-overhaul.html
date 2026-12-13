@@ -20,22 +20,15 @@
     <meta name="theme-color" content="#F2EBE3">
 
     <!-- Performance hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-
-    <!-- Fonts (IBM Plex Sans + Newsreader editorial serif + IBM Plex Mono) -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
-      rel="stylesheet" />
+    <link rel="preload" as="image" href="/assets/case-studies/member-portal/design-highlights/Home_new.webp?v=2" type="image/webp" fetchpriority="high">
 
     <!-- CSS -->
+    <link rel="stylesheet" href="/css/fonts.css?v=180">
     <link rel="stylesheet" href="/css/tokens.css?v=179">
-    <link rel="stylesheet" href="/css/base.css?v=179">
-    <link rel="stylesheet" href="/css/layout.css?v=178">
-    <link rel="stylesheet" href="/css/components.css?v=179">
-    <link rel="stylesheet" href="/css/pages.css?v=179">
+    <link rel="stylesheet" href="/css/base.css?v=180">
+    <link rel="stylesheet" href="/css/layout.css?v=180">
+    <link rel="stylesheet" href="/css/components.css?v=180">
+    <link rel="stylesheet" href="/css/pages.css?v=180">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -65,6 +58,8 @@
         "https://www.linkedin.com/in/ryan-f-schmidt/",
         "https://github.com/ryanschmidtdesign"
       ],
+      "worksFor": { "@type": "Organization", "name": "i4cp" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Clarion University of Pennsylvania" },
       "homeLocation": {
         "@type": "Place",
         "name": "Austin, TX"
@@ -228,7 +223,7 @@
     <meta name="twitter:title" content="i4cp Member Portal &amp; AI Research Discovery — Ryan Schmidt">
     <meta name="twitter:description" content="Case study: Reworked navigation and research discovery around member priorities. After launch, Ahri sessions increased 500% and daily active users doubled.">
     <meta name="twitter:image" content="https://ryanschmidt.design/assets/case-studies/member-portal/design-highlights/Home_new-og.jpg?v=2">
-    <meta name="twitter:image:alt" content="i4cp member portal homepage redesign">
+    <meta name="twitter:image:alt" content="i4cp member portal homepage redesign showing restructured navigation and refreshed UI">
     <!-- Speculation Rules: 0ms prerendered cross-document View Transitions -->
   <script type="speculationrules">
     {
@@ -695,6 +690,13 @@
               Constraining AI coding tools with strict CSS tokens, in-memory RAG search, and 74 automated guardrail tests.
             </p>
           </a>
+          <div class="case-study-pager-meta">
+            <a href="/pages/inventory">← Previous: Inventory &amp; Purchase Orders</a>
+            <div class="case-study-pager-meta__group">
+              <a href="/">All work</a>
+              <a href="/pages/about">About Ryan</a>
+            </div>
+          </div>
         </nav>
 
       </article>
@@ -723,23 +725,10 @@
     </div>
 
     <script src="/scripts/cli-mode.js?v=179" defer></script>
-    <script src="/scripts/scripts.js?v=178" defer></script>
+    <script src="/scripts/scripts.js?v=180" defer></script>
     <script src="/scripts/ia-explorer.js?v=178" defer></script>
     <script src="/scripts/magnetic.js?v=92" defer></script>
-    <script src="/scripts/rs-chat-widget.js?v=179" defer></script>
-    <!-- Utility Footer Landmark -->
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <a class="site-footer-brand" href="/">
-          <img src="/favicon.svg?v=2" width="16" height="16" alt="" aria-hidden="true">
-          Ryan Schmidt: Senior Product Designer
-        </a>
-        <div>
-          <a href="https://github.com/ryanschmidtdesign/portfolio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
-          <a href="https://www.linkedin.com/in/ryan-f-schmidt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-          <p>&copy; 2026 Ryan Schmidt</p>
-        </div>
-      </div>
-    </footer>
+    <script src="/scripts/rs-chat-widget.js?v=180" defer></script>
+  </body>
   </body>
 </html>

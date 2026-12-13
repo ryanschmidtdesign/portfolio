@@ -68,7 +68,7 @@
     const githubLink = e.target.closest('a[href*="github.com/ryanschmidtdesign"]');
     if (githubLink) {
       window.rsTrack("github_click", {
-        source: githubLink.closest(".site-footer") ? "footer_link" : "page_link",
+        source: "page_link",
         label: githubLink.getAttribute("href") || ""
       });
     }
@@ -739,6 +739,7 @@
 
     loopingVideos.forEach((video) => {
       video.setAttribute('title', 'Click to enlarge video');
+      video.setAttribute('role', 'button');
       video.setAttribute('tabindex', '0');
 
       // Wrap video statically if present, or dynamically as fallback
@@ -1354,18 +1355,18 @@ setTimeout(() => {
     if (completed.size > 0) {
       document.querySelectorAll('.home-project-card').forEach((card) => {
         const link = card.querySelector('.home-project-card__link');
-        const row = card.querySelector('.home-project-card__eyebrow-row');
-        if (!link || !row) return;
+        const media = card.querySelector('.home-project-card__media');
+        if (!link || !media) return;
         const slug = getCaseSlugFromPath(link.getAttribute('href'));
         if (!slug || !completed.has(slug)) return;
-        if (row.querySelector('.home-project-card__read-badge')) return;
+        if (card.querySelector('.home-project-card__read-badge')) return;
 
         card.classList.add('is-read');
         const badge = document.createElement('span');
         badge.className = 'home-project-card__read-badge';
         badge.setAttribute('aria-label', 'Previously read');
         badge.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.2 8.5 6.5 11.8 12.8 4.6"/></svg><span>Read</span>';
-        row.appendChild(badge);
+        media.appendChild(badge);
       });
     }
   }
@@ -1406,33 +1407,63 @@ setTimeout(() => {
   const triggers = document.querySelectorAll('.polaroid-trigger');
   if (!triggers.length) return;
 
+  const setPopupHidden = (t, hidden) => {
+    const popup = t.querySelector('.polaroid-popup');
+    if (popup) popup.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+  };
+
   const openTrigger = (t) => {
     t.classList.remove('is-dismissed');
+    t.classList.add('is-open');
     t.setAttribute('aria-expanded', 'true');
+    setPopupHidden(t, false);
   };
 
   const closeTrigger = (t, dismiss) => {
+    t.classList.remove('is-open');
     if (dismiss) t.classList.add('is-dismissed');
     t.setAttribute('aria-expanded', 'false');
+    setPopupHidden(t, true);
   };
 
   triggers.forEach((trigger) => {
+    const img = trigger.querySelector('.polaroid-popup img');
+    if (img) {
+      if (img.complete && img.naturalWidth === 0) img.classList.add('is-missing');
+      img.addEventListener('error', () => img.classList.add('is-missing'));
+    }
+
     trigger.addEventListener('mouseenter', () => openTrigger(trigger));
     trigger.addEventListener('focus', () => openTrigger(trigger));
     trigger.addEventListener('mouseleave', () => {
       trigger.classList.remove('is-dismissed');
       if (document.activeElement !== trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
+        closeTrigger(trigger, false);
       }
     });
     trigger.addEventListener('blur', () => {
       trigger.classList.remove('is-dismissed');
-      trigger.setAttribute('aria-expanded', 'false');
+      closeTrigger(trigger, false);
+    });
+    trigger.addEventListener('click', (e) => {
+      if (e.target.closest('.polaroid-popup')) return;
+      if (trigger.classList.contains('is-open')) {
+        closeTrigger(trigger, true);
+      } else {
+        openTrigger(trigger);
+      }
     });
     trigger.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         closeTrigger(trigger, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (trigger.classList.contains('is-open')) {
+          closeTrigger(trigger, true);
+        } else {
+          openTrigger(trigger);
+        }
       }
     });
   });
