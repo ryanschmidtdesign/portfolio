@@ -1388,37 +1388,6 @@ setTimeout(() => {
       window.addEventListener('scroll', onScroll, { passive: true });
     }
   }
-
-  // 3. Surface understated "Read" continuity indicator inline in homepage card footer on return visits
-  if (document.body.classList.contains('is-home')) {
-    const completed = readSet();
-    if (completed.size > 0) {
-      document.querySelectorAll('.home-project-card').forEach((card) => {
-        const link = card.querySelector('.home-project-card__link');
-        const ctaRow = card.querySelector('.home-project-card__cta-row') || card.querySelector('.home-project-card__footer');
-        if (!link || !ctaRow) return;
-        const slug = getCaseSlugFromPath(link.getAttribute('href'));
-        if (!slug || !completed.has(slug)) return;
-        if (card.querySelector('.home-project-card__read-badge')) return;
-
-        card.classList.add('is-read');
-        const badge = document.createElement('span');
-        badge.className = 'home-project-card__read-badge';
-        badge.setAttribute('aria-label', 'Previously viewed');
-        badge.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.2 8.5 6.5 11.8 12.8 4.6"/></svg><span>Viewed</span>';
-        const ctaEl = ctaRow.querySelector('.home-project-card__cta');
-        const ctaLabel = ctaEl ? ctaEl.querySelector('span') : null;
-        if (ctaLabel) {
-          ctaLabel.textContent = 'Read again';
-        }
-        if (ctaEl) {
-          ctaRow.insertBefore(badge, ctaEl);
-        } else {
-          ctaRow.appendChild(badge);
-        }
-      });
-    }
-  }
 })();
 
 // ============================================================================
