@@ -2398,7 +2398,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.015em;
   line-height: 1.25;
   white-space: nowrap;
 }
@@ -2669,74 +2669,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
       transform 220ms var(--ease-out-strong),
       opacity 160ms var(--ease-out-strong),
       visibility 0s linear 220ms;
-  }
-}
-
-@media (max-width: 1023px) {
-  .home-omnibar-section,
-  .subpage-omnibar-dock {
-    left: auto;
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    transform: none;
-    width: auto;
-    max-width: calc(100vw - 32px);
-  }
-
-  body.rs-chat-drawer-open .home-omnibar-section,
-  body.rs-chat-drawer-open .subpage-omnibar-dock {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(12px) scale(0.98);
-    transition:
-      transform 220ms var(--ease-out-strong),
-      opacity 160ms var(--ease-out-strong),
-      visibility 0s linear 220ms;
-  }
-
-  .home-omnibar-shell,
-  .subpage-omnibar-shell {
-    min-height: 44px;
-    height: 44px;
-    width: auto;
-    border-radius: var(--radius-pill, 999px);
-  }
-
-  .home-omnibar-form,
-  .subpage-omnibar-form {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0;
-  }
-
-  .home-omnibar-top,
-  .subpage-omnibar-top,
-  .home-omnibar-actions,
-  .subpage-omnibar-actions {
-    display: none;
-  }
-
-  .omnibar-mobile-launcher {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 16px;
-    background: transparent;
-    border: none;
-    color: var(--obsidian-text, #F7F5F2);
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .omnibar-mobile-launcher:active {
-    transform: scale(0.97);
   }
 }
 
@@ -3045,6 +2977,75 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .subpage-omnibar-send:focus-visible {
   outline: 2px solid var(--accent, #C85A32);
   outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .home-omnibar-section,
+  .subpage-omnibar-dock {
+    left: auto;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    width: auto;
+    max-width: calc(100vw - 32px);
+  }
+
+  body.rs-chat-drawer-open .home-omnibar-section,
+  body.rs-chat-drawer-open .subpage-omnibar-dock {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.98);
+    transition:
+      transform 220ms var(--ease-out-strong),
+      opacity 160ms var(--ease-out-strong),
+      visibility 0s linear 220ms;
+  }
+
+  .home-omnibar-shell,
+  .subpage-omnibar-shell {
+    min-height: 44px;
+    height: 44px;
+    width: auto;
+    border-radius: var(--radius-pill, 999px);
+    box-shadow: 0 8px 24px rgba(18, 14, 11, 0.24);
+  }
+
+  .home-omnibar-form,
+  .subpage-omnibar-form {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .home-omnibar-top,
+  .subpage-omnibar-top,
+  .home-omnibar-actions,
+  .subpage-omnibar-actions {
+    display: none;
+  }
+
+  .omnibar-mobile-launcher {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    background: transparent;
+    border: none;
+    color: var(--obsidian-text, #F7F5F2);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .omnibar-mobile-launcher:active {
+    transform: scale(0.97);
+  }
 }
 
 /* Responsive Breakpoints */
