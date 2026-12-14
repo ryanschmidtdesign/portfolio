@@ -234,33 +234,6 @@
   background: rgb(var(--rgb-cool) / 0.035);
 }
 
-/* -------------------------------------------------------
-   Case study - responsive KPI & impact layout
-   --------------------------------------------------------*/
-@media (max-width: 680px) {
-  .case-study .impact-callout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-    padding: var(--space-4) 0;
-  }
-
-  .tldr-meta {
-    padding: var(--space-4);
-  }
-}
-
-@media (max-width: 480px) {
-  .kpis--hero li strong,
-  .case-study .impact-metric strong {
-    font-size: var(--fs-lg);
-  }
-
-  .tldr-kpis .kpis--hero {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-}
-
 /* Section spacing */
 .case-study section {
   max-width: var(--prose);
@@ -664,6 +637,30 @@
   color: var(--text-primary);
   max-width: 28ch;
   text-wrap: balance;
+}
+
+@media (max-width: 680px) {
+  .case-study .impact-callout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+  }
+
+  .tldr-meta {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .kpis--hero li strong,
+  .case-study .impact-metric strong {
+    font-size: var(--fs-lg);
+  }
+
+  .tldr-kpis .kpis--hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
 }
 
 .case-study figure {
