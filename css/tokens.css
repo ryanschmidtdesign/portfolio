@@ -183,8 +183,8 @@
   /* KPI system */
   --kpi-gap: 3.25rem;
   --kpi-label-size: var(--fs-xs);
-  --kpi-label-ls: var(--tracking-caps);
-  --kpi-label-line-height: var(--lh-2xs);
+  --kpi-label-ls: var(--tracking-normal);
+  --kpi-label-line-height: var(--lh-xs);
   --kpi-label-color: var(--text-secondary);
   --kpi-note-color: var(--text-secondary);
 

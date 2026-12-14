@@ -10,14 +10,6 @@
   color: var(--text-secondary);
 }
 
-.metric[data-animate],
-.metric[data-animate].is-counting,
-.metric.metric--animated {
-  opacity: 1;
-  animation: none;
-  transform: none;
-}
-
 .loading-dots {
   display: inline-flex;
   gap: 3px;
@@ -245,30 +237,27 @@
 /* -------------------------------------------------------
    Case study - responsive KPI & impact layout
    --------------------------------------------------------*/
-@media (max-width: 860px) {
-  .kpis--hero {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    text-align: left;
-    gap: var(--space-6);
+@media (max-width: 680px) {
+  .case-study .impact-callout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
   }
 
-  .case-study ul.kpis li .metric-label {
-    margin-inline: 0;
-    max-width: none;
+  .tldr-meta {
+    padding: var(--space-4);
   }
 }
 
-@media (max-width: 680px) {
-  .case-study .impact-callout {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-5);
-    padding: var(--space-5) 0;
+@media (max-width: 480px) {
+  .kpis--hero li strong,
+  .case-study .impact-metric strong {
+    font-size: var(--fs-lg);
   }
 
-  .case-study .impact-metric {
-    text-align: left;
+  .tldr-kpis .kpis--hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 }
 
@@ -506,28 +495,16 @@
 .tldr-meta {
   margin-top: var(--space-3);
   margin-bottom: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-5);
   background: var(--surface-elevated, #FAF7F2);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  column-gap: var(--space-5);
-  row-gap: var(--space-3);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   width: 100%;
   margin-inline: 0;
-}
-
-@media (max-width: 860px) {
-  .tldr-meta {
-    margin-inline: 0;
-    width: 100%;
-    grid-template-columns: 1fr;
-    row-gap: var(--space-4);
-    padding: var(--space-4);
-  }
 }
 
 .tldr-role ul {
@@ -541,26 +518,19 @@
 }
 
 .case-study ul.kpis {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .tldr-kpis {
+  order: -1;
   text-align: left;
-  border-left: 1px solid var(--border);
-  padding-left: var(--space-6);
-}
-
-@media (max-width: 860px) {
-  .tldr-kpis {
-    order: -1;
-    border-left: none;
-    padding-left: 0;
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--border-subtle);
-  }
+  border-left: none;
+  padding-left: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .tldr-kpis .tldr-label {
@@ -578,8 +548,8 @@
 
 .tldr-kpis .kpis--hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4) var(--space-6);
   align-items: start;
 }
 
@@ -595,31 +565,29 @@
 
 .kpis--hero li strong {
   display: block;
-  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);
-  line-height: var(--lh-display);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-tighter);
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--text);
-  margin-bottom: 4px;
+  color: var(--accent-text);
+  white-space: nowrap;
+  margin-bottom: var(--space-1);
 }
 
 .case-study ul.kpis li .metric-label {
   display: block;
-  margin: 4px 0 0 0;
+  margin: 0;
+  font-family: var(--font-sans);
   font-size: var(--kpi-label-size);
   line-height: var(--kpi-label-line-height);
   letter-spacing: var(--kpi-label-ls);
-  text-transform: uppercase;
+  font-weight: var(--weight-medium);
+  text-transform: none;
   max-width: 32ch;
-  color: var(--kpi-label-color);
+  color: var(--text-primary);
   text-wrap: balance;
-}
-
-.kpis--hero li .metric:not([data-animate]) {
-  font-size: var(--fs-article-h3);
-  /* 20px - reads as label, not display */
-  letter-spacing: -0.01em;
 }
 
 .case-study ul.kpis li small {
@@ -649,15 +617,16 @@
 }
 
 .case-study .impact-callout {
-  margin: var(--space-7) auto var(--space-6);
-  padding: var(--space-6) 0;
-  display: flex;
-  justify-content: center;
-  gap: clamp(var(--space-5), 5vw, 3.5rem);
-  max-width: var(--impact-callout-max);
+  margin: var(--space-6) auto;
+  padding: var(--space-5) 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+  max-width: var(--prose);
   background: transparent;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   border-left: none;
   border-right: none;
   border-radius: 0;
@@ -665,31 +634,35 @@
 }
 
 .case-study .impact-metric {
-  text-align: center;
+  text-align: left;
+  min-width: 0;
   font-size: var(--type-body);
 }
 
 .case-study .impact-metric strong {
   display: block;
-  font-size: var(--fs-display-sm);
-  line-height: var(--lh-display);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-tighter);
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--text);
-  margin-bottom: 0.3rem;
+  color: var(--accent-text);
+  white-space: nowrap;
+  margin-bottom: var(--space-1);
 }
 
 .case-study .impact-metric span {
+  display: block;
+  margin: 0;
+  font-family: var(--font-sans);
   font-size: var(--kpi-label-size);
   letter-spacing: var(--kpi-label-ls);
   line-height: var(--kpi-label-line-height);
-  text-transform: uppercase;
-  color: var(--kpi-label-color);
-  display: block;
-  margin-top: 2px;
-  max-width: 32ch;
-  margin-inline: auto;
+  font-weight: var(--weight-medium);
+  text-transform: none;
+  color: var(--text-primary);
+  max-width: 28ch;
   text-wrap: balance;
 }
 
@@ -829,11 +802,6 @@
   background: transparent;
   border: none;
   box-shadow: none;
-}
-
-/* ── Semantic status labels ── */
-.status-label--done {
-  color: var(--green);
 }
 
 /* :target highlight for anchor-linked sections */

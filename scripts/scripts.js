@@ -138,19 +138,6 @@
 })();
 
 // ============================================================================
-// Metrics: Render final static values immediately (no scroll-lag count-ups)
-// ============================================================================
-(function () {
-  const metrics = document.querySelectorAll(".metric[data-animate]");
-  if (!metrics.length) return;
-  metrics.forEach((el) => {
-    el.classList.add("metric--animated");
-    el.style.opacity = "1";
-  });
-})();
-
-
-// ============================================================================
 // Shared interactive modules
 // ============================================================================
 (function () {
