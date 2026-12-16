@@ -19,8 +19,18 @@
     }
   }
 
+  function isTrackingExcluded() {
+    try {
+      const host = window.location.hostname || "";
+      if (host === "localhost" || host === "127.0.0.1" || host === "[::1]") return true;
+      if (typeof localStorage !== "undefined" && localStorage.getItem("va_exclude") === "1") return true;
+    } catch (_) {}
+    return false;
+  }
+
   window.rsTrack = function rsTrack(event, details = {}) {
     if (!event || typeof event !== "string") return;
+    if (isTrackingExcluded()) return;
     try {
       const payload = JSON.stringify({
         event,

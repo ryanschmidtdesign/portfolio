@@ -360,41 +360,18 @@
         font-weight: 500;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       }
-      .msg.user::before {
-        content: "You";
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #A8A29E;
-        margin-bottom: 4px;
-        opacity: 0.9;
-      }
       .msg.bot {
         align-self: flex-start;
         width: 100%;
         max-width: 100%;
-        background: #181513;
-        border: 1px solid rgba(255, 255, 255, 0.10);
-        border-left: 2px solid var(--accent, #C85A32);
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 2px 0;
         color: #F7F5F2;
         position: relative;
         line-height: 1.6;
-        border-bottom-left-radius: 2px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      }
-      .msg.bot:not([data-seeded="true"])::before {
-        content: "Portfolio Assistant";
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        color: #A8A29E;
-        margin-bottom: 6px;
-        padding-bottom: 5px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: none;
       }
       .msg.bot strong {
         color: #F7F5F2;
@@ -571,7 +548,10 @@
         background: #1A1614;
         border: 1px solid rgba(255, 255, 255, 0.10);
         border-left: 3px solid var(--accent, #C85A32);
+        border-radius: 3px;
+        border-bottom-left-radius: 2px;
         padding: 14px 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       }
       .seed-eyebrow {
         display: inline-flex;
