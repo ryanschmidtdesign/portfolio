@@ -208,6 +208,7 @@ async function main() {
     const rows = await fetchDetails(matched, token);
     const pages = new Map();
     const referrers = new Map();
+    const attribution = new Map();
     const labels = new Map();
     const devices = new Map();
     const responses = [];
@@ -216,6 +217,12 @@ async function main() {
       if (!row.detail) continue;
       incrementCount(pages, row.detail.page || "/");
       incrementCount(referrers, row.detail.referrer || "(direct)");
+      if (row.detail.utm_source || row.detail.entry_referrer) {
+        const attrKey = row.detail.utm_source
+          ? `utm:${row.detail.utm_source}${row.detail.utm_campaign ? `/${row.detail.utm_campaign}` : ""}`
+          : `ref:${row.detail.entry_referrer}`;
+        incrementCount(attribution, attrKey);
+      }
       if (row.detail.label) incrementCount(labels, row.detail.label);
       incrementCount(devices, row.detail.device || "unknown");
       if (row.detail.response) {
@@ -232,6 +239,7 @@ async function main() {
     detailed = {
       pages: mapToSortedEntries(pages),
       referrers: mapToSortedEntries(referrers),
+      attribution: mapToSortedEntries(attribution),
       labels: mapToSortedEntries(labels),
       devices: mapToSortedEntries(devices),
       ...(responses.length ? { responses } : {})
@@ -294,6 +302,11 @@ async function main() {
 
     console.log("\nTop Referrers:");
     for (const item of summary.detail.referrers) console.log(`  - ${item.key}: ${item.count}`);
+
+    if (summary.detail.attribution && summary.detail.attribution.length) {
+      console.log("\nTop Attribution Sources (Session UTM / Entry Referrer):");
+      for (const item of summary.detail.attribution) console.log(`  - ${item.key}: ${item.count}`);
+    }
 
     if (summary.detail.labels.length) {
       console.log("\nTop Labels:");

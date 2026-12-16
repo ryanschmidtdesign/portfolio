@@ -3,6 +3,44 @@
 // ============================================================================
 (function () {
   const SESSION_KEY = "rs_sid";
+  const UTM_SOURCE_KEY = "rs_utm_source";
+  const UTM_CAMPAIGN_KEY = "rs_utm_campaign";
+  const ENTRY_REF_KEY = "rs_entry_ref";
+
+  function captureAttribution() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const utmSource = (params.get("utm_source") || "").trim().slice(0, 64);
+      const utmCampaign = (params.get("utm_campaign") || "").trim().slice(0, 64);
+      if (utmSource) sessionStorage.setItem(UTM_SOURCE_KEY, utmSource);
+      if (utmCampaign) sessionStorage.setItem(UTM_CAMPAIGN_KEY, utmCampaign);
+
+      if (!sessionStorage.getItem(ENTRY_REF_KEY) && document.referrer) {
+        const refHost = new URL(document.referrer).hostname.replace(/^www\./, "");
+        const curHost = (window.location.hostname || "").replace(/^www\./, "");
+        if (refHost && refHost !== curHost) {
+          sessionStorage.setItem(ENTRY_REF_KEY, refHost.slice(0, 128));
+        }
+      }
+    } catch (_) {}
+  }
+
+  function getAttribution() {
+    try {
+      const utmSource = sessionStorage.getItem(UTM_SOURCE_KEY) || "";
+      const utmCampaign = sessionStorage.getItem(UTM_CAMPAIGN_KEY) || "";
+      const entryReferrer = sessionStorage.getItem(ENTRY_REF_KEY) || "";
+      return {
+        ...(utmSource ? { utmSource } : {}),
+        ...(utmCampaign ? { utmCampaign } : {}),
+        ...(entryReferrer ? { entryReferrer } : {})
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  captureAttribution();
 
   function getSessionId() {
     try {
@@ -39,7 +77,8 @@
         ...(details.response ? { response: String(details.response).slice(0, 1200) } : {}),
         page: window.location.pathname || "/",
         referrer: document.referrer || "",
-        sessionId: getSessionId()
+        sessionId: getSessionId(),
+        ...getAttribution()
       });
 
       if (navigator.sendBeacon && typeof Blob === "function") {

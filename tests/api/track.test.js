@@ -77,6 +77,9 @@ describe('api/track helpers', () => {
         label: 'assets/ryan-schmidt-resume.pdf',
         page: 'https://ryanschmidt.design/pages/about',
         referrer: 'https://www.linkedin.com/',
+        utmSource: 'linkedin',
+        utmCampaign: 'profile',
+        entryReferrer: 'app.rippling.com',
         sessionId: 'sess-123'
       },
       {
@@ -91,6 +94,9 @@ describe('api/track helpers', () => {
     expect(res.record.event).toBe('resume_click');
     expect(res.record.source).toBe('header_nav');
     expect(res.record.page).toBe('/pages/about');
+    expect(res.record.utm_source).toBe('linkedin');
+    expect(res.record.utm_campaign).toBe('profile');
+    expect(res.record.entry_referrer).toBe('app.rippling.com');
     expect(res.record.device).toBe('desktop');
     expect(res.record.ts).toBe('2026-11-24T15:30:00.000Z');
   });

@@ -126,6 +126,9 @@ export function normalizeEventPayload(rawBody, reqHeaders = {}, clientIp = "unkn
   const label = cleanText(body.label || "", 140);
   const response = cleanText(body.response || "", 1200);
   const sessionId = cleanText(body.sessionId || body.session_id || "", 64) || null;
+  const utmSource = cleanText(body.utmSource || body.utm_source || "", 64);
+  const utmCampaign = cleanText(body.utmCampaign || body.utm_campaign || "", 64);
+  const entryReferrer = cleanText(body.entryReferrer || body.entry_referrer || "", 128);
 
   const rawCountry = String(reqHeaders["x-vercel-ip-country"] || reqHeaders["X-Vercel-IP-Country"] || "")
     .trim()
@@ -140,6 +143,9 @@ export function normalizeEventPayload(rawBody, reqHeaders = {}, clientIp = "unkn
     ...(response ? { response } : {}),
     page,
     referrer,
+    ...(utmSource ? { utm_source: utmSource } : {}),
+    ...(utmCampaign ? { utm_campaign: utmCampaign } : {}),
+    ...(entryReferrer ? { entry_referrer: entryReferrer } : {}),
     session_id: sessionId,
     visitor_hash: visitorHash,
     device: detectDeviceType(userAgent),
