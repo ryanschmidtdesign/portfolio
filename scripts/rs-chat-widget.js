@@ -1192,11 +1192,7 @@ if (savedHist.length > 0) {
   let idleResetTimer = null;
   let inertSiblings = [];
 
-  function isDesktopSidePane() {
-    return window.innerWidth >= 1100;
-  }
-
-  function applyMobileInert(enable) {
+  function applyPageInert(enable) {
     if (enable) {
       if (inertSiblings.length) return;
       inertSiblings = Array.from(document.body.children).filter(
@@ -1211,7 +1207,7 @@ if (savedHist.length > 0) {
 
   function syncPanelModalState() {
     panel.setAttribute('aria-modal', 'true');
-    applyMobileInert(panel.classList.contains('open'));
+    applyPageInert(panel.classList.contains('open'));
   }
 
   function startIdleResetTimer() {
@@ -1284,7 +1280,7 @@ if (savedHist.length > 0) {
     panel.style.transform = '';
     panel.classList.remove('open');
     backdrop.classList.remove('open');
-    applyMobileInert(false);
+    applyPageInert(false);
     document.body.classList.remove('rs-chat-drawer-open');
 
     try { lastFocusedEl?.focus?.(); } catch {}

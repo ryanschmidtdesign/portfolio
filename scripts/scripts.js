@@ -1419,80 +1419,80 @@ setTimeout(() => {
 // Accessible Escape Dismissal & Expanded State for Micro-Polaroids (pages/about)
 // ============================================================================
 (function () {
-  const triggers = document.querySelectorAll('.polaroid-trigger');
-  if (!triggers.length) return;
+  const wraps = document.querySelectorAll('.polaroid-wrap');
+  if (!wraps.length) return;
 
-  const setPopupHidden = (t, hidden) => {
-    const popup = t.querySelector('.polaroid-popup');
-    if (popup) popup.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+  const getParts = (wrap) => {
+    const trigger = wrap.querySelector('.polaroid-trigger');
+    const popupId = trigger?.getAttribute('aria-controls');
+    const popup = (popupId && document.getElementById(popupId)) || wrap.querySelector('.polaroid-popup');
+    return { trigger, popup };
   };
 
-  const syncAria = (t) => {
-    const active = t.classList.contains('is-open') || t.classList.contains('is-hover');
-    t.setAttribute('aria-expanded', active ? 'true' : 'false');
-    setPopupHidden(t, !active);
+  const syncAria = (wrap) => {
+    const { trigger, popup } = getParts(wrap);
+    const active = wrap.classList.contains('is-open') || wrap.classList.contains('is-hover');
+    if (trigger) trigger.setAttribute('aria-expanded', active ? 'true' : 'false');
+    if (popup) popup.setAttribute('aria-hidden', active ? 'false' : 'true');
   };
 
-  const openTrigger = (t, mode = 'open') => {
-    t.classList.remove('is-dismissed');
-    t.classList.add(mode === 'hover' ? 'is-hover' : 'is-open');
-    syncAria(t);
+  const openWrap = (wrap, mode = 'open') => {
+    wrap.classList.remove('is-dismissed');
+    wrap.classList.add(mode === 'hover' ? 'is-hover' : 'is-open');
+    syncAria(wrap);
   };
 
-  const closeTrigger = (t, dismiss, mode = 'all') => {
+  const closeWrap = (wrap, dismiss, mode = 'all') => {
     if (mode === 'hover') {
-      t.classList.remove('is-hover');
+      wrap.classList.remove('is-hover');
     } else {
-      t.classList.remove('is-open', 'is-hover');
+      wrap.classList.remove('is-open', 'is-hover');
     }
-    if (dismiss) t.classList.add('is-dismissed');
-    syncAria(t);
+    if (dismiss) wrap.classList.add('is-dismissed');
+    syncAria(wrap);
   };
 
-  triggers.forEach((trigger) => {
-    const img = trigger.querySelector('.polaroid-popup img');
+  wraps.forEach((wrap) => {
+    const { trigger, popup } = getParts(wrap);
+    const img = popup?.querySelector('img');
     if (img) {
       if (img.complete && img.naturalWidth === 0) img.classList.add('is-missing');
       img.addEventListener('error', () => img.classList.add('is-missing'));
     }
 
-    trigger.addEventListener('mouseenter', () => openTrigger(trigger, 'hover'));
-    trigger.addEventListener('mouseleave', () => {
-      trigger.classList.remove('is-dismissed');
-      closeTrigger(trigger, false, 'hover');
+    wrap.addEventListener('mouseenter', () => openWrap(wrap, 'hover'));
+    wrap.addEventListener('mouseleave', () => {
+      wrap.classList.remove('is-dismissed');
+      closeWrap(wrap, false, 'hover');
     });
-    trigger.addEventListener('blur', () => {
-      trigger.classList.remove('is-dismissed');
-      closeTrigger(trigger, false, 'all');
-    });
-    trigger.addEventListener('click', (e) => {
-      if (e.target.closest('.polaroid-popup')) return;
-      if (trigger.classList.contains('is-open')) {
-        closeTrigger(trigger, true, 'all');
-      } else {
-        openTrigger(trigger, 'open');
-      }
-    });
-    trigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeTrigger(trigger, true, 'all');
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (trigger.classList.contains('is-open')) {
-          closeTrigger(trigger, true, 'all');
+
+    if (trigger) {
+      trigger.addEventListener('blur', () => {
+        wrap.classList.remove('is-dismissed');
+        closeWrap(wrap, false, 'all');
+      });
+      trigger.addEventListener('click', () => {
+        if (wrap.classList.contains('is-open')) {
+          closeWrap(wrap, true, 'all');
         } else {
-          openTrigger(trigger, 'open');
+          openWrap(wrap, 'open');
         }
-      }
-    });
+      });
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeWrap(wrap, true, 'all');
+        }
+      });
+    }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    triggers.forEach((trigger) => {
-      if (trigger.getAttribute('aria-expanded') === 'true' || trigger.matches(':hover') || trigger.matches(':focus-within')) {
-        closeTrigger(trigger, true, 'all');
+    wraps.forEach((wrap) => {
+      const { trigger } = getParts(wrap);
+      if (trigger?.getAttribute('aria-expanded') === 'true' || wrap.matches(':hover') || wrap.matches(':focus-within')) {
+        closeWrap(wrap, true, 'all');
       }
     });
   });
