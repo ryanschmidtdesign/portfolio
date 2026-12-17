@@ -1048,6 +1048,40 @@
         }
     }
 
+    function getOmnibarPlaceholders() {
+        const path = (window.location.pathname || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+        const subpageMap = {
+            '/pages/dashboard': {
+                rest: 'Ask about Dashboards…',
+                focus: 'Ask why I chose grids before an AI chatbox…'
+            },
+            '/pages/inventory': {
+                rest: 'Ask about Inventory…',
+                focus: 'Ask how I cut dock check-in from 4m to 28s…'
+            },
+            '/pages/member-portal-overhaul': {
+                rest: 'Ask about i4cp…',
+                focus: 'Ask how I paired Ahri with keyword search…'
+            },
+            '/pages/ai-coding-portfolio': {
+                rest: 'Ask how I built this…',
+                focus: 'Ask about the CSS tokens, RAG pipeline, or tests…'
+            },
+            '/pages/about': {
+                rest: 'Ask about Ryan…',
+                focus: 'Ask how I partner with PMs, devs, or my background…'
+            }
+        };
+        const sub = subpageMap[path] || {
+            rest: 'Ask AI…',
+            focus: 'Ask about my process, role fit, or me…'
+        };
+        return {
+            home: 'Ask about my process, role fit, or me…',
+            sub
+        };
+    }
+
     function initStaticOmnibarPlaceholder() {
         const inputs = [
             document.getElementById('home-omnibar-input'),
@@ -1056,11 +1090,20 @@
 
         if (inputs.length === 0) return;
 
-        const HOME_PLACEHOLDER = "Ask about fit or paste a JD…";
-        const SUBPAGE_PLACEHOLDER = "Ask AI…";
+        const placeholders = getOmnibarPlaceholders();
         inputs.forEach((input) => {
-            input.placeholder = input.id === 'ai-mini-input' ? SUBPAGE_PLACEHOLDER : HOME_PLACEHOLDER;
             input.classList.remove('has-typewriter');
+            if (input.id === 'ai-mini-input') {
+                input.placeholder = placeholders.sub.rest;
+                input.addEventListener('focus', () => {
+                    input.placeholder = placeholders.sub.focus;
+                });
+                input.addEventListener('blur', () => {
+                    input.placeholder = placeholders.sub.rest;
+                });
+            } else {
+                input.placeholder = placeholders.home;
+            }
         });
     }
 

@@ -138,9 +138,9 @@
 /* Zipline-inspired persistent frosted-glass floating pill when scrolled */
 .site-header.is-scrolled {
   top: calc(12px + env(safe-area-inset-top, 0px));
-  background: rgba(250, 247, 242, 0.78);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: rgba(250, 247, 242, 0.58);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border-color: rgba(28, 22, 18, 0.11);
   box-shadow:
     0 8px 28px -6px rgba(28, 22, 18, 0.12),
@@ -149,8 +149,8 @@
 }
 
 body:not(.is-home) .site-header.is-scrolled {
-  width: min(640px, calc(100vw - 32px));
-  max-width: min(640px, calc(100vw - 32px));
+  width: min(820px, calc(100vw - 32px));
+  max-width: min(820px, calc(100vw - 32px));
 }
 
 .site-header__inner {
@@ -211,10 +211,8 @@ body:not(.is-home) .site-header.is-scrolled {
   font-size: 0.75rem;
   font-weight: 400;
   margin: 0 1px;
-  max-width: 12px;
-  overflow: hidden;
   user-select: none;
-  transition: opacity 220ms var(--ease-drawer), max-width 280ms var(--ease-drawer), margin 280ms var(--ease-drawer);
+  transition: opacity 200ms var(--ease-desk);
 }
 
 .site-header__role {
@@ -225,31 +223,7 @@ body:not(.is-home) .site-header.is-scrolled {
   color: #38332E;
   letter-spacing: -0.005em;
   white-space: nowrap;
-  max-width: 180px;
-  overflow: hidden;
-  transition:
-    color 120ms var(--ease-desk),
-    opacity 220ms var(--ease-drawer),
-    max-width 320ms var(--ease-drawer),
-    transform 240ms var(--ease-drawer);
-}
-
-/* Collapse role subtitle smoothly as subpage header morphs into centered frosted pill */
-body:not(.is-home) .site-header.is-scrolled .site-header__brand {
-  gap: 0;
-}
-
-body:not(.is-home) .site-header.is-scrolled .site-header__sep {
-  opacity: 0;
-  max-width: 0;
-  margin: 0;
-}
-
-body:not(.is-home) .site-header.is-scrolled .site-header__role {
-  opacity: 0;
-  max-width: 0;
-  transform: translate3d(-4px, 0, 0);
-  pointer-events: none;
+  transition: color 120ms var(--ease-desk);
 }
 
 .site-header__nav {
@@ -544,8 +518,8 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
     max-width: min(1200px, 94vw);
   }
   body:not(.is-home) .site-header.is-scrolled {
-    width: min(640px, calc(100vw - 32px));
-    max-width: min(640px, calc(100vw - 32px));
+    width: min(820px, calc(100vw - 32px));
+    max-width: min(820px, calc(100vw - 32px));
   }
   .site-header__inner {
     padding: 0;
