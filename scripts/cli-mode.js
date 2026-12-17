@@ -1065,11 +1065,11 @@
             },
             '/pages/ai-coding-portfolio': {
                 rest: 'Ask how I built this…',
-                focus: 'Ask about the CSS tokens, RAG pipeline, or tests…'
+                focus: 'Ask about CSS tokens, RAG, or 74 tests…'
             },
             '/pages/about': {
                 rest: 'Ask about Ryan…',
-                focus: 'Ask how I partner with PMs, devs, or my background…'
+                focus: 'Ask how I work with PMs, devs, or my path…'
             }
         };
         const sub = subpageMap[path] || {
