@@ -570,9 +570,17 @@ body.is-home {
 }
 
 @media (min-width: 1024px) {
+  html:has(body.is-home),
+  body.is-home {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   body.is-home {
     padding-bottom: 0;
-    overflow-x: clip;
     background-color: var(--bg);
     background-image: linear-gradient(
       180deg,
@@ -588,7 +596,7 @@ body.is-home {
   .home-main {
     height: 100vh;
     height: 100dvh;
-    min-height: 760px;
+    min-height: 0;
     max-width: min(1680px, 100vw);
     overflow: hidden;
     display: block;
