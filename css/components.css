@@ -347,7 +347,7 @@
 /* -------------------------------------------------------
    Case study - Borderless Pull Quote (Option A)
    --------------------------------------------------------*/
-.case-study .pull-quote {
+.pull-quote {
   margin-block: var(--space-7);
   max-width: var(--prose);
   margin-inline: auto;
@@ -358,7 +358,12 @@
   box-shadow: none !important;
 }
 
-.case-study .pull-quote-mark {
+.page-about .pull-quote {
+  margin-inline: 0;
+  margin-block: var(--space-6) 0;
+}
+
+.pull-quote-mark {
   display: block;
   width: 28px;
   height: auto;
@@ -368,7 +373,7 @@
   overflow: visible;
 }
 
-.case-study .pull-quote blockquote {
+.pull-quote blockquote {
   margin: 0;
   padding: 0;
   background: transparent !important;
@@ -377,7 +382,7 @@
   max-width: 100%;
 }
 
-.case-study .pull-quote blockquote p {
+.pull-quote blockquote p {
   font-family: var(--font-sans);
   font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.35rem);
   line-height: 1.55;
@@ -388,13 +393,13 @@
   margin: 0;
 }
 
-.case-study .pull-quote blockquote strong {
+.pull-quote blockquote strong {
   font-weight: var(--weight-medium, 500);
   color: var(--text);
 }
 
-.case-study .pull-quote figcaption,
-.case-study .pull-quote-attribution {
+.pull-quote figcaption,
+.pull-quote-attribution {
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   color: var(--text-secondary);
@@ -409,17 +414,17 @@
   letter-spacing: 0;
 }
 
-.case-study .pull-quote-dash {
+.pull-quote-dash {
   color: var(--accent);
   font-weight: 500;
 }
 
-.case-study .pull-quote-author {
+.pull-quote-author {
   font-weight: var(--weight-medium, 500);
   color: var(--text);
 }
 
-.case-study .pull-quote-source {
+.pull-quote-source {
   color: var(--text-muted, #78716C);
   font-size: var(--fs-xs);
 }
@@ -795,6 +800,13 @@ figure.case-study-media {
 
 .tldr + figure.case-study-media {
   margin-top: var(--space-5);
+}
+
+.case-study figure.case-study-media--frameless img {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .case-study-media .image-splitter {

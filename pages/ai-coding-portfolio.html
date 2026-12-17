@@ -28,8 +28,8 @@
     <link rel="stylesheet" href="/css/tokens.css?v=186">
     <link rel="stylesheet" href="/css/base.css?v=182">
     <link rel="stylesheet" href="/css/layout.css?v=188">
-    <link rel="stylesheet" href="/css/components.css?v=191">
-    <link rel="stylesheet" href="/css/pages.css?v=191">
+    <link rel="stylesheet" href="/css/components.css?v=192">
+    <link rel="stylesheet" href="/css/pages.css?v=192">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -324,7 +324,38 @@
         </header>
 
         <figure class="case-study-media">
-          <img src="../assets/case-studies/ai-coding-portfolio/portfolio-code-architecture.webp" alt="Design token system in css/tokens.css paired with the in-memory grounded RAG pipeline in api/chat.js and assets/portfolio-kb.json" width="1440" height="754" loading="eager" fetchpriority="high" decoding="async">
+          <div class="code-arch-diagram" role="region" aria-label="Portfolio 6-layer CSS token and serverless RAG architecture">
+            <div class="arch-panel">
+              <div class="arch-panel__head">
+                <h3 class="arch-panel__title">6-Layer CSS Architecture</h3>
+                <span class="arch-panel__tag">css/</span>
+              </div>
+              <ul class="arch-list">
+                <li class="arch-item"><code>tokens.css</code><span>Spacing, type scale, palette</span></li>
+                <li class="arch-item"><code>base.css</code><span>Reset, typography, links</span></li>
+                <li class="arch-item"><code>layout.css</code><span>Containers, grid, breakpoints</span></li>
+                <li class="arch-item"><code>components.css</code><span>Cards, nav, quotes, lightbox</span></li>
+                <li class="arch-item"><code>pages.css</code><span>Case study &amp; home sections</span></li>
+                <li class="arch-item"><code>utilities.css</code><span>Measure &amp; print helpers</span></li>
+              </ul>
+              <div class="arch-panel__foot">0 KB framework runtime · &lt;300ms page load</div>
+            </div>
+
+            <div class="arch-panel">
+              <div class="arch-panel__head">
+                <h3 class="arch-panel__title">Grounded Serverless RAG</h3>
+                <span class="arch-panel__tag">api/chat.js</span>
+              </div>
+              <ul class="arch-list">
+                <li class="arch-item"><code>assets/portfolio-kb.json</code><span>Indexed case study chunks</span></li>
+                <li class="arch-item"><code>retrieveLocalKbChunks()</code><span>In-memory query scoring</span></li>
+                <li class="arch-item"><code>callGemini()</code><span>SSE stream + cited links</span></li>
+                <li class="arch-item"><code>validateAnswerMetrics()</code><span>Allowlist &amp; refusal checks</span></li>
+                <li class="arch-item"><code>tests/api/chat.test.js</code><span>74 automated guardrail tests</span></li>
+              </ul>
+              <div class="arch-panel__foot">In-memory retrieval · &lt;800ms stream</div>
+            </div>
+          </div>
           <figcaption>Architecture: modular CSS tokens, semantic HTML, and an in-memory grounded RAG pipeline without framework or database bloat.</figcaption>
         </figure>
 
@@ -435,8 +466,39 @@
           </figure>
 
           <figure class="case-study-media">
-            <div class="template-frame">
-              <img src="../assets/case-studies/ai-coding-portfolio/tokens-to-page.webp" alt="Design tokens in tokens.css governing live rendered case study layout" width="1024" height="636" loading="lazy" decoding="async">
+            <div class="tokens-live-diagram" role="region" aria-label="Live CSS tokens from css/tokens.css driving rendered UI">
+              <div class="tokens-panel">
+                <div class="arch-panel__head">
+                  <h3 class="arch-panel__title">Design Rules</h3>
+                  <span class="arch-panel__tag">css/tokens.css</span>
+                </div>
+                <pre class="tokens-code"><code><span class="tok-prop">--space-5:</span> <span class="tok-val">1.5rem;</span>   /* 24px */
+<span class="tok-prop">--fs-lg:</span> <span class="tok-val">1.66rem;</span>   /* 26.56px */
+<span class="tok-prop">--fs-sm:</span> <span class="tok-val">0.9375rem;</span> /* 15px */
+<span class="tok-prop">--lh-body:</span> <span class="tok-val">1.55;</span>
+<span class="tok-prop">--radius-lg:</span> <span class="tok-val">4px;</span>
+<span class="tok-prop">--bg:</span> <span class="tok-val">#F2EBE3;</span>
+<span class="tok-prop">--accent-text:</span> <span class="tok-val">#8C3B1E;</span>
+<span class="tok-prop">--border:</span> <span class="tok-val">rgba(28, 22, 18, 0.095);</span></code></pre>
+              </div>
+
+              <div class="tokens-panel">
+                <div class="arch-panel__head">
+                  <h3 class="arch-panel__title">Rendered Output</h3>
+                  <span class="arch-panel__tag">Live DOM</span>
+                </div>
+                <div class="tokens-preview-card">
+                  <span class="tokens-preview-eyebrow">i4cp · Enterprise HR Research</span>
+                  <h4 class="tokens-preview-title">Member Portal &amp; AI Search</h4>
+                  <p class="tokens-preview-body">Every padding, radius, and type size on this card reads directly from the root tokens on the left.</p>
+                  <div class="tokens-chips">
+                    <code>--space-5</code>
+                    <code>--fs-lg</code>
+                    <code>--radius-lg</code>
+                    <code>--accent-text</code>
+                  </div>
+                </div>
+              </div>
             </div>
             <figcaption>Design rules in code (left) directly driving live UI (right): explicit spacing, type scales, and fluid clamps keep AI code aligned with design intent.</figcaption>
           </figure>
@@ -453,12 +515,22 @@
             <figcaption>Before: An early AI generation rendered the quote inside a thin-bordered box with zero horizontal padding, clipping “Before” and “Now” directly against the edges.</figcaption>
           </figure>
 
-          <figure class="case-study-media">
-            <div class="template-frame">
-              <img src="../assets/case-studies/ai-coding-portfolio/ai-mistake-after.webp" alt="After: Refined editorial pull quote with custom quote mark and balanced typography" width="1024" height="286" loading="lazy" decoding="async">
-            </div>
-            <figcaption>After: Replaced with an accessible, editorial pull quote using tokenized spacing, custom quotation glyph geometry, and clean metadata attribution.</figcaption>
-          </figure>
+          <div class="case-study-media case-study-media--live-quote">
+            <figure class="pull-quote">
+              <svg class="pull-quote-mark" width="28" height="22" viewBox="-1 -1 31 24" fill="currentColor" aria-hidden="true">
+                <path d="M9.6 0C4.3 2 0 6.5 0 13c0 4.8 3.5 8.2 7.7 8.2 4 0 6.8-3 6.8-6.9 0-3.8-2.7-6.5-6.4-6.5-.7 0-1.4.1-1.9.4.7-3.3 3.5-6.1 7-7.3L9.6 0zm14.4 0C18.7 2 14.4 6.5 14.4 13c0 4.8 3.5 8.2 7.7 8.2 4 0 6.8-3 6.8-6.9 0-3.8-2.7-6.5-6.4-6.5-.7 0-1.4.1-1.9.4.7-3.3 3.5-6.1 7-7.3L24 0z" />
+              </svg>
+              <blockquote>
+                <p>Before the redesign, finding a specific resource meant guessing which internal committee owned the topic. Now I can just ask Ahri to get the exact post without clicking through ten areas.</p>
+              </blockquote>
+              <figcaption class="pull-quote-attribution">
+                <span class="pull-quote-dash" aria-hidden="true">—</span>
+                <span class="pull-quote-author">Enterprise Member &amp; VP of Talent Acquisition</span>
+                <span class="pull-quote-source">(Post-launch member interviews)</span>
+              </figcaption>
+            </figure>
+            <p class="live-quote-caption">After: Replaced with an accessible, editorial pull quote using tokenized spacing, custom quotation glyph geometry, and clean metadata attribution.</p>
+          </div>
         </section>
 
         <section id="scope-discipline" aria-label="Decision 3: Cutting features AI made too easy to build" class="section--alt">

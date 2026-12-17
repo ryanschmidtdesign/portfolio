@@ -66,7 +66,7 @@
 .page-about .leadership-timeline {
   flex: 0 0 100%;
   width: 100%;
-  margin-top: clamp(var(--space-5), 4vw, var(--space-7));
+  margin-top: 28px;
   position: relative;
 }
 
@@ -279,9 +279,14 @@
   height: auto;
   aspect-ratio: 3/4;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 
 @media (max-width: 900px) {
@@ -454,6 +459,204 @@
 
   .case-study--ai-coding-portfolio .sa-step {
     min-height: auto;
+  }
+}
+
+/* AI Coding Portfolio: live HTML/CSS architecture & token diagrams */
+.case-study--ai-coding-portfolio .code-arch-diagram,
+.case-study--ai-coding-portfolio .tokens-live-diagram {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  text-align: left;
+  padding: var(--space-5);
+  background: var(--surface-elevated, #FAF7F2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.case-study--ai-coding-portfolio .arch-panel,
+.case-study--ai-coding-portfolio .tokens-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-elevated-strong, #FCFBF9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.case-study--ai-coding-portfolio .arch-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.case-study--ai-coding-portfolio .arch-panel__title {
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+  margin: 0;
+}
+
+.case-study--ai-coding-portfolio .arch-panel__tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--accent-text, #8C3B1E);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.case-study--ai-coding-portfolio .arch-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.case-study--ai-coding-portfolio .arch-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+.case-study--ai-coding-portfolio .arch-item code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  background: none;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.case-study--ai-coding-portfolio .arch-item span {
+  color: var(--text-secondary);
+  text-align: right;
+  font-size: var(--fs-2xs);
+}
+
+.case-study--ai-coding-portfolio .arch-panel__foot {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border);
+}
+
+.case-study--ai-coding-portfolio .tokens-code {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-obsidian, #141210);
+  color: var(--obsidian-text, #F7F5F2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.case-study--ai-coding-portfolio .tokens-code .tok-prop {
+  color: #F4A27E;
+}
+
+.case-study--ai-coding-portfolio .tokens-code .tok-val {
+  color: #E7E5E4;
+}
+
+.case-study--ai-coding-portfolio .tokens-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg, #F2EBE3);
+}
+
+.case-study--ai-coding-portfolio .tokens-preview-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--accent-text, #8C3B1E);
+  font-weight: var(--weight-semibold);
+}
+
+.case-study--ai-coding-portfolio .tokens-preview-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+  letter-spacing: var(--tracking-tighter);
+  color: var(--text);
+}
+
+.case-study--ai-coding-portfolio .tokens-preview-body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+.case-study--ai-coding-portfolio .tokens-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.case-study--ai-coding-portfolio .tokens-chips code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-secondary);
+  background: var(--surface-elevated-strong, #FCFBF9);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px 7px;
+}
+
+.case-study--ai-coding-portfolio .case-study-media--live-quote {
+  margin-block: var(--space-7);
+}
+
+.case-study--ai-coding-portfolio .case-study-media--live-quote .pull-quote {
+  margin-block: 0 var(--space-3);
+}
+
+.case-study--ai-coding-portfolio .live-quote-caption {
+  max-width: min(820px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  font-size: var(--type-caption);
+  line-height: var(--lh-xs);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+@media (max-width: 768px) {
+  .case-study--ai-coding-portfolio .code-arch-diagram,
+  .case-study--ai-coding-portfolio .tokens-live-diagram {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
   }
 }
 
@@ -2119,7 +2322,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin: 0 0 10px;
+    margin: 0 0 16px;
     pointer-events: auto;
   }
 
