@@ -399,7 +399,7 @@
         "Overhauled the portal's architecture and core experience so members could actually find what they were paying for.",
         "Replaced the traditional search bar with an AI discovery engine (Ahri) acting as an omnibar.",
         "Designed fallback logic into the AI itself to handle traditional keyword searches, avoiding stakeholder pushback.",
-        "Drove a 500% jump in AI usage in the first month by putting AI discovery front and center."
+        "Drove a 500% jump in AI usage in the first 90 days by putting AI discovery front and center."
       ],
       "constraints": [
         "Stakeholder fear of removing traditional search",

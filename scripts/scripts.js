@@ -1475,10 +1475,21 @@ setTimeout(() => {
     if (popup) popup.setAttribute('aria-hidden', active ? 'false' : 'true');
   };
 
+  const trackedPolaroids = new Set();
+
   const openWrap = (wrap, mode = 'open') => {
     wrap.classList.remove('is-dismissed');
     wrap.classList.add(mode === 'hover' ? 'is-hover' : 'is-open');
     syncAria(wrap);
+    const { popup } = getParts(wrap);
+    const key = popup?.id || 'polaroid';
+    if (!trackedPolaroids.has(key) && typeof window.rsTrack === 'function') {
+      trackedPolaroids.add(key);
+      window.rsTrack('polaroid_open', {
+        source: mode === 'hover' ? 'about_hover' : 'about_click',
+        label: key
+      });
+    }
   };
 
   const closeWrap = (wrap, dismiss, mode = 'all') => {
