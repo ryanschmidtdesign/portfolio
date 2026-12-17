@@ -2108,6 +2108,15 @@ body.is-omnibar-focused .desk-monitor__thinking {
 
   /* Keep "Work" heading in the accessibility tree for screen readers without visual clutter */
   .home-section#work .home-section__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 10px;
+    pointer-events: auto;
+  }
+
+  /* Keep "Work" heading in the accessibility tree for screen readers without visual clutter */
+  .home-section#work .home-section__title {
     position: absolute !important;
     clip-path: inset(50%) !important;
     overflow: hidden !important;
@@ -2117,6 +2126,17 @@ body.is-omnibar-focused .desk-monitor__thinking {
     padding: 0 !important;
     border: 0 !important;
     white-space: nowrap !important;
+  }
+
+  .home-intro__lead {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.90rem;
+    font-weight: var(--weight-regular, 400);
+    line-height: 1.35;
+    color: var(--text-secondary, #5C554E);
+    letter-spacing: -0.008em;
+    text-wrap: pretty;
   }
 
   .home-work-grid {
@@ -2137,15 +2157,30 @@ body.is-omnibar-focused .desk-monitor__thinking {
   }
 
   .home-section#work .home-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     margin-bottom: 14px;
   }
 
   .home-section__title {
+    order: 1;
     font-size: clamp(1.5rem, 2.6vw, 2rem);
     font-weight: var(--weight-semibold);
     letter-spacing: -0.025em;
     color: var(--text-primary);
     margin: 0;
+  }
+
+  .home-intro__lead {
+    order: 2;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: var(--weight-regular, 400);
+    line-height: 1.45;
+    color: var(--text-secondary, #5C554E);
+    text-wrap: pretty;
   }
 
   .home-work-grid {
