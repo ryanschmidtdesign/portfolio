@@ -1056,9 +1056,10 @@
 
         if (inputs.length === 0) return;
 
-        const STATIC_PLACEHOLDER = "Ask about fit or paste a JD…";
+        const HOME_PLACEHOLDER = "Ask about fit or paste a JD…";
+        const SUBPAGE_PLACEHOLDER = "Ask AI…";
         inputs.forEach((input) => {
-            input.placeholder = STATIC_PLACEHOLDER;
+            input.placeholder = input.id === 'ai-mini-input' ? SUBPAGE_PLACEHOLDER : HOME_PLACEHOLDER;
             input.classList.remove('has-typewriter');
         });
     }
