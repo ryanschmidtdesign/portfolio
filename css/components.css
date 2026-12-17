@@ -1103,8 +1103,18 @@ figure.case-study-media {
 ::view-transition-group(rbac-md-1),
 ::view-transition-group(rbac-lg-0),
 ::view-transition-group(rbac-status) {
-  animation-duration: 220ms;
+  animation-duration: 180ms;
   animation-timing-function: var(--ease-luxe, cubic-bezier(0.22, 1, 0.36, 1));
+}
+::view-transition-old(rbac-sm-0),
+::view-transition-old(rbac-sm-1),
+::view-transition-old(rbac-sm-2),
+::view-transition-old(rbac-sm-3),
+::view-transition-old(rbac-md-0),
+::view-transition-old(rbac-md-1),
+::view-transition-old(rbac-lg-0),
+::view-transition-old(rbac-status) {
+  animation-duration: 50ms;
 }
 
 .case-study [data-progress-story] {
@@ -1442,6 +1452,16 @@ figure.case-study-media {
   border-bottom: 1px dotted var(--text-muted);
   color: inherit;
   transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.polaroid-trigger__icon {
+  display: inline-block;
+  width: 0.88em;
+  height: 0.88em;
+  margin-left: 0.28em;
+  vertical-align: -0.1em;
+  color: var(--accent-text, #8C3B1E);
+  opacity: 0.82;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2747,7 +2767,58 @@ button.ia-card,
   gap: 8px 14px;
 }
 
+.case-study-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-xs, 0.8125rem);
+  line-height: 1.4;
+  color: var(--text-secondary, #5C554E);
+}
+
+.case-study-toc__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted, #635A52);
+  letter-spacing: 0.02em;
+}
+
+.case-study-toc__sep {
+  color: var(--border-strong, rgba(28, 22, 18, 0.28));
+  user-select: none;
+}
+
+.case-study-toc__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.case-study-toc__links a {
+  color: var(--text-secondary, #5C554E);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  transition: color 140ms ease;
+}
+
+.case-study-toc__links a:hover,
+.case-study-toc__links a:focus-visible {
+  color: var(--accent-text, #8C3B1E);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .case-study-pager-meta a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
   display: inline-flex;
   align-items: center;
   min-height: 28px;

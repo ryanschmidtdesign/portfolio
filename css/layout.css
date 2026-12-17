@@ -594,20 +594,22 @@ body:not(.is-home) .site-header.is-scrolled .site-header__role {
 
 @media (max-width: 480px) {
   .site-header__inner {
-    padding: 0 2px;
+    padding: 0 4px;
+    gap: 4px;
   }
   .site-header__name {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
   .site-header__nav {
-    gap: 4px;
+    gap: 3px;
   }
   .site-header__link {
     font-size: 0.75rem;
     min-height: 44px;
     padding: 0 3px;
   }
-  .site-header__link--ext .site-header__arrow {
+  .site-header__link--ext .site-header__arrow,
+  .site-header__copy-icon {
     display: none;
   }
 }

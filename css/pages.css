@@ -2108,6 +2108,15 @@ body.is-omnibar-focused .desk-monitor__thinking {
 
   /* Keep "Work" heading in the accessibility tree for screen readers without visual clutter */
   .home-section#work .home-section__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 10px;
+    pointer-events: auto;
+  }
+
+  /* Keep "Work" heading in the accessibility tree for screen readers without visual clutter */
+  .home-section#work .home-section__title {
     position: absolute !important;
     clip-path: inset(50%) !important;
     overflow: hidden !important;
@@ -2117,6 +2126,21 @@ body.is-omnibar-focused .desk-monitor__thinking {
     padding: 0 !important;
     border: 0 !important;
     white-space: nowrap !important;
+  }
+
+  .home-intro__lead {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.90rem;
+    line-height: 1.35;
+    color: var(--text-secondary, #5C554E);
+    letter-spacing: -0.008em;
+    text-wrap: pretty;
+  }
+
+  .home-intro__accent {
+    color: var(--text-primary, #171412);
+    font-weight: var(--weight-medium, 500);
   }
 
   .home-work-grid {
@@ -2146,6 +2170,19 @@ body.is-omnibar-focused .desk-monitor__thinking {
     letter-spacing: -0.025em;
     color: var(--text-primary);
     margin: 0;
+  }
+
+  .home-intro__lead {
+    margin: 6px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--text-secondary, #5C554E);
+    text-wrap: pretty;
+  }
+
+  .home-intro__accent {
+    color: var(--text-primary, #171412);
+    font-weight: var(--weight-medium, 500);
   }
 
   .home-work-grid {
@@ -2998,6 +3035,51 @@ body.is-omnibar-focused .desk-monitor__thinking {
 
 body:not(.is-home) main {
   padding-bottom: 72px;
+}
+
+/* About page closing navigation & contact bar */
+.about-closing-nav {
+  max-width: var(--container-macro, 1160px);
+  margin: var(--space-7) auto 0;
+  padding: var(--space-5) var(--page-gutter) var(--space-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.about-closing-nav__lead {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.about-closing-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.about-closing-nav__links a {
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 8px 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.about-closing-nav__links a:hover,
+.about-closing-nav__links a:focus-visible {
+  color: var(--accent-text, #8C3B1E);
+  border-bottom-color: var(--accent-text, #8C3B1E);
 }
 
 /* About page metric & timeline spacing utilities (replaces inline styles) */

@@ -26,9 +26,9 @@
     <link rel="stylesheet" href="/css/fonts.css?v=180">
     <link rel="stylesheet" href="/css/tokens.css?v=186">
     <link rel="stylesheet" href="/css/base.css?v=182">
-    <link rel="stylesheet" href="/css/layout.css?v=184">
-    <link rel="stylesheet" href="/css/components.css?v=189">
-    <link rel="stylesheet" href="/css/pages.css?v=186">
+    <link rel="stylesheet" href="/css/layout.css?v=185">
+    <link rel="stylesheet" href="/css/components.css?v=190">
+    <link rel="stylesheet" href="/css/pages.css?v=187">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -316,6 +316,17 @@
               <p class="metric-footnote">Session length and follow-up queries rose too, saving members 10 to 15 minutes per search.</p>
             </div>
           </div>
+
+          <nav class="case-study-toc" aria-label="Jump to section">
+            <span class="case-study-toc__meta">~5 min read</span>
+            <span class="case-study-toc__sep" aria-hidden="true">·</span>
+            <div class="case-study-toc__links">
+              <a href="#problem">Problem</a>
+              <a href="#research">Research</a>
+              <a href="#ia-challenge">IA &amp; Design</a>
+              <a href="#impact">Impact &amp; Lessons</a>
+            </div>
+          </nav>
         </header>
 
         <figure class="case-study-media">
@@ -576,7 +587,7 @@
 
           <h3>Balancing Instant Answers with Full Search</h3>
           <p>
-            When an executive types a question, waiting four seconds staring at a blank screen feels broken. We solved this by splitting search into two simultaneous layers: Ahri streams a concise, cited summary line-by-line as it generates, while traditional keyword results load quietly in the background. Members get a direct answer to their question in seconds, but can still click over to browse the full search results.
+            Early on, stakeholders worried that replacing the traditional search bar with an AI omnibar would alienate members who preferred keyword browsing. And when an executive types a question, waiting four seconds staring at a blank screen feels broken. I addressed both by splitting search into two simultaneous layers: Ahri streams a concise, cited summary line-by-line as it generates, while traditional keyword results load quietly in the background as a built-in fallback. Members get a direct answer in seconds and can still switch straight to the full result list.
           </p>
 
           <figure class="case-study-media case-study-media--mobile-duo">
@@ -665,6 +676,11 @@
           <h3>Post-MVP Roadmap</h3>
           <p>
             We postponed secondary features (smarter customizations, automated email digests, etc.) to ensure the core navigation and contextual AI shipped on schedule for Q3.
+          </p>
+
+          <h3>Lessons</h3>
+          <p>
+            Pairing AI answers with a visible traditional-search fallback resolved stakeholder pushback faster than arguing for a binary switch. And after launch, validating the +500% session jump with qualitative follow-up interviews mattered far more than celebrating raw usage volume on its own.
           </p>
         </section>
 
