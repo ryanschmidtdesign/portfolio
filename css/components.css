@@ -627,8 +627,15 @@
     0 18px 44px -10px rgba(28, 20, 15, 0.18),
     0 4px 12px rgba(28, 20, 15, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  cursor: zoom-in;
   transition: border-color var(--dur-1, 150ms) var(--ease-out);
+}
+
+.case-study figure img {
+  cursor: zoom-in;
+}
+
+.case-study figure video {
+  cursor: pointer;
 }
 
 .case-study figure img:hover,
@@ -636,84 +643,97 @@
   border-color: var(--border-strong);
 }
 
-/* Low-profile playback & zoom controls in external utility bar above looping case study videos */
+/* Relative wrapper for looping case study videos */
 .case-study-video-wrap {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: block;
 }
 
-.case-study-video-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.video-loop-pill,
-.video-zoom-pill {
-  position: relative;
+/* Circular frosted-glass Expand button pinned to top-right corner of case study media
+   Matches .site-header.is-scrolled frosted pill styling */
+.media-expand-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface-elevated, #FAF7F2);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  line-height: 1;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 22, 18, 0.11);
+  background: rgba(250, 247, 242, 0.48);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow:
+    0 8px 28px -6px rgba(28, 22, 18, 0.12),
+    0 2px 6px rgba(28, 22, 18, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  color: var(--text-primary, #171412);
   cursor: pointer;
-  opacity: 1;
-  transition: background-color var(--dur-1, 140ms) var(--ease-out), border-color var(--dur-1, 140ms) var(--ease-out), color var(--dur-1, 140ms) var(--ease-out), transform var(--dur-1, 140ms) var(--ease-out);
+  transition:
+    background-color 160ms var(--ease-out-strong),
+    border-color 160ms var(--ease-out-strong),
+    box-shadow 180ms var(--ease-out-strong),
+    transform var(--dur-press, 100ms) var(--ease-out-strong);
+}
+
+.media-expand-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+}
+
+.media-expand-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .video-loop-pill:hover,
-  .video-zoom-pill:hover {
-    background: var(--surface-elevated-strong, #FCFBF9);
-    border-color: var(--border-control);
-    color: var(--text-primary);
+  .media-expand-btn:hover {
+    background: rgba(250, 247, 242, 0.74);
+    border-color: rgba(28, 22, 18, 0.18);
+    box-shadow:
+      0 10px 28px -6px rgba(28, 22, 18, 0.16),
+      0 2px 8px rgba(28, 22, 18, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 }
 
-.video-loop-pill.is-paused {
-  background: var(--surface-code, #EAE0D5);
-  border-color: var(--border-control);
-  color: var(--text-primary);
+.media-expand-btn:active {
+  transform: scale(0.94);
 }
 
-@media (pointer: coarse), (max-width: 768px) {
-  .video-loop-pill,
-  .video-zoom-pill {
-    min-height: 44px;
+.media-expand-btn:focus-visible {
+  outline: 2px solid var(--accent, #C85A32) !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 640px) {
+  .media-expand-btn {
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
   }
-}
 
-.video-loop-pill:active,
-.video-zoom-pill:active {
-  transform: scale(0.96);
-}
+  .media-expand-btn::after {
+    inset: -6px;
+  }
 
-.video-loop-pill svg,
-.video-zoom-pill svg {
-  width: 10px;
-  height: 10px;
-  flex-shrink: 0;
-}
-
-.video-loop-pill svg {
-  fill: currentColor;
+  .media-expand-btn svg {
+    width: 13px;
+    height: 13px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .video-loop-pill,
-  .video-zoom-pill {
+  .media-expand-btn {
     transition: none;
   }
 }
@@ -797,6 +817,7 @@ figure.case-study-media {
 
 /* Mobile device media frame for case studies (equalized height, zero bottom-bar crop) */
 .case-study-media--mobile-duo .mobile-frame {
+  position: relative;
   width: fit-content;
   max-width: 324px;
   margin: 0 auto;
@@ -880,6 +901,7 @@ figure.case-study-media {
 
 .case-study-media--template-duo .template-frame,
 .case-study-media .template-frame {
+  position: relative;
   width: 100%;
   border-radius: var(--radius-md, 8px);
   overflow: hidden;
@@ -3261,6 +3283,7 @@ button.ia-card,
 }
 
 .ba-tabs__panel {
+  position: relative;
   display: none;
 }
 

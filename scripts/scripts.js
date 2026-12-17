@@ -491,6 +491,22 @@
   const caseStudyRoot = document.querySelector('article.case-study');
   let openLightbox = null;
 
+  const MEDIA_EXPAND_ICON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 1.5 10.5 1.5 10.5 4.5"/><polyline points="4.5 10.5 1.5 10.5 1.5 7.5"/><line x1="10.5" y1="1.5" x2="6.8" y2="5.2"/><line x1="1.5" y1="10.5" x2="5.2" y2="6.8"/></svg>';
+
+  function attachExpandButton(host, label, onExpand) {
+    if (!host || host.querySelector(':scope > .media-expand-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'media-expand-btn';
+    btn.setAttribute('aria-label', label);
+    btn.innerHTML = MEDIA_EXPAND_ICON;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      onExpand();
+    });
+    host.appendChild(btn);
+  }
+
   if (caseStudyRoot) {
     let lightboxEl = null;
     let mediaSlot = null;
@@ -749,11 +765,22 @@
           triggerZoom();
         }
       });
+
+      const mediaHost =
+        img.closest('.mobile-frame, .template-frame, .ba-tabs__panel') ||
+        img.closest('figure.case-study-media');
+      if (mediaHost) {
+        attachExpandButton(
+          mediaHost,
+          img.alt ? `Expand image: ${img.alt}` : 'Expand image in enlarged view',
+          triggerZoom
+        );
+      }
     });
   }
 
   // ==========================================================================
-  // Looping Video Accessibility Controls (prefers-reduced-motion, lazy IO hydration, Pause pill & Expand)
+  // Looping Video Controls (prefers-reduced-motion, lazy IO hydration, click-to-pause/play, corner Expand)
   // ==========================================================================
   const loopingVideos = document.querySelectorAll('.case-study-media video');
   if (loopingVideos.length) {
@@ -785,11 +812,6 @@
       motionQuery.addEventListener('change', handleMotion);
     }
 
-    const PAUSE_ICON = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" rx="0.6"/><rect x="6" y="1" width="2.5" height="8" rx="0.6"/></svg>';
-    const PLAY_ICON = '<svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9"/></svg>';
-    const EXPAND_ICON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 1.5 10.5 1.5 10.5 4.5"/><polyline points="4.5 10.5 1.5 10.5 1.5 7.5"/><line x1="10.5" y1="1.5" x2="6.8" y2="5.2"/><line x1="1.5" y1="10.5" x2="5.2" y2="6.8"/></svg>';
-
-    const videoControllers = new WeakMap();
     const videoObserver = typeof IntersectionObserver === 'function'
       ? new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -809,7 +831,8 @@
       : null;
 
     loopingVideos.forEach((video) => {
-      video.setAttribute('title', 'Click to enlarge video');
+      const baseLabel = video.getAttribute('aria-label') || 'Looping video demonstration';
+      video.removeAttribute('title');
       video.setAttribute('role', 'button');
       video.setAttribute('tabindex', '0');
 
@@ -821,23 +844,6 @@
         video.parentNode.insertBefore(wrap, video);
         wrap.appendChild(video);
       }
-
-      const bar = document.createElement('div');
-      bar.className = 'case-study-video-bar';
-
-      const zoomPill = document.createElement('button');
-      zoomPill.type = 'button';
-      zoomPill.className = 'video-zoom-pill';
-      zoomPill.setAttribute('aria-label', 'Expand video in enlarged view');
-      zoomPill.innerHTML = `${EXPAND_ICON}<span>Expand</span>`;
-      bar.appendChild(zoomPill);
-
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      pill.className = 'video-loop-pill';
-      bar.appendChild(pill);
-
-      wrap.insertBefore(bar, video);
 
       const openVideoZoom = () => {
         if (typeof openLightbox !== 'function') return;
@@ -851,12 +857,15 @@
         });
       };
 
+      attachExpandButton(wrap, 'Expand video in enlarged view', openVideoZoom);
+
       const syncState = () => {
         const paused = video.paused;
-        pill.setAttribute('aria-label', paused ? 'Paused — Play looping video demonstration' : 'Pause looping video demonstration');
-        pill.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        pill.classList.toggle('is-paused', paused);
-        pill.innerHTML = paused ? `${PLAY_ICON}<span>Paused</span>` : `${PAUSE_ICON}<span>Pause</span>`;
+        video.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        video.setAttribute(
+          'aria-label',
+          paused ? `${baseLabel} (paused — activate to play)` : `${baseLabel} (playing — activate to pause)`
+        );
       };
 
       const togglePlay = () => {
@@ -875,25 +884,13 @@
       };
 
       syncState();
-      videoControllers.set(video, { syncState });
       video.addEventListener('play', syncState);
       video.addEventListener('pause', syncState);
-      video.addEventListener('click', openVideoZoom);
-      pill.addEventListener('click', (e) => {
-        e.stopPropagation();
-        togglePlay();
-      });
-      zoomPill.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openVideoZoom();
-      });
+      video.addEventListener('click', togglePlay);
       video.addEventListener('keydown', (e) => {
-        if (e.key === ' ') {
+        if (e.key === ' ' || e.key === 'Enter') {
           e.preventDefault();
           togglePlay();
-        } else if (e.key === 'Enter') {
-          e.preventDefault();
-          openVideoZoom();
         }
       });
 
