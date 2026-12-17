@@ -138,7 +138,7 @@
 /* Zipline-inspired persistent frosted-glass floating pill when scrolled */
 .site-header.is-scrolled {
   top: calc(12px + env(safe-area-inset-top, 0px));
-  background: rgba(250, 247, 242, 0.58);
+  background: rgba(250, 247, 242, 0.48);
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
   border-color: rgba(28, 22, 18, 0.11);
