@@ -318,19 +318,6 @@
               <p class="metric-footnote">Unblocked 5 stalled enterprise deals, contributed to +8% YoY adoption, and saved ops leads 10–15 hours a week.</p>
             </div>
           </div>
-
-          <nav class="case-study-toc" aria-label="Jump to section">
-            <span class="case-study-toc__meta">~7 min read</span>
-            <span class="case-study-toc__sep" aria-hidden="true">·</span>
-            <div class="case-study-toc__links">
-              <a href="#problem">Problem</a>
-              <a href="#research">Research</a>
-              <a href="#system-model">System &amp; Tradeoffs</a>
-              <a href="#validation">Validation</a>
-              <a href="#impact">Impact</a>
-              <a href="#lessons">Lessons</a>
-            </div>
-          </nav>
         </header>
 
         <figure class="case-study-media">
@@ -405,7 +392,7 @@
             <h2>System Model &amp; Tradeoffs</h2>
           </div>
           <p>
-            The core design challenge was defining how an item moved across its lifecycle. A flat stock count fails operational teams because it doesn’t explain what can actually be used today. I structured inventory around three sequential lifecycle stages, alongside an independent threshold warning for low stock:
+            The core design challenge was defining how an item moved across its lifecycle. A flat stock count fails operational teams because it doesn’t explain what can actually be used today. We structured inventory around three sequential lifecycle stages, alongside an independent threshold warning for low stock:
           </p>
           <div class="inventory-stepper-widget" data-inventory-stepper>
             <div class="stepper-header">
@@ -665,7 +652,7 @@
 
           <h3>Shipping on a 12-Week Deadline</h3>
           <p>
-            To hit our December deadline, I reused existing data tables, slide-over drawers, and status badges from our D-Tools component library. Skipping custom layout work saved two full sprints for the hardest edge cases: partial shipments, damaged returns, and split backorders.
+            To hit our December deadline, we reused existing data tables, slide-over drawers, and status badges from our D-Tools component library. Skipping custom layout work saved two full sprints for the hardest edge cases: partial shipments, damaged returns, and split backorders.
           </p>
           <p>
             When suppliers delivered incomplete orders, line items received a <strong>“Partially Received”</strong> status. This kept remaining quantities on backorder while immediately releasing checked-in units to project managers for staging and van assignment.
@@ -694,7 +681,7 @@
             <h2>Validation: Cutting Receiving from 4 Minutes to 28s</h2>
           </div>
           <p>
-            In Round 1, my first receiving prototype forced warehouse staff to scan serial numbers for every single line item. Residential testers took over four minutes to check in an eight-item delivery, immediately rejecting anything that slowed down morning dock receiving.
+            In Round 1, our first receiving prototype forced warehouse staff to scan serial numbers for every single line item. Residential testers took over four minutes to check in an eight-item delivery, immediately rejecting anything that slowed down morning dock receiving.
           </p>
           <p>
             By Round 3, separating bulk items from serialized gear (though this is always optional) cut median receiving time to 28 seconds, while commercial teams still captured high-value equipment without missing compliance steps.
