@@ -23,10 +23,10 @@
     <!-- CSS -->
     <link rel="stylesheet" href="/css/fonts.css?v=180">
     <link rel="stylesheet" href="/css/tokens.css?v=186">
-    <link rel="stylesheet" href="/css/base.css?v=193">
+    <link rel="stylesheet" href="/css/base.css?v=195">
     <link rel="stylesheet" href="/css/layout.css?v=188">
     <link rel="stylesheet" href="/css/components.css?v=192">
-    <link rel="stylesheet" href="/css/pages.css?v=194">
+    <link rel="stylesheet" href="/css/pages.css?v=196">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -346,6 +346,7 @@
               <ul class="arch-list">
                 <li class="arch-item"><code>assets/portfolio-kb.json</code><span>Indexed case study chunks</span></li>
                 <li class="arch-item"><code>retrieveLocalKbChunks()</code><span>In-memory query scoring</span></li>
+                <li class="arch-item"><code>api/chat.js</code><span>Gemini SSE streaming</span></li>
                 <li class="arch-item"><code>validateAnswerMetrics()</code><span>Allowlist &amp; refusal checks</span></li>
                 <li class="arch-item"><code>api/track.js</code><span>Vercel Blob telemetry + 9 tests</span></li>
                 <li class="arch-item"><code>tests/api/chat.test.js</code><span>74 chat guardrail tests</span></li>
@@ -419,9 +420,9 @@
                   <h3 class="arch-panel__title">Design Rules</h3>
                   <span class="arch-panel__tag">css/tokens.css</span>
                 </div>
-                <pre class="tokens-code"><code><span class="tok-prop">--space-5:</span> <span class="tok-val">1.5rem;</span>   /* 24px */
-<span class="tok-prop">--fs-lg:</span> <span class="tok-val">1.66rem;</span>   /* 26.56px */
-<span class="tok-prop">--fs-sm:</span> <span class="tok-val">0.9375rem;</span> /* 15px */
+                <pre class="tokens-code"><code><span class="tok-prop">--space-5:</span> <span class="tok-val">1.5rem;</span>    <span class="tok-comment">/* 24px */</span>
+<span class="tok-prop">--fs-lg:</span> <span class="tok-val">1.66rem;</span>    <span class="tok-comment">/* 26.56px */</span>
+<span class="tok-prop">--fs-sm:</span> <span class="tok-val">0.9375rem;</span>  <span class="tok-comment">/* 15px */</span>
 <span class="tok-prop">--lh-body:</span> <span class="tok-val">1.55;</span>
 <span class="tok-prop">--radius-lg:</span> <span class="tok-val">4px;</span>
 <span class="tok-prop">--bg:</span> <span class="tok-val">#F2EBE3;</span>
@@ -438,12 +439,7 @@
                   <span class="tokens-preview-eyebrow">i4cp · Enterprise HR Research</span>
                   <h4 class="tokens-preview-title">Member Portal &amp; AI Search</h4>
                   <p class="tokens-preview-body">Every padding, radius, and type size on this card reads directly from the root tokens on the left.</p>
-                  <div class="tokens-chips">
-                    <code>--space-5</code>
-                    <code>--fs-lg</code>
-                    <code>--radius-lg</code>
-                    <code>--accent-text</code>
-                  </div>
+                  <div class="tokens-legend" aria-label="Applied CSS tokens">--space-5 · --fs-lg · --radius-lg · --accent-text</div>
                 </div>
               </div>
             </div>
@@ -471,7 +467,7 @@
                 <div class="telemetry-col">
                   <div class="arch-panel__head">
                     <h3 class="arch-panel__title">AI Chat Assistant</h3>
-                    <span class="telemetry-badge telemetry-badge--kept">Kept</span>
+                    <span class="telemetry-status telemetry-status--kept">Kept</span>
                   </div>
                   <div class="telemetry-stat">
                     <strong class="telemetry-num">70%</strong>
@@ -483,7 +479,7 @@
                 <div class="telemetry-col">
                   <div class="arch-panel__head">
                     <h3 class="arch-panel__title">Cmd+K Command Palette</h3>
-                    <span class="telemetry-badge telemetry-badge--cut">Deleted</span>
+                    <span class="telemetry-status telemetry-status--cut">Deleted</span>
                   </div>
                   <div class="telemetry-stat">
                     <strong class="telemetry-num">10%</strong>
