@@ -647,7 +647,7 @@ function getDeterministicAnswer(intent, kb) {
         : "Senior, Lead, or Staff Product Designer, UX Engineer, and AI Product Designer roles";
       const pmNote = /product manag/i.test(roles)
         ? ""
-        : " He is also open to Associate or Mid-level Product Management roles, grounded in authoring PRDs and prompt specs and shaping roadmap priorities at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements with coded Cursor prototypes.";
+        : " He is also open to Associate or Mid-level Product Management roles, grounded in authoring PRDs and prompt specs and shaping roadmap priorities at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements with coded Claude Code prototypes.";
       return `${status} Ryan is especially interested in roles where design and engineering share a seat, including ${roles}.${pmNote}`;
     }
     case "meta_qa": {
@@ -1073,7 +1073,7 @@ function defaultSuggestedPills(intent, contextCases = []) {
     }
     if (primaryCaseUrl.includes("ai-coding-portfolio")) {
       return [
-        "How does he prototype in code with Cursor and AI?",
+        "How does he prototype in code with Claude Code and AI?",
         "Tell me about the 6 CSS layers and architecture."
       ];
     }
@@ -1504,7 +1504,7 @@ function buildLookingForContext(kb) {
     Array.isArray(lf.target_roles_ranked) && lf.target_roles_ranked.length
       ? `Target roles (ranked): ${lf.target_roles_ranked.join(", ")}` : "",
     !hasPmTarget
-      ? "Additional role interest: Also open to Associate or Mid-level Product Management roles (alongside Senior/Lead/Staff Product Designer and UX Engineer roles), grounded in authoring PRDs/prompt specs and roadmap prioritization at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements early with coded Cursor prototypes."
+      ? "Additional role interest: Also open to Associate or Mid-level Product Management roles (alongside Senior/Lead/Staff Product Designer and UX Engineer roles), grounded in authoring PRDs/prompt specs and roadmap prioritization at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements early with coded Claude Code prototypes."
       : "",
     Array.isArray(lf.what_matters) && lf.what_matters.length
       ? `What matters:\n- ${lf.what_matters.join("\n- ")}` : "",
@@ -1556,7 +1556,7 @@ function buildEvidenceByRoleContext(kb, lastUserMsg = "") {
     proof: [
       "At i4cp, authored PRDs/prompt specs and prioritized roadmap work around the Ahri conversational AI search experience (+500% AI sessions, 2x Ahri daily active users).",
       "At D-Tools, partnered closely with PMs on discovery, scoping, and delivery across five Cloud modules (Custom Dashboards & AI Reporting: 71% multi-dashboard adoption and +64% sustained dashboard views; Inventory & Purchase Orders MVP: +8% platform ARR).",
-      "Built HTML/CSS/JS prototypes in Cursor, Claude Code, and Antigravity to validate requirements early with engineering."
+      "Built HTML/CSS/JS prototypes in Claude Code and Antigravity to validate requirements early with engineering."
     ]
   };
   const matched = roleMatchers
@@ -1696,7 +1696,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
           "Alongside Senior, Lead, and Staff Product Designer and UX Engineer roles, Ryan is also open to **Associate or Mid-level Product Management** roles where hands-on discovery, requirements validation, and close engineering partnership matter.",
           "- At **i4cp**, he authored PRDs and prompt specs and worked with executive stakeholders on roadmap prioritization around [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul) (**+500% AI sessions** and **2× Ahri daily active users**).",
           "- At **D-Tools**, he partnered closely with PMs on discovery, scoping, and delivery across five Cloud modules, helping ship [Custom Dashboards & AI Reporting](/pages/dashboard) (**71% multi-dashboard adoption**, **+64% sustained dashboard views**) and the [Inventory & Purchase Orders MVP](/pages/inventory) (**+8% platform ARR**).",
-          "- He also validates product requirements early with coded browser prototypes in Cursor, Claude Code, and Antigravity alongside engineering."
+          "- He also validates product requirements early with coded browser prototypes in Claude Code and Antigravity alongside engineering."
         ].join("\n"),
         suggested_pills: [
           "Walk me through the i4cp Member Portal overhaul",
@@ -1789,7 +1789,7 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
   // 4. Intent-based conversational answers
   if (intent === "ux_engineer_fit" || intent === "technical_depth") {
     return assistantPayload({
-      answer: "Ryan works across the full design-to-code spectrum: he architects systems in Figma and builds browser prototypes and modular front-end code in HTML, CSS, and JavaScript using AI-native workflows like Cursor, Claude Code, and Antigravity (with Gemini API powering the portfolio assistant). At D-Tools, that fluency helped his **100+ component token system** reach **92% engineer adoption**, and on [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) he engineered the front-end, RAG guardrails, and usage telemetry end-to-end.",
+      answer: "Ryan works across the full design-to-code spectrum: he architects systems in Figma and builds browser prototypes and modular front-end code in HTML, CSS, and JavaScript using AI-native workflows like Claude Code and Antigravity (with Gemini API powering the portfolio assistant). At D-Tools, that fluency helped his **100+ component token system** reach **92% engineer adoption**, and on [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) he engineered the front-end, RAG guardrails, and usage telemetry end-to-end.",
       suggested_pills: [
         "How did he build this portfolio and AI assistant?",
         "Walk me through the i4cp Member Portal overhaul"
@@ -2527,7 +2527,7 @@ VOICE & CRAFT
 
 CORE PHILOSOPHY & POSITIONING
 - Building designs in code as well as Figma is the modern standard for product design. Ryan bridges system architecture in Figma with HTML, CSS, and JavaScript in code.
-- Target roles: Senior Product Designer, Lead Product Designer, Staff Product Designer, and UX Engineer. He is also open to Associate or Mid-level Product Management roles, grounded in his experience authoring PRDs and prompt specs and shaping roadmap priorities at i4cp, partnering with PMs on discovery and delivery across five Cloud modules at D-Tools, and validating product requirements early with coded Cursor prototypes.
+- Target roles: Senior Product Designer, Lead Product Designer, Staff Product Designer, and UX Engineer. He is also open to Associate or Mid-level Product Management roles, grounded in his experience authoring PRDs and prompt specs and shaping roadmap priorities at i4cp, partnering with PMs on discovery and delivery across five Cloud modules at D-Tools, and validating product requirements early with coded Claude Code prototypes.
 
 MULTI-TURN CONTINUITY & ADAPTIVE DEPTH
 - Read the entire conversation history carefully. Never re-introduce Ryan or repeat headline metrics/case summaries you already shared earlier in the thread; build directly on the user's latest question.
@@ -2732,7 +2732,7 @@ export default async function handler(req, res) {
 
       const recentUserWindow = messages.filter(m => m.role === "user").slice(-3).map(m => m.content).join(" ");
       if (!externalJd && !fitQuestionHasContext(recentUserWindow)) {
-        const askForRole = "I'd love to map Ryan's background to your team: if you share the company name, role title, or paste the job description, I can tailor the breakdown to your exact stack. Broadly, Ryan is strongest in **Senior, Lead, or Staff Product Designer** and **UX Engineer** roles involving complex B2B workflows, AI product experiences, and design systems, and he is also open to **Associate or Mid-level Product Management** roles grounded in authoring PRDs/prompt specs and roadmap prioritization at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements with coded Cursor prototypes. Shipped outcomes include **+500% AI sessions at i4cp** and **92% engineer adoption** on his **100+ component design system at D-Tools**.";
+        const askForRole = "I'd love to map Ryan's background to your team: if you share the company name, role title, or paste the job description, I can tailor the breakdown to your exact stack. Broadly, Ryan is strongest in **Senior, Lead, or Staff Product Designer** and **UX Engineer** roles involving complex B2B workflows, AI product experiences, and design systems, and he is also open to **Associate or Mid-level Product Management** roles grounded in authoring PRDs/prompt specs and roadmap prioritization at i4cp, partnering with PMs on discovery and delivery at D-Tools, and validating requirements with coded Claude Code prototypes. Shipped outcomes include **+500% AI sessions at i4cp** and **92% engineer adoption** on his **100+ component design system at D-Tools**.";
         return sendChatResponse(res, wantsStream, {
           answer: askForRole,
           suggested_pills: [

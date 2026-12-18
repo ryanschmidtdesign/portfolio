@@ -63,10 +63,10 @@
   },
   "about": {
     "headline": "Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems.",
-    "one_liner": "Senior Product Designer who builds and tests coded prototypes in Cursor to resolve design questions before engineering starts.",
-    "elevator_30s": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. He builds and tests coded prototypes in Cursor to resolve design questions before engineering starts. Sole designer at i4cp; previously owned UX across five D-Tools Cloud modules as the platform grew from 6,500 to 18,000 active users.",
-    "bio_75_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. He builds and tests coded prototypes in Cursor to resolve design questions before engineering starts. Sole designer at i4cp; previously owned UX across five D-Tools Cloud modules as active users grew from 6,500 to 18,000. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
-    "bio_150_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. As the sole designer at i4cp (Institute for Corporate Productivity), he owns platform experience across the member portal and internal admin tools, designing Ahri conversational AI (+500% sessions and 2x daily active users), replacing legacy Bootstrap UI patterns with a CSS token system across 2 core platforms to give 4 developers one shared set of standardized components, and building coded prototypes in Cursor, Claude Code, and Antigravity. Previously, he owned UX across five D-Tools Cloud modules as the platform scaled from 6,500 to 18,000 active users, designing customizable executive dashboards and deterministic AI summaries (71% multi-dashboard adoption, +64% sustained weekly views), a unified inventory, purchasing, and receiving MVP (+8% recurring revenue, 8% YoY adoption growth), and a 100+ component design system with 92% engineering adoption. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
+    "one_liner": "Senior Product Designer who builds and tests coded prototypes in Claude Code to resolve design questions before engineering starts.",
+    "elevator_30s": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. He builds and tests coded prototypes in Claude Code to resolve design questions before engineering starts. Sole designer at i4cp; previously owned UX across five D-Tools Cloud modules as the platform grew from 6,500 to 18,000 active users.",
+    "bio_75_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. He builds and tests coded prototypes in Claude Code to resolve design questions before engineering starts. Sole designer at i4cp; previously owned UX across five D-Tools Cloud modules as active users grew from 6,500 to 18,000. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
+    "bio_150_words": "Ryan Schmidt is a Senior Product Designer specializing in complex B2B SaaS, data-heavy desktop workflows, and design systems. As the sole designer at i4cp (Institute for Corporate Productivity), he owns platform experience across the member portal and internal admin tools, designing Ahri conversational AI (+500% sessions and 2x daily active users), replacing legacy Bootstrap UI patterns with a CSS token system across 2 core platforms to give 4 developers one shared set of standardized components, and building coded prototypes in Claude Code and Antigravity. Previously, he owned UX across five D-Tools Cloud modules as the platform scaled from 6,500 to 18,000 active users, designing customizable executive dashboards and deterministic AI summaries (71% multi-dashboard adoption, +64% sustained weekly views), a unified inventory, purchasing, and receiving MVP (+8% recurring revenue, 8% YoY adoption growth), and a 100+ component design system with 92% engineering adoption. Over 5 years at Designlab, he mentored 1,500+ designers across 400+ critique sessions. Based in Austin, TX.",
     "specialties": [
       "Information Architecture",
       "Design Systems",
@@ -92,7 +92,6 @@
       "design engineer",
       "prototyping in code",
       "Figma",
-      "Cursor",
       "Claude Code",
       "Antigravity"
     ],
@@ -148,7 +147,7 @@
     {
       "id": "design_engineering_seam",
       "stance": "Design and engineering work best as a shared conversation. When ideas are thrown over a fence as static mockups, the nuance gets lost.",
-      "context": "Ryan prototypes in the browser, pairs early with engineers on feasibility, and uses Cursor and Claude to compress design cycles instead of throwing comps over a wall.",
+      "context": "Ryan prototypes in the browser, pairs early with engineers on feasibility, and uses Claude Code to compress design cycles instead of throwing comps over a wall.",
       "use_when": [
         "ux engineer",
         "design engineer",
@@ -259,7 +258,7 @@
       "Familiar with backend tradeoffs (Vercel, Netlify, serverless functions) for prototype-to-product handoff"
     ],
     "ai_tooling": [
-      "Daily use of Cursor, GitHub Copilot, Claude Opus, and agent-style IDEs",
+      "Daily use of Claude Code, GitHub Copilot, Claude Opus, and agent-style IDEs",
       "Builds AI chat features end-to-end, including system prompts, knowledge bases, and intent routing",
       "Prototypes with AI to compress design cycles, not to replace research"
     ],
@@ -277,7 +276,7 @@
       "highlights": [
         "Designed the conversational AI experience for Ahri, replacing legacy search with prompt-driven access to HR research and driving +500% sessions and 2x daily active users.",
         "Replaced rigid legacy Bootstrap UI patterns with a CSS token system across 2 core platforms, giving our 4 developers one shared set of standardized components.",
-        "Built HTML/CSS/JS prototypes in Cursor, Claude Code, and Antigravity so developers could work from functioning browser examples."
+        "Built HTML/CSS/JS prototypes in Claude Code and Antigravity so developers could work from functioning browser examples."
       ]
     },
     "prior": [
@@ -416,7 +415,7 @@
         "Stakeholder synthesis",
         "Moderated usability testing (5 HR execs)",
         "Token architecture",
-        "Prototyping in Cursor"
+        "Prototyping in Claude Code"
       ],
       "components": [
         "Global nav",
@@ -699,7 +698,7 @@
       "tags": [
         "AI Coding",
         "Portfolio",
-        "Cursor",
+        "Claude Code",
         "Front-end",
         "UX Engineering"
       ],
@@ -714,7 +713,7 @@
       "proof_points": [
         "Rebuilt the portfolio from scratch without templates or a CMS.",
         "Created reusable UI and code patterns across all case studies.",
-        "Integrated AI coding tools (Cursor, Claude Code, Antigravity) into a repeatable workflow, with Gemini API powering the chat assistant.",
+        "Integrated AI coding tools (Claude Code, Antigravity) into a repeatable workflow, with Gemini API powering the chat assistant.",
         "Built end-to-end features including the AI chat widget, SEO structure, and interactive home experience."
       ],
       "constraints": [
@@ -763,7 +762,7 @@
         {
           "id": "approach",
           "heading": "Approach",
-          "summary": "Treated the portfolio like a product build: Cursor, Claude Code, and Antigravity for development, modular CSS tokens, and Gemini API for the grounded assistant."
+          "summary": "Treated the portfolio like a product build: Claude Code and Antigravity for development, modular CSS tokens, and Gemini API for the grounded assistant."
         },
         {
           "id": "system-architecture",
@@ -829,7 +828,7 @@
         "design engineer",
         "front-end",
         "code",
-        "cursor",
+        "claude code",
         "prototypes in code"
       ]
     },
@@ -962,11 +961,11 @@
     },
     {
       "q": "Is Ryan open to new roles?",
-      "a": "Yes, for the right opportunity. He's especially interested in roles where design and engineering work share a seat, including **UX Engineer**, **Senior**, **Lead**, or **Staff Product Designer**, and **AI Product Designer** roles. He is also open to **Associate or Mid-level Product Management** roles grounded in his PRD/prompt-spec authoring and roadmap prioritization at i4cp, PM discovery partnership at D-Tools, and coded Cursor prototyping."
+      "a": "Yes, for the right opportunity. He's especially interested in roles where design and engineering work share a seat, including **UX Engineer**, **Senior**, **Lead**, or **Staff Product Designer**, and **AI Product Designer** roles. He is also open to **Associate or Mid-level Product Management** roles grounded in his PRD/prompt-spec authoring and roadmap prioritization at i4cp, PM discovery partnership at D-Tools, and coded Claude Code prototyping."
     },
     {
       "q": "Does Ryan code?",
-      "a": "Yes — HTML, CSS, and JavaScript. He prototypes directly in the browser and uses Cursor, Claude Code, and Antigravity daily."
+      "a": "Yes — HTML, CSS, and JavaScript. He prototypes directly in the browser and uses Claude Code and Antigravity daily."
     },
     {
       "q": "Preferred ways of working?",
@@ -1063,11 +1062,11 @@
       ],
       "strengths": [
         "Prototypes in code and understands implementation tradeoffs.",
-        "Uses HTML, CSS, JavaScript, Cursor, Claude Code, and Antigravity.",
+        "Uses HTML, CSS, JavaScript, Claude Code, and Antigravity.",
         "Can bridge design intent, component systems, and engineering feasibility."
       ],
       "proof": [
-        "Built this portfolio end-to-end in code with Cursor, Claude Code, and Antigravity (Gemini API for chat).",
+        "Built this portfolio end-to-end in code with Claude Code and Antigravity (Gemini API for chat).",
         "Partners early with engineers instead of relying on handoffs.",
         "Built AI chat features end-to-end, including prompts, KB, and routing."
       ]
@@ -1299,7 +1298,7 @@
         "what tools",
         "stack",
         "figma",
-        "cursor",
+        "claude code",
         "claude"
       ]
     },
@@ -1552,7 +1551,7 @@
       "portfolio": [
         "ai-coding-portfolio"
       ],
-      "cursor": [
+      "claude code": [
         "ai-coding-portfolio",
         "dashboard"
       ],
@@ -1678,7 +1677,7 @@
     {
       "intent": "ux_engineer_proof",
       "prompt": "What proof is there that Ryan can work as a UX Engineer?",
-      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Cursor and Claude Code daily to validate interactions in real browsers. The [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) case study walks through his 6-layer CSS architecture, 74 automated Vitest guardrail tests for the Gemini assistant, and `/api/track` telemetry used to delete unused UI."
+      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Claude Code daily to validate interactions in real browsers. The [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) case study walks through his 6-layer CSS architecture, 74 automated Vitest guardrail tests for the Gemini assistant, and `/api/track` telemetry used to delete unused UI."
     },
     {
       "intent": "risk_or_gap",
@@ -1708,7 +1707,7 @@
     {
       "intent": "ux_engineer_fit",
       "prompt": "Is Ryan a fit for a UX Engineer role?",
-      "answer": "Yes, UX Engineer is one of his primary targets. He writes semantic HTML, modular CSS token systems, and JavaScript, builds browser prototypes with Cursor and Claude Code to catch edge cases before engineering starts, and maintains a live Gemini assistant backed by 74 automated tests on [this portfolio](/pages/ai-coding-portfolio)."
+      "answer": "Yes, UX Engineer is one of his primary targets. He writes semantic HTML, modular CSS token systems, and JavaScript, builds browser prototypes with Claude Code to catch edge cases before engineering starts, and maintains a live Gemini assistant backed by 74 automated tests on [this portfolio](/pages/ai-coding-portfolio)."
     },
     {
       "intent": "ai_adept_fit",
@@ -1738,7 +1737,7 @@
     {
       "intent": "tools_and_stack",
       "prompt": "What tools does Ryan use?",
-      "answer": "Figma for design, IBM Plex Sans for typography, and Cursor, Claude Code, and Antigravity for AI-assisted building (with Gemini API powering the chat assistant). On the code side, HTML, CSS, and JavaScript. Want the portfolio-build version or the AI-tooling version?"
+      "answer": "Figma for design, IBM Plex Sans for typography, and Claude Code and Antigravity for AI-assisted building (with Gemini API powering the chat assistant). On the code side, HTML, CSS, and JavaScript. Want the portfolio-build version or the AI-tooling version?"
     },
     {
       "intent": "process",
