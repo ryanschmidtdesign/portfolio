@@ -21,7 +21,7 @@ jobs:
         run: rm -f package-lock.json && npm install --no-audit --no-fund
 
       - name: Check JS syntax
-        run: node --check scripts/rs-chat-widget.js scripts/cli-mode.js scripts/home-page.js scripts/desk-scene.js scripts/magnetic.js scripts/scripts.js scripts/ia-explorer.js sw.js api/chat.js api/track.js && echo "JS syntax OK"
+        run: node --check scripts/rs-chat-widget.js scripts/home-page.js scripts/desk-scene.js scripts/magnetic.js scripts/scripts.js scripts/ia-explorer.js sw.js api/chat.js api/track.js && echo "JS syntax OK"
 
       - name: Validate knowledge base integrity
         run: npm run validate:kb

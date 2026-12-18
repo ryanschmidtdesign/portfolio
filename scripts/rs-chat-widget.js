@@ -1350,21 +1350,6 @@ if (savedHist.length > 0) {
       if (!val) return false;
       const lower = val.trim().toLowerCase();
       const cmdSlug = lower.replace(/^\//, '');
-      if (lower === '/tokens' || lower === 'tokens') {
-        window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
-        window.rsCommandPalette?.cycleTheme();
-        return true;
-      }
-      if (lower === '/xray' || lower === 'xray') {
-        window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
-        window.rsCommandPalette?.toggleInspector();
-        return true;
-      }
-      if (lower === '/perf' || lower === 'perf' || lower === '/skills' || lower === 'skills') {
-        window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
-        window.rsCommandPalette?.open(cmdSlug, 'cli_command');
-        return true;
-      }
       if (lower === '/work' || lower === 'work') {
         window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
         const workEl = document.getElementById('work');
@@ -1372,7 +1357,7 @@ if (savedHist.length > 0) {
           const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           workEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
         } else {
-          window.rsCommandPalette?.open('', 'cli_command');
+          window.location.href = '/#work';
         }
         return true;
       }
@@ -1399,11 +1384,6 @@ if (savedHist.length > 0) {
         window.location.href = 'mailto:ryanschmidt1989@gmail.com';
         return true;
       }
-      if (lower === '/cmdk' || lower === 'cmdk' || lower === '/help' || lower === 'help') {
-        window.rsTrack?.('cli_command', { source: cmdSlug, label: val });
-        window.rsCommandPalette?.open('', 'cli_command');
-        return true;
-      }
       return false;
     }
 
@@ -1411,6 +1391,51 @@ if (savedHist.length > 0) {
       document.getElementById('ai-mini-input'),
       document.getElementById('home-omnibar-input')
     ].filter(Boolean);
+
+    (function initOmnibarPlaceholders() {
+      if (!inputs.length) return;
+      const path = (window.location.pathname || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      const subpageMap = {
+        '/pages/dashboard': {
+          rest: 'Ask about Dashboards…',
+          focus: 'Ask why I chose grids before an AI chatbox…'
+        },
+        '/pages/inventory': {
+          rest: 'Ask about Inventory…',
+          focus: 'Ask how I cut dock check-in from 4m to 28s…'
+        },
+        '/pages/member-portal-overhaul': {
+          rest: 'Ask about i4cp…',
+          focus: 'Ask how I paired Ahri with keyword search…'
+        },
+        '/pages/ai-coding-portfolio': {
+          rest: 'Ask how I built this…',
+          focus: 'Ask about CSS tokens, RAG, or 74 tests…'
+        },
+        '/pages/about': {
+          rest: 'Ask about Ryan…',
+          focus: 'Ask how I work with PMs, devs, or my path…'
+        }
+      };
+      const sub = subpageMap[path] || {
+        rest: 'Ask AI…',
+        focus: 'Ask about my process, role fit, or me…'
+      };
+      inputs.forEach((input) => {
+        input.classList.remove('has-typewriter');
+        if (input.id === 'ai-mini-input') {
+          input.placeholder = sub.rest;
+          input.addEventListener('focus', () => {
+            input.placeholder = sub.focus;
+          });
+          input.addEventListener('blur', () => {
+            input.placeholder = sub.rest;
+          });
+        } else {
+          input.placeholder = 'Ask about my process, role fit, or me…';
+        }
+      });
+    })();
 
     inputs.forEach(input => {
       input.addEventListener('keydown', (e) => {
@@ -1544,8 +1569,6 @@ if (savedHist.length > 0) {
   $('#hdrClose')?.addEventListener('click', closePanel);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && panel.classList.contains('open')) {
-      const cmdkOpen = document.querySelector('.rs-cmd-overlay.is-open');
-      if (cmdkOpen) return;
       closePanel();
     }
   });
@@ -2639,8 +2662,8 @@ if (savedHist.length > 0) {
     open: openPanel,
     close: closePanel,
     send: (msg) => {
-      openPanel('cmdk_ai');
-      send(msg, 'cmdk_ai');
+      openPanel('programmatic');
+      send(msg, 'programmatic');
     }
   };
 

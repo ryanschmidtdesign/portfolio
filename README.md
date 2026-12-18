@@ -20,7 +20,6 @@ Senior Product Designer. Systems thinker. Builder.
 | `api/track.js` | Serverless function — privacy-safe portfolio interaction analytics stored in Vercel Blob |
 | `scripts/analytics.js` | Local CLI query tool for portfolio interaction analytics (`npm run analytics`) |
 | `scripts/rs-chat-widget.js` | Client-side chat widget |
-| `scripts/cli-mode.js` | Omnibar command palette (⌘K) and interactive identity controller |
 | `scripts/home-page.js` | Homepage interactions (illustration states, cat vignettes) |
 | `scripts/scripts.js` | Shared site utilities, comparison widgets, and navigation |
 | `assets/portfolio-kb.json` | Knowledge base (cases, capabilities, FAQ, policy, answer guidelines) |

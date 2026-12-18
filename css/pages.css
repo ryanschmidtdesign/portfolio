@@ -1065,7 +1065,7 @@ body.is-home {
   opacity: 0.44;
 }
 
-/* Ambient terracotta bezel acknowledgement when copying email or opening ⌘K */
+/* Ambient terracotta bezel acknowledgement when copying email */
 .desk-monitor-screen::after {
   content: "";
   position: absolute;
@@ -2998,62 +2998,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
   flex-shrink: 0;
 }
 
-.home-omnibar-cmdk {
-  position: relative;
-  min-width: 24px;
-  height: 30px;
-  padding: 0 2px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform var(--dur-press, 100ms) var(--ease-out-strong);
-}
-
-.home-omnibar-cmdk::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 40px;
-  min-height: 40px;
-}
-
-.home-omnibar-cmdk:active {
-  transform: scale(0.96);
-}
-
-/* NOTE: ⌘K is intentionally plain text with NO container, border, background, or box padding — do not add a container back */
-.home-omnibar-cmdk .ai-mini-cmdk__kbd {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary, #5C554E);
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  height: auto;
-  line-height: 1;
-  padding: 0 4px;
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  transition: color 160ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .home-omnibar-cmdk:hover .ai-mini-cmdk__kbd {
-    color: var(--text-primary, #171412);
-    background: transparent;
-    border: none;
-  }
-}
-
 .home-omnibar-send,
 .subpage-omnibar-send {
   position: relative;
@@ -3227,12 +3171,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
   letter-spacing: -0.015em;
   padding-right: 0.06em;
   padding-bottom: 0.06em;
-}
-
-/* Hide ⌘K hint on touch devices & mobile viewports */
-@media (hover: none), (pointer: coarse), (max-width: 768px) {
-  .ai-mini-cmdk,
-  .home-omnibar-cmdk { display: none !important; }
 }
 
 /* Clean bottom clearance above fixed dock on subpages */

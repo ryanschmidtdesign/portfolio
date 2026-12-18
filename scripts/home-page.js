@@ -137,7 +137,7 @@
     deskSceneEl.setAttribute('data-time-of-day', timeOfDay);
   }
 
-  // Ambient monitor shimmer when visitor copies email (skip on keyboard-triggered ⌘K to avoid forced reflow)
+  // Ambient monitor shimmer when visitor copies email
   function pulseMonitorAmbient() {
     if (!monitorScreenEl || prefersReducedMotion) return;
     monitorScreenEl.classList.remove('is-ambient-ack');
