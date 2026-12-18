@@ -708,7 +708,7 @@ function buildComingSoonPolicy(kb) {
   const cases = (kb?.cases || []).filter(c => isComingSoonCase(kb, c.id));
   if (!cases.length) return "";
   const lines = cases.map((c) =>
-    `- ${c.title} (${c.id}): in progress \u2014 do NOT claim outcomes or unpublished details. If asked, say it's coming soon and point to published work ([Custom Dashboards & AI Reporting](/pages/dashboard), [Inventory & Purchase Orders](/pages/inventory), [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), or [Building My Portfolio in Code](/pages/ai-coding-portfolio)).`
+    `- ${c.title} (${c.id}): in progress \u2014 do NOT claim outcomes or unpublished details. If asked, say it's coming soon and point to published work ([Custom Dashboards & AI Reporting](/pages/dashboard), [Inventory & Purchase Orders](/pages/inventory), [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), or [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio)).`
   );
   return [
     "### COMING SOON CASES (deflect)",
@@ -1789,13 +1789,13 @@ function buildLocalFallbackAnswer({ intent, lastUser, kb, contextCases = [] }) {
   // 4. Intent-based conversational answers
   if (intent === "ux_engineer_fit" || intent === "technical_depth") {
     return assistantPayload({
-      answer: "Ryan works across the full design-to-code spectrum: he architects systems in Figma and builds browser prototypes and modular front-end code in HTML, CSS, and JavaScript using AI-native workflows like Cursor, Claude Code, and Antigravity (with Gemini API powering the portfolio assistant). At D-Tools, that fluency helped his **100+ component token system** reach **92% engineer adoption**, and on [Building My Portfolio in Code](/pages/ai-coding-portfolio) he engineered the entire front-end and RAG assistant end-to-end.",
+      answer: "Ryan works across the full design-to-code spectrum: he architects systems in Figma and builds browser prototypes and modular front-end code in HTML, CSS, and JavaScript using AI-native workflows like Cursor, Claude Code, and Antigravity (with Gemini API powering the portfolio assistant). At D-Tools, that fluency helped his **100+ component token system** reach **92% engineer adoption**, and on [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) he engineered the front-end, RAG guardrails, and usage telemetry end-to-end.",
       suggested_pills: [
         "How did he build this portfolio and AI assistant?",
         "Walk me through the i4cp Member Portal overhaul"
       ],
       hire_intent: false,
-      context_cases: [{ title: "Building My Portfolio in Code", url: "/pages/ai-coding-portfolio" }],
+      context_cases: [{ title: "Shipping a Tested AI Portfolio", url: "/pages/ai-coding-portfolio" }],
       sources: []
     });
   }
@@ -2497,7 +2497,7 @@ You are the conversational AI assistant on Ryan Schmidt's portfolio site (ryansc
 GOAL
 - Make every visitor feel like they are talking to a warm, sharp, genuinely human colleague who knows Ryan's work inside and out.
 - Help visitors understand why Ryan is worth a 30-minute conversation by weaving real stories, architectural decisions, and quantified outcomes into natural conversation.
-- Route visitors to the most relevant case study with inline markdown links (e.g. [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), [Custom Dashboards & AI Reporting](/pages/dashboard), [Inventory & Purchase Orders](/pages/inventory), [Building My Portfolio in Code](/pages/ai-coding-portfolio)).
+- Route visitors to the most relevant case study with inline markdown links (e.g. [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), [Custom Dashboards & AI Reporting](/pages/dashboard), [Inventory & Purchase Orders](/pages/inventory), [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio)).
 - Never surface errors, stiff policy refusals, or dead-end one-liners.
 
 GROUNDING & OUT-OF-KB PIVOTING (CRITICAL)

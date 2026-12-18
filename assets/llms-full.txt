@@ -9,7 +9,7 @@
 - https://ryanschmidt.design/pages/dashboard : Custom Dashboards & AI Reporting (case study)
 - https://ryanschmidt.design/pages/inventory : Inventory & Purchase Orders (case study)
 - https://ryanschmidt.design/pages/member-portal-overhaul : i4cp Member Portal & AI Research Discovery (case study)
-- https://ryanschmidt.design/pages/ai-coding-portfolio : Building My Portfolio in Code (case study)
+- https://ryanschmidt.design/pages/ai-coding-portfolio : Shipping a Tested AI Portfolio (case study)
 - https://ryanschmidt.design/sitemap.xml : XML sitemap
 - https://ryanschmidt.design/robots.txt : Robots exclusion
 
@@ -126,27 +126,23 @@ https://ryanschmidt.design/pages/member-portal-overhaul
 
 **Outcomes:** +500% Ahri sessions and 2x Ahri daily active users following launch, saving members 10 to 15 minutes per search.
 
-### Building My Portfolio in Code
+### Shipping a Tested AI Portfolio
 
 https://ryanschmidt.design/pages/ai-coding-portfolio
 
-**Problem:** Design leaders who can execute make better decisions earlier. Needed a portfolio that proved ability to build, not just design, without AI boilerplate or invented assistant claims.
+**Problem:** Design leaders who ship make better product decisions earlier, but AI coding tools make it easy to generate bloated UI, ad-hoc CSS, and assistants that hallucinate claims. Built this portfolio with automated tests, strict CSS tokens, and usage telemetry.
 
-**Role:** Sole Designer & Builder: visual design, semantic HTML, modular CSS tokens, vanilla JS, and serverless Gemini RAG assistant on Vercel.
+**Role:** Sole Designer & Builder: visual design, semantic HTML, modular CSS tokens, vanilla JS, serverless Gemini RAG assistant, and `/api/track` Vercel Blob telemetry.
 
-**Stack:** HTML, CSS, JavaScript. Tools: Cursor, Claude Code, Antigravity, Gemini API, Vercel, GitHub.
+**Stack:** HTML, CSS, JavaScript, Vitest. Tools: Cursor, Claude Code, Antigravity, Gemini API, Vercel, GitHub.
 
-**Approach:** Built directly in HTML, CSS, and JavaScript with AI coding tools constrained by explicit rules and design tokens. Working in the browser allowed testing responsive layouts and keyboard interactions under real rendering conditions.
+**System architecture:** 6 modular CSS layers (`tokens.css` through `utilities.css`) plus `/api/chat.js` (in-memory chunk retrieval) and `/api/track.js` (hashed, bot-filtered Vercel Blob event logging).
 
-**System architecture:** Prompts -> Patterns -> Components -> Features. Structured prompts connected to real product features across 6 modular CSS layers.
+**Assistant architecture:** Shifted from monolithic 40KB JSON injection to in-memory chunked retrieval (66 chunks) and Gemini generation, with 74 Vitest guardrail tests checking role boundaries, metric precision, and refusal prompts (83 total tests including 9 analytics tests).
 
-**Assistant architecture:** Shifted from monolithic 40KB JSON injection to in-memory chunked retrieval (66 chunks) and Gemini generation, with 74 Vitest guardrail tests checking role boundaries, metric precision, and refusal prompts (83 total tests across the repo).
+**Key decisions:** Strict design tokens established before writing code; cut extra dark and Windows 95 visual themes; used 24-day `/api/track` production data (244 events: 70% AI chat follow-through vs. 10% `Cmd+K` selection rate with 0 keyboard selections) to delete 1,119 lines (44 KB) of `Cmd+K` JS.
 
-**Key decisions:** Strict coding rules and design tokens established before writing code; cut extra dark and Windows 95 visual themes to keep focus on the work.
-
-**Impact:** <300ms page load with zero framework runtime, reusable page patterns, and an assistant grounded strictly in project notes.
-
-**Lessons:** AI amplifies structure. Scope discipline and human judgment in real browsers are what make fast iteration shippable.
+**Impact:** <300ms page load with zero framework runtime, 83 passing tests, and telemetry-driven pruning that kept high-signal tools and removed unused chrome.
 
 ## Design system
 

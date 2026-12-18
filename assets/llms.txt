@@ -45,9 +45,9 @@ An AI chat widget powered by Gemini is available on every page. It can answer qu
   Research-led navigation overhaul and unified Ahri AI + keyword search for an enterprise HR research portal.
   Outcomes: Shipped September 1, 2026; +500% Ahri sessions and 2x Ahri daily active users.
 
-- [Building My Portfolio in Code](https://ryanschmidt.design/pages/ai-coding-portfolio)
-  Portfolio rebuilt from scratch in semantic HTML, modular CSS, and vanilla JavaScript with AI coding tools (Cursor, Claude Code, Antigravity), Gemini API chat, and 74 assistant guardrail tests.
-  Outcomes: <300ms page load, 6-layer CSS token system, 74 automated guardrail tests (83 total tests).
+- [Shipping a Tested AI Portfolio](https://ryanschmidt.design/pages/ai-coding-portfolio)
+  Portfolio built and instrumented in semantic HTML, modular CSS, and vanilla JavaScript with Gemini RAG chat, 74 assistant guardrail tests, and `/api/track` telemetry used to cut unused features like `Cmd+K`.
+  Outcomes: <300ms page load, 83 total automated tests (74 guardrail + 9 analytics), 70% AI chat follow-through vs. 10% `Cmd+K` selection rate leading to deleting 1,119 lines (44 KB) of `Cmd+K` JS.
 
 ## Optional
 

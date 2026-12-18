@@ -693,8 +693,8 @@
       "id": "ai-coding-portfolio",
       "company": "Independent",
       "slug": "case-ai-coding-portfolio",
-      "title": "Building My Portfolio in Code",
-      "short_title": "Building My Portfolio in Code",
+      "title": "Shipping a Tested AI Portfolio",
+      "short_title": "Shipping a Tested AI Portfolio",
       "url": "https://ryanschmidt.design/pages/ai-coding-portfolio",
       "tags": [
         "AI Coding",
@@ -767,13 +767,13 @@
         },
         {
           "id": "system-architecture",
-          "heading": "System Architecture",
-          "summary": "Structured funnel from prompts to patterns, components, and full features: connecting clear instructions to real product output."
+          "heading": "Constraining AI With Design Tokens",
+          "summary": "Split styles into 6 modular CSS layers governed by css/tokens.css so every page loads in under 300ms with zero framework runtime."
         },
         {
-          "id": "key-decisions",
-          "heading": "Key Decisions & Tradeoffs",
-          "summary": "Started in code instead of Figma, split CSS into 6 explicit layers (tokens, base, layout, components, pages, utilities), and cut dark mode and a retro Windows 95 theme because maintaining 3 palettes tripled token upkeep."
+          "id": "scope-discipline",
+          "heading": "Measuring Usage & Cutting Sunk-Cost Features",
+          "summary": "Instrumented /api/track (9 Vitest tests, 244 events over 24 days). AI chat had 70% follow-through (21 prompts across 30 opens) while Cmd+K had 10% (1 selection in 10 opens, 0 keyboard). Cut dark mode, Windows 95 theme, and deleted 1,119 lines (44 KB) of Cmd+K code."
         },
         {
           "id": "implementation-highlights",
@@ -1053,7 +1053,7 @@
     "looking_for": "Ryan is open to the right opportunity, specifically roles where designers build their designs in code as well as Figma: the new standard for modern product design. His strongest targets are Senior, Lead, or Staff Product Designer and UX Engineer roles, and he is also open to Associate or Mid-level Product Management roles grounded in his PRD/prompt-spec authoring, roadmap prioritization at i4cp, and PM discovery partnership at D-Tools.",
     "role_fit": "Ryan is well suited for Senior, Lead, or Staff Product Designer and UX Engineer roles. He pairs deep systems thinking and workflow research with production-grade front-end code (HTML, CSS, modern JavaScript, and AI tool integration).",
     "proof_points": "Ryan's strongest proof points are +500% Ahri sessions and 2× Ahri daily active users after the i4cp Member Portal & AI Research Discovery overhaul, 100+ components with 92% engineer adoption across five Cloud modules, +64% sustained dashboard views (71% multi-dashboard adoption), and +8% platform ARR after the inventory MVP.",
-    "ux_engineer_fit": "Yes. Ryan codes, prototypes in the browser, uses AI tooling daily, and works closely with engineers. The strongest evidence is his Building My Portfolio in Code case, coded prototyping habits, and AI dashboard/product workflow thinking."
+    "ux_engineer_fit": "Yes. Ryan codes, prototypes in the browser, uses AI tooling daily, and works closely with engineers. The strongest evidence is his Shipping a Tested AI Portfolio case, coded prototyping habits, and AI dashboard/product workflow thinking."
   },
   "evidence_by_role": {
     "ux_engineer": {
@@ -1678,7 +1678,7 @@
     {
       "intent": "ux_engineer_proof",
       "prompt": "What proof is there that Ryan can work as a UX Engineer?",
-      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Cursor and Claude Code daily to validate interactions in real browsers. The [Building My Portfolio in Code](/pages/ai-coding-portfolio) case study walks through his 6-layer CSS architecture and 74 automated Vitest tests for the Gemini assistant."
+      "answer": "Ryan works right at the design-engineering seam: he writes semantic HTML, modular CSS tokens, and vanilla JavaScript, and uses Cursor and Claude Code daily to validate interactions in real browsers. The [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) case study walks through his 6-layer CSS architecture, 74 automated Vitest guardrail tests for the Gemini assistant, and `/api/track` telemetry used to delete unused UI."
     },
     {
       "intent": "risk_or_gap",
@@ -1698,7 +1698,7 @@
     {
       "intent": "company_fit",
       "prompt": "Why would Ryan be a good fit at Acme Analytics?",
-      "answer": "Ryan's strongest fit at an analytics product is turning dense operational data into calm, scannable daily workflows.\n- **AI on verifiable data:** On [Custom Dashboards & AI Reporting](/pages/dashboard), he scoped LLM briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**.\n- **Research-led IA:** On [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), he replaced org-chart navigation with a 4-tier progressive disclosure system that lifted Ahri sessions **+500%**.\n- **Design-to-code execution:** [Building My Portfolio in Code](/pages/ai-coding-portfolio) shows he ships tokenized front-end systems and tested AI tooling directly in the browser."
+      "answer": "Ryan's strongest fit at an analytics product is turning dense operational data into calm, scannable daily workflows.\n- **AI on verifiable data:** On [Custom Dashboards & AI Reporting](/pages/dashboard), he scoped LLM briefs strictly to active widget JSON, driving **71% multi-dashboard adoption** and **+64% sustained views**.\n- **Research-led IA:** On [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), he replaced org-chart navigation with a 4-tier progressive disclosure system that lifted Ahri sessions **+500%**.\n- **Design-to-code execution:** [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio) shows he ships tokenized front-end systems, tested AI tooling, and telemetry-driven pruning directly in the browser."
     },
     {
       "intent": "company_fit_expanded",
@@ -1803,7 +1803,7 @@
     {
       "intent": "differentiator",
       "prompt": "What sets Ryan apart from other product designers?",
-      "answer": "Two things: speed and curiosity. Ryan works remarkably efficiently and leans hard into design's shift toward actually building things—prototyping in HTML, CSS, and JavaScript with engineers instead of tossing static specs over a fence. You can see that mindset up close in [Building My Portfolio in Code](/pages/ai-coding-portfolio)."
+      "answer": "Two things: speed and curiosity. Ryan works remarkably efficiently and leans hard into design's shift toward actually building things—prototyping in HTML, CSS, and JavaScript with engineers instead of tossing static specs over a fence. You can see that mindset up close in [Shipping a Tested AI Portfolio](/pages/ai-coding-portfolio)."
     },
     {
       "intent": "compensation",

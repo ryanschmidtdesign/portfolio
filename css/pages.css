@@ -324,142 +324,11 @@
   max-width: min(900px, calc(100vw - (var(--page-gutter) * 2)));
 }
 
-/* Keep heading and caption aligned to the normal case-study reading column */
+/* Keep heading aligned to the normal case-study reading column */
 .case-study--ai-coding-portfolio #system-architecture > .section-divider,
-.case-study--ai-coding-portfolio #system-architecture > p,
-.case-study--ai-coding-portfolio #system-architecture > .caption {
+.case-study--ai-coding-portfolio #system-architecture > p {
   max-width: var(--prose);
   margin-inline: auto;
-}
-
-.case-study--ai-coding-portfolio .sa-funnel {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(150px, 1fr));
-  gap: var(--space-4);
-  margin-block: var(--space-5);
-}
-
-.case-study--ai-coding-portfolio .sa-step {
-  position: relative;
-  min-height: 192px;
-  overflow: hidden;
-  padding: var(--space-3);
-  background:
-    radial-gradient(320px circle at 50% 0%, rgba(200, 90, 50, 0.045), transparent 70%),
-    var(--surface-elevated, #FAF7F2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.case-study--ai-coding-portfolio .sa-step-title {
-  color: var(--text);
-  font-size: var(--fs-md);
-  line-height: 1.2;
-  letter-spacing: var(--tracking-tighter);
-  margin: 0;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: none;
-}
-
-.case-study--ai-coding-portfolio .sa-step-body {
-  margin: 0;
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--text);
-  max-width: 24ch;
-}
-
-.case-study--ai-coding-portfolio .sa-chip {
-  align-self: flex-start;
-  width: fit-content;
-  margin-top: auto;
-  padding: 0.35rem 0.6rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent-text, #8C3B1E);
-  font-size: var(--fs-xs);
-  font-weight: var(--weight-semibold);
-  line-height: 1.2;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-}
-
-.case-study--ai-coding-portfolio .sa-chip--start {
-  background: rgb(var(--rgb-cool) / 0.12);
-  color: var(--accent-text, #8C3B1E);
-}
-
-.case-study--ai-coding-portfolio .sa-chip--end {
-  background: rgb(5 150 105 / 0.12);
-  color: var(--green);
-}
-
-/* Progression accent - subtle top bar on each card */
-.case-study--ai-coding-portfolio .sa-step::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: rgb(var(--rgb-cool) / 0.32);
-  transition: height 220ms var(--ease-out), background-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
-}
-
-.case-study--ai-coding-portfolio .sa-step:nth-child(2)::before {
-  background: rgb(var(--rgb-cool) / 0.42);
-}
-
-.case-study--ai-coding-portfolio .sa-step:nth-child(3)::before {
-  background: rgb(var(--rgb-cool) / 0.52);
-}
-
-.case-study--ai-coding-portfolio .sa-step:nth-child(4)::before {
-  background: rgb(5 150 105 / 0.48);
-}
-
-/* System progression cards (static; subtle border emphasis only, no neon glow) */
-.case-study--ai-coding-portfolio .sa-step {
-  transition:
-    border-color 200ms var(--ease-out-strong),
-    background-color 200ms var(--ease-out-strong);
-  cursor: default;
-}
-
-.case-study--ai-coding-portfolio .sa-funnel .sa-step:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-elevated-strong);
-}
-
-.case-study--ai-coding-portfolio .sa-funnel .sa-step:hover::before {
-  height: 3px;
-  background: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .case-study--ai-coding-portfolio .sa-step,
-  .case-study--ai-coding-portfolio .sa-step::before {
-    transition: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .case-study--ai-coding-portfolio .sa-funnel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .case-study--ai-coding-portfolio .sa-funnel {
-    grid-template-columns: 1fr;
-  }
-
-  .case-study--ai-coding-portfolio .sa-step {
-    min-height: auto;
-  }
 }
 
 /* AI Coding Portfolio: live HTML/CSS architecture & token diagrams */
@@ -634,29 +503,88 @@
   padding: 2px 7px;
 }
 
-.case-study--ai-coding-portfolio .case-study-media--live-quote {
-  margin-block: var(--space-7);
+.case-study--ai-coding-portfolio .telemetry-decision-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: left;
+  padding: var(--space-5);
+  background: var(--surface-elevated, #FAF7F2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
-.case-study--ai-coding-portfolio .case-study-media--live-quote .pull-quote {
-  margin-block: 0 var(--space-3);
+.case-study--ai-coding-portfolio .telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.case-study--ai-coding-portfolio .live-quote-caption {
-  max-width: min(820px, 100%);
-  margin: 0 auto;
-  text-align: center;
-  font-size: var(--type-caption);
-  line-height: var(--lh-xs);
+.case-study--ai-coding-portfolio .telemetry-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-elevated-strong, #FCFBF9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.case-study--ai-coding-portfolio .telemetry-badge {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.case-study--ai-coding-portfolio .telemetry-badge--kept {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.case-study--ai-coding-portfolio .telemetry-badge--cut {
+  background: rgb(153 27 27 / 0.1);
+  color: var(--red);
+}
+
+.case-study--ai-coding-portfolio .telemetry-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.case-study--ai-coding-portfolio .telemetry-num {
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--text);
+}
+
+.case-study--ai-coding-portfolio .telemetry-stat span,
+.case-study--ai-coding-portfolio .telemetry-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
   color: var(--text-secondary);
-  text-wrap: pretty;
 }
 
 @media (max-width: 768px) {
   .case-study--ai-coding-portfolio .code-arch-diagram,
-  .case-study--ai-coding-portfolio .tokens-live-diagram {
-    grid-template-columns: 1fr;
+  .case-study--ai-coding-portfolio .tokens-live-diagram,
+  .case-study--ai-coding-portfolio .telemetry-decision-card {
     padding: var(--space-4);
+  }
+
+  .case-study--ai-coding-portfolio .code-arch-diagram,
+  .case-study--ai-coding-portfolio .tokens-live-diagram,
+  .case-study--ai-coding-portfolio .telemetry-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1867,7 +1795,7 @@ body.is-home {
 .dcp-po-pill--sage { background: rgba(106, 156, 126, 0.46); }
 .dcp-po-pill--amber { background: rgba(201, 135, 78, 0.48); }
 
-/* Case 3: Building My Portfolio in Code */
+/* Case 3: Shipping a Tested AI Portfolio */
 .dcp-port-hero {
   padding: 4px 5px;
   display: flex;
