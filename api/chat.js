@@ -2694,7 +2694,7 @@ export default async function handler(req, res) {
     }
 
     if (intent === "greeting") {
-      const greetingAnswer = getDeterministicAnswer("greeting", kb) || "Hey there! Happy to walk you through Ryan's case studies, his work bridging Figma and front-end code, or how his experience maps to an open role on your team. What would you like to explore?";
+      const greetingAnswer = getDeterministicAnswer("greeting", kb) || "Ask about any case study, how Ryan works with engineering, or paste a job description to check role fit.";
       const greetingPills = defaultSuggestedPills("greeting");
       return sendChatResponse(res, wantsStream, {
         answer: greetingAnswer,

@@ -222,12 +222,6 @@
         align-items: center;
         gap: 8px;
       }
-      .hdr-status-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent, #C85A32);
-      }
       .hdr-title {
         margin: 0;
         font-weight: 600;
@@ -1022,7 +1016,6 @@
           <div class="hdr">
             <div class="hdr-title-group">
               <div class="hdr-title-row">
-                <span class="hdr-status-dot" aria-hidden="true"></span>
                 <h2 id="rs-chat-title" class="hdr-title">Ryan Schmidt · Portfolio Assistant</h2>
               </div>
               <p class="hdr-sub">Ask questions about case studies, design process, or role fit</p>
@@ -1140,7 +1133,7 @@
 
 // 1) Put your message here
 const SEED_TEXT =
-'Ask me anything about Ryan’s work, past projects, or role fit. You can even paste a job description or link to see relevant case studies.';
+'Ask about Ryan’s case studies, how he works with engineering, or paste a job description to check role fit.';
 
 // 2) Storage flag and reload detection
 const SEED_KEY = 'ai.hasAsked';
@@ -2376,7 +2369,7 @@ if (savedHist.length > 0) {
         const raw = String(queryText || '').trim();
         const qLower = raw.toLowerCase();
         if (/^(hi|hello|hey|howdy|greetings|good\s+(morning|afternoon|evening))\b/i.test(raw) && raw.split(/\s+/).length <= 6) {
-          return "Hey there! Happy to walk you through Ryan's case studies, his work bridging Figma and front-end code, or how his experience maps to an open role on your team. What would you like to explore?";
+          return "Ask about any case study, how Ryan works with engineering, or paste a job description to check role fit.";
         }
         if (qLower.includes('500%') || qLower.includes('i4cp') || qLower.includes('member portal') || qLower.includes('ahri')) {
           return "In [i4cp Member Portal & AI Research Discovery](/pages/member-portal-overhaul), Ryan untangled legacy org-chart navigation by introducing a 4-tier progressive disclosure taxonomy and elevating the **Ahri conversational AI assistant** into the primary search flow. Following launch, **Ahri AI sessions increased by +500%** and **Ahri daily active users doubled (2×)**.";

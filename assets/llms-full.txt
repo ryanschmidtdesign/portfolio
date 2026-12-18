@@ -148,7 +148,7 @@ https://ryanschmidt.design/pages/ai-coding-portfolio
 
 Custom CSS custom properties in `css/tokens.css` defining:
 - **Spacing:** 4px (`--space-1`) and 8px (`--space-2`) micro steps with 1.5x geometric macro scale (`var(--space-1)` through `var(--space-8)`, up to 81px)
-- **Typography:** IBM Plex Sans (system UI/display), Newsreader (italic editorial serif accent), IBM Plex Mono (telemetry & data) with 1.250 Major Third type scale (17px base)
+- **Typography:** IBM Plex Sans (system UI/display) and IBM Plex Mono (telemetry & data) with 1.250 Major Third type scale (17px base)
 - **Line heights:** 1.05 (display) and 1.15 (tight) through 1.75 (loose prose)
 - **Radii:** 2px (`--radius-xs`), 3px (`--radius-sm`), 4px (`--radius-md`/`--radius-lg`), 999px (`--radius-pill`)
 - **Motion:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`), `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out-strong`), `cubic-bezier(0.32, 0.72, 0, 1)` (`--ease-drawer`), `linear()` subtle spring; durations `100ms`, `150ms`, `200ms`, `280ms`, `420ms`, `560ms`

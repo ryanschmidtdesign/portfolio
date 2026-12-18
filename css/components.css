@@ -2571,20 +2571,6 @@ button.ia-card,
   overflow: hidden;
 }
 
-.case-study-next::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    640px circle at var(--mouse-x, 85%) var(--mouse-y, 85%),
-    rgba(200, 90, 50, 0.11),
-    transparent 60%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 220ms var(--ease-out-strong);
-}
-
 .case-study-next::before {
   content: "";
   position: absolute;
@@ -2621,9 +2607,6 @@ button.ia-card,
       border-color 220ms var(--ease-out),
       box-shadow 260ms var(--ease-out);
   }
-  .case-study-next:hover::after {
-    opacity: 1;
-  }
   .case-study-next:hover::before {
     opacity: 1;
     transform: scaleX(1);
@@ -2646,10 +2629,6 @@ button.ia-card,
   .case-study-next:hover .case-study-next__desc {
     color: var(--text-primary);
   }
-}
-
-.case-study-next:focus-visible::after {
-  opacity: 1;
 }
 
 .case-study-next:focus-visible::before {
@@ -2760,7 +2739,6 @@ button.ia-card,
 @media (prefers-reduced-motion: reduce) {
   .case-study-next,
   .case-study-next::before,
-  .case-study-next::after,
   .case-study-next__arrow,
   .case-study-next__eyebrow span::before {
     transition: none !important;

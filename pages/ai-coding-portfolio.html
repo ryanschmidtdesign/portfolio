@@ -21,12 +21,12 @@
     <meta name="theme-color" content="#F2EBE3">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/fonts.css?v=180">
-    <link rel="stylesheet" href="/css/tokens.css?v=186">
+    <link rel="stylesheet" href="/css/fonts.css?v=197">
+    <link rel="stylesheet" href="/css/tokens.css?v=198">
     <link rel="stylesheet" href="/css/base.css?v=195">
     <link rel="stylesheet" href="/css/layout.css?v=188">
-    <link rel="stylesheet" href="/css/components.css?v=192">
-    <link rel="stylesheet" href="/css/pages.css?v=196">
+    <link rel="stylesheet" href="/css/components.css?v=198">
+    <link rel="stylesheet" href="/css/pages.css?v=198">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -281,13 +281,11 @@
   </header>
 
   <main id="main" class="site-main" tabindex="-1">
-    <div class="subpage-ambient-glow" aria-hidden="true"></div>
-
     <article class="case-study case-study--ai-coding-portfolio" aria-labelledby="title">
       <!-- TL;DR -->
       <header class="tldr">
         <p class="tldr-eyebrow">This site · HTML, CSS &amp; Vanilla JS · Live</p>
-        <h1 id="title">Shipping a Tested <em class="serif-accent u-nowrap">AI Portfolio</em></h1>
+        <h1 id="title">Shipping a Tested AI Portfolio</h1>
 
           <p class="lead">
             Hiring managers spend under a minute scanning a portfolio, and an AI assistant that invents a single metric destroys trust. I treated this site like a shipped product: grounded Gemini retrieval with 74 guardrail tests, strict CSS token rules, and custom event tracking used to delete features visitors ignored.
@@ -354,12 +352,12 @@
               <div class="arch-panel__foot">83 Vitest tests · &lt;800ms stream</div>
             </div>
           </div>
-          <figcaption>Architecture: modular CSS tokens, an in-memory grounded RAG pipeline, and privacy-safe interaction telemetry.</figcaption>
+          <figcaption>Six-layer CSS tokens on the front end, backed by an in-memory grounded RAG endpoint and cookie-free telemetry.</figcaption>
         </figure>
 
         <section id="problem" aria-label="Problem & stakes">
           <div class="section-divider">
-            <h2>The Problem: Speed Makes Shipping Bloat Too Easy</h2>
+            <h2>Speed makes shipping bloat too easy</h2>
           </div>
 
           <p>
@@ -372,7 +370,7 @@
 
         <section id="assistant-architecture" aria-label="Decision 1: Grounded RAG and 74 guardrail tests" class="section--alt">
           <div class="section-divider">
-            <h2>Decision 1: Grounded RAG &amp; 74 Guardrail Tests</h2>
+            <h2>Grounded RAG with 74 guardrail tests</h2>
           </div>
           <p>
             The first version of my portfolio assistant passed an entire 40KB JSON file on every API call. It was quick to build, but it blew past token limits whenever someone asked a detailed question about past project metrics.
@@ -391,14 +389,14 @@
                 <div class="mobile-frame">
                   <img src="../assets/case-studies/ai-coding-portfolio/chat-grounded-qa.webp" alt="Portfolio AI assistant answering a work history question with verified outcomes and citations" width="601" height="1024" loading="lazy" decoding="async">
                 </div>
-                <figcaption>Grounded answer: in-memory retrieval summarizes career metrics with cited case study links and follow-up chips.</figcaption>
+                <figcaption>In-memory retrieval answers career questions using verified metrics, cited case study links, and follow-up chips.</figcaption>
               </div>
 
               <div class="mobile-duo-col">
                 <div class="mobile-frame">
                   <img src="../assets/case-studies/ai-coding-portfolio/chat-refusal-pivot.webp" alt="Portfolio AI assistant gracefully handling an out-of-domain question about jackfruit" width="602" height="1024" loading="lazy" decoding="async">
                 </div>
-                <figcaption>Conversation guardrails: refusing an out-of-domain query and pivoting back to verified work.</figcaption>
+                <figcaption>When asked an out-of-domain question, the endpoint refuses cleanly and points back to verified portfolio work.</figcaption>
               </div>
             </div>
           </figure>
@@ -406,7 +404,7 @@
 
         <section id="system-architecture" aria-label="Decision 2: Constraining AI with design tokens">
           <div class="section-divider">
-            <h2>Decision 2: Constraining AI With Design Tokens</h2>
+            <h2>Constraining AI output with design tokens</h2>
           </div>
 
           <p>
@@ -443,13 +441,13 @@
                 </div>
               </div>
             </div>
-            <figcaption>Design rules in code (left) directly driving live UI (right): explicit spacing, type scales, and fluid clamps keep AI code aligned with design intent.</figcaption>
+            <figcaption>Explicit spacing tokens, type scales, and fluid clamps on the left drive the live layout on the right so generated code stays on system.</figcaption>
           </figure>
         </section>
 
         <section id="scope-discipline" aria-label="Decision 3: Measuring usage and cutting sunk-cost features" class="section--alt">
           <div class="section-divider">
-            <h2>Decision 3: Measuring Usage &amp; Cutting Sunk-Cost Features</h2>
+            <h2>Measuring usage and cutting sunk-cost features</h2>
           </div>
           <p>
             To see which features visitors actually used, I built a privacy-safe event endpoint (<code>/api/track.js</code>) writing hashed, bot-filtered events to Vercel Blob, backed by 9 Vitest tests and a local CLI.
@@ -490,13 +488,13 @@
               </div>
               <div class="arch-panel__foot">Source: /api/track → Vercel Blob · Nov 24 – Dec 17, 2026 · 244 events (108 case study clicks · 37 resume clicks)</div>
             </div>
-            <figcaption>24-day production event data from /api/track (244 total events): keeping high-follow-through AI chat and deleting Cmd+K.</figcaption>
+            <figcaption>Twenty-four days of production event data from /api/track (244 total events) showed high follow-through on AI chat and near-zero use of Cmd+K.</figcaption>
           </figure>
         </section>
 
         <section id="impact" aria-label="Impact">
           <div class="section-divider">
-            <h2>Impact: Product Habits That Transfer to B2B Work</h2>
+            <h2>What carries over to B2B product work</h2>
           </div>
 
           <p>
@@ -546,7 +544,7 @@
               </button>
             </div>
           <button type="button" class="omnibar-mobile-launcher" aria-label="Ask Ryan's portfolio AI">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#AC4925" aria-hidden="true"><path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6Z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>Ask AI</span>
           </button>
         </form>
@@ -555,7 +553,6 @@
 
     <!-- Consolidated JavaScript -->
     <script src="/scripts/scripts.js?v=191" defer></script>
-    <script src="/scripts/magnetic.js?v=92" defer></script>
-    <script src="/scripts/rs-chat-widget.js?v=193" defer></script>
+    <script src="/scripts/rs-chat-widget.js?v=199" defer></script>
   </body>
 </html>

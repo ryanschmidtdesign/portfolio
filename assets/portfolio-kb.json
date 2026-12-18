@@ -553,7 +553,7 @@
         },
         {
           "id": "defining-decision",
-          "heading": "Defining Decision: Dashboards Before AI",
+          "heading": "Why dashboards came before AI",
           "summary": "Pushed back on leadership's AI-chatbot-first pitch using usability tests showing operators need deterministic visual scanning at 7:00 AM, positioning AI as an on-demand executive report writer for month-end reviews."
         },
         {
@@ -1048,7 +1048,7 @@
     }
   ],
   "deterministic_answers": {
-    "greeting": "Hi! Would you like to discuss Ryan's case studies, his background in UX design and front-end code, or how his experience might fit an open role on your team?",
+    "greeting": "Ask about any case study, how Ryan works with engineering, or paste a job description to check role fit.",
     "contact": "LinkedIn is the best path for an intro: https://www.linkedin.com/in/ryan-f-schmidt/. Want a short note you can paste into a message?",
     "looking_for": "Ryan is open to the right opportunity, specifically roles where designers build their designs in code as well as Figma: the new standard for modern product design. His strongest targets are Senior, Lead, or Staff Product Designer and UX Engineer roles, and he is also open to Associate or Mid-level Product Management roles grounded in his PRD/prompt-spec authoring, roadmap prioritization at i4cp, and PM discovery partnership at D-Tools.",
     "role_fit": "Ryan is well suited for Senior, Lead, or Staff Product Designer and UX Engineer roles. He pairs deep systems thinking and workflow research with production-grade front-end code (HTML, CSS, modern JavaScript, and AI tool integration).",
@@ -1793,7 +1793,7 @@
     {
       "intent": "clarification",
       "prompt": "Why fit at [Company]?",
-      "answer": "Happy to make the case, but I'll need a company name or a job description to map Ryan's work to. Drop either one in and I'll get specific."
+      "answer": "Share a company name or paste a job description and I'll map Ryan's relevant work to it."
     },
     {
       "intent": "leadership",

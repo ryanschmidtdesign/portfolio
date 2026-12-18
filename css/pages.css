@@ -2823,7 +2823,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
   display: inline-block;
   width: 15px;
   height: 15px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23AC4925'%3E%3Cpath d='M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C554E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
   flex-shrink: 0;
@@ -2835,7 +2835,7 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-omnibar-shell:focus-within .home-omnibar-top::before,
 .subpage-omnibar-shell:focus-within .subpage-omnibar-top::before {
   opacity: 1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C85A32'%3E%3Cpath d='M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23AC4925' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
 }
 
 .home-omnibar-input,
@@ -2900,10 +2900,8 @@ body.is-omnibar-focused .desk-monitor__thinking {
 .home-omnibar-send,
 .subpage-omnibar-send {
   position: relative;
-  --mag-x: 0px;
-  --mag-y: 0px;
   --btn-scale: 1;
-  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(var(--btn-scale, 1));
+  transform: scale(var(--btn-scale, 1));
   background: var(--accent-btn-fill, #AC4925);
   color: #FAF7F2;
   border: 1px solid transparent;
@@ -2916,8 +2914,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
   cursor: pointer;
   box-shadow: none;
   transition:
-    --mag-x 280ms var(--ease-out),
-    --mag-y 280ms var(--ease-out),
     background-color 160ms var(--ease-out-strong),
     border-color 160ms var(--ease-out-strong),
     color 160ms var(--ease-out-strong),
@@ -2934,18 +2930,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
   transform: translate(-50%, -50%);
   min-width: 40px;
   min-height: 40px;
-}
-
-.home-omnibar-send.is-magnetic-active,
-.subpage-omnibar-send.is-magnetic-active {
-  transition:
-    --mag-x 55ms linear,
-    --mag-y 55ms linear,
-    background-color 160ms var(--ease-out-strong),
-    border-color 160ms var(--ease-out-strong),
-    color 160ms var(--ease-out-strong),
-    box-shadow 160ms var(--ease-out-strong),
-    transform 100ms var(--ease-out-strong);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3056,22 +3040,6 @@ body.is-omnibar-focused .desk-monitor__thinking {
 }
 
 /* Subpages use clean flat background with zero glow, gradient, floor, or shadows */
-.subpage-ambient-glow {
-  display: none !important;
-}
-
-.serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--accent-text);
-  letter-spacing: -0.015em;
-  padding-right: 0.06em;
-  padding-bottom: 0.06em;
-}
-
 /* Clean bottom clearance above fixed dock on subpages */
 @media (min-width: 1024px) {
   body.is-home main {

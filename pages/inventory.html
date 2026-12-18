@@ -24,12 +24,12 @@
     <link rel="preload" as="image" href="/assets/case-studies/inventory/inventory-assets-poster.webp" type="image/webp" fetchpriority="high">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/fonts.css?v=180">
-    <link rel="stylesheet" href="/css/tokens.css?v=186">
+    <link rel="stylesheet" href="/css/fonts.css?v=197">
+    <link rel="stylesheet" href="/css/tokens.css?v=198">
     <link rel="stylesheet" href="/css/base.css?v=195">
     <link rel="stylesheet" href="/css/layout.css?v=188">
-    <link rel="stylesheet" href="/css/components.css?v=192">
-    <link rel="stylesheet" href="/css/pages.css?v=196">
+    <link rel="stylesheet" href="/css/components.css?v=198">
+    <link rel="stylesheet" href="/css/pages.css?v=198">
     <link rel="stylesheet" href="/css/utilities.css?v=160">
 
     <!-- Icons & manifest -->
@@ -284,12 +284,10 @@
     </header>
 
     <main id="main" class="site-main" tabindex="-1">
-      <div class="subpage-ambient-glow" aria-hidden="true"></div>
-
       <article class="case-study case-study--inventory" aria-labelledby="title">
         <header class="tldr">
           <p class="tldr-eyebrow">D&#8209;Tools Cloud · B2B SaaS · Shipped</p>
-          <h1 id="title">Inventory &amp; <em class="serif-accent">Purchase Orders</em></h1>
+          <h1 id="title">Inventory &amp; Purchase Orders</h1>
           <p class="lead">
             Five enterprise deals stalled because D-Tools Cloud lost track of hardware after a purchase order. I tied inventory directly to POs and schedules, pairing 28-second bulk check-ins with optional commercial serial audits.
           </p>
@@ -331,7 +329,7 @@
 
         <section id="problem" aria-label="Problem & goals">
           <div class="section-divider">
-            <h2>The Problem: The Post-PO Blind Spot</h2>
+            <h2>The post-PO blind spot</h2>
           </div>
           <p>
             In AV integration, an entire job site halts if a single $8,000 piece of equipment is missing on installation morning. Because D-Tools Cloud couldn’t show whether delivered hardware was sitting on a warehouse shelf, staged for a job, or loaded on a service van, teams relied on Excel or third-party tools like Jetbuilt.
@@ -354,12 +352,12 @@
             I interviewed 6 operations leads and mapped how they tracked gear outside our product. One power user maintained a 14-tab master spreadsheet with separate sheets per project, reconciliation logs, and low-stock rows highlighted by hand in yellow. It took her two hours every day to update, and counts were still out of date by noon.
           </p>
           <ul>
-            <li><strong>Time sink:</strong> 2–3 hours daily reconciling stock, with 15–20% user-reported count errors</li>
-            <li><strong>Workflow split:</strong> Small residential shops needed fast bulk check-ins, while commercial integrators needed serial numbers tied to warranties</li>
-            <li><strong>Sales blocker:</strong> Sales leadership confirmed 5 enterprise deals were stalled until we shipped post-PO staging visibility</li>
+            <li>Teams spent 2–3 hours a day reconciling stock, with 15–20% user-reported count errors.</li>
+            <li>Small residential shops needed fast bulk check-ins, while commercial integrators needed serial numbers tied to warranties.</li>
+            <li>Sales leadership confirmed 5 enterprise deals were stalled until we shipped post-PO staging visibility.</li>
           </ul>
 
-          <h3>Defining Decision: Connected Ledger vs. Simple Stock Table</h3>
+          <h3>Connected ledger over a simple stock table</h3>
           <p>
             The fastest engineering path was an isolated stock table where users typed in quantities manually. I pushed back because that would just move their spreadsheet chores inside our app. To fit a connected ledger into our 12-week Q4 window, I traded away real-time WebSocket sync and custom UI tables so engineering had the budget to tie inventory directly to purchase orders and install schedules.
           </p>
@@ -571,7 +569,7 @@
             </div>
           </div>
 
-          <h3>Tradeoffs: Real-Time Sync vs. Shipping on Time</h3>
+          <h3>Real-time sync vs. shipping on time</h3>
           <p>
             Early in scoping, I proposed real-time updates so that when a dock worker checked in a box of amplifiers, every open browser across the company updated instantly. Our lead engineer walked me through the cost: keeping persistent socket connections open across thousands of tenants would require a major backend rewrite, drop connections on spotty warehouse Wi-Fi, and blow past our 12-week Q4 deadline.
           </p>
@@ -664,7 +662,7 @@
                 <source data-src="../assets/case-studies/inventory/inventory-modal.mp4" type="video/mp4">
               </video>
             </div>
-            <figcaption>Advanced Inventory onboarding checklist: guiding teams through asset conversion with optional steps for serial-number capture and QR label printing.</figcaption>
+            <figcaption>The Advanced Inventory setup checklist walks teams through asset conversion, with optional steps for serial-number capture and QR labels.</figcaption>
           </figure>
 
           <figure class="case-study-media">
@@ -678,7 +676,7 @@
 
         <section id="validation" aria-label="Validation">
           <div class="section-divider">
-            <h2>Validation: Cutting Receiving from 4 Minutes to 28s</h2>
+            <h2>Cutting receiving from 4 minutes to 28 seconds</h2>
           </div>
           <p>
             In Round 1, my first receiving prototype forced warehouse staff to scan serial numbers for every single line item. Residential testers took over four minutes to check in an eight-item delivery, immediately rejecting anything that slowed down morning dock receiving.
@@ -690,7 +688,7 @@
 
         <section id="impact" aria-label="Impact" class="section--alt">
           <div class="section-divider">
-            <h2>Impact: Enterprise Deals and Recovered Warehouse Hours</h2>
+            <h2>Impact</h2>
           </div>
           <p class="impact-lede">The release contributed to an 8% lift in platform ARR and 8% year-over-year adoption growth, while operations leads recovered an estimated 10–15 hours a week previously spent on manual stock counts. During pilot rollout, one commercial contractor found over $42,000 in “missing” equipment sitting untracked on overflow racks, avoiding a duplicate purchase order.</p>
         </section>
@@ -747,7 +745,7 @@
               </button>
             </div>
           <button type="button" class="omnibar-mobile-launcher" aria-label="Ask Ryan's portfolio AI">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#AC4925" aria-hidden="true"><path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6Z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>Ask AI</span>
           </button>
         </form>
@@ -756,8 +754,7 @@
 
     <!-- Consolidated JavaScript -->
     <script src="/scripts/scripts.js?v=191" defer></script>
-    <script src="/scripts/magnetic.js?v=92" defer></script>
-    <script src="/scripts/rs-chat-widget.js?v=193" defer></script>
+    <script src="/scripts/rs-chat-widget.js?v=199" defer></script>
   </body>
 </html>
 
