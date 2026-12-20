@@ -2,7 +2,9 @@
 
 Senior Product Designer. Systems thinker. Builder.
 
-[ryanschmidt.design](https://ryanschmidt.design)
+[ryanschmidt.design](https://ryanschmidt.design) · [![CI](https://github.com/ryanschmidtdesign/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanschmidtdesign/portfolio/actions/workflows/ci.yml)
+
+![Ryan Schmidt Portfolio](assets/logo/og-image.png)
 
 ## Stack
 
@@ -10,7 +12,7 @@ Senior Product Designer. Systems thinker. Builder.
 - **Chat**: Gemini API (Google AI) via serverless function
 - **Knowledge base**: JSON-based portfolio index with 4 case studies and 31 curated answer examples
 - **Frontend**: Vanilla JS, semantic HTML, minimal dependencies
-- **Styling**: Modular CSS (`styles.css` as entry point → tokens, base, layout, components, pages, utilities)
+- **Styling**: Modular CSS in `css/` (fonts, tokens, base, layout, components, pages, utilities)
 
 ## Key Files
 
@@ -23,7 +25,7 @@ Senior Product Designer. Systems thinker. Builder.
 | `scripts/home-page.js` | Homepage interactions (illustration states, cat vignettes) |
 | `scripts/scripts.js` | Shared site utilities, comparison widgets, and navigation |
 | `assets/portfolio-kb.json` | Knowledge base (cases, capabilities, FAQ, policy, answer guidelines) |
-| `styles.css` | CSS entry point (imports modular files from `css/`) |
+| `css/fonts.css` | Self-hosted IBM Plex Sans & IBM Plex Mono font faces |
 | `css/tokens.css` | Design tokens & custom properties |
 | `css/base.css` | Reset, global defaults, base elements |
 | `css/layout.css` | Grid, containers, navigation layout |
