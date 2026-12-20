@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Personal portfolio site for Ryan Schmidt: Senior Product Designer.",
   "engines": {
-    "node": ">=18"
+    "node": "26.x"
   },
   "devDependencies": {
     "sharp": "^0.32.6",
