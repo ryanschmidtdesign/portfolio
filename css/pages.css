@@ -3084,6 +3084,59 @@ body:not(.is-home) main {
   text-decoration-color: currentColor;
 }
 
+/* 1-Click Starter Pills above floating AI omnibar */
+.omnibar-quick-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.omnibar-quick-pill {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(250, 246, 240, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(43, 38, 33, 0.12);
+  color: var(--ink-secondary, #5C554E);
+  box-shadow: 0 2px 8px rgba(32, 26, 20, 0.06);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.omnibar-quick-pill:hover,
+.omnibar-quick-pill:focus-visible {
+  border-color: rgba(172, 73, 37, 0.45);
+  color: var(--text-primary, #171412);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(32, 26, 20, 0.1);
+}
+
+.omnibar-quick-pill:focus-visible {
+  outline: 2px solid var(--accent, #B8522E);
+  outline-offset: 2px;
+}
+
+body.rs-chat-drawer-open .omnibar-quick-pills {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .omnibar-quick-pills {
+    display: none;
+  }
+}
+
 /* H7: Interactive Cat Micro-Delight Hit Target */
 @media (min-width: 1024px) and (pointer: fine) {
   #desk-cat-layer {

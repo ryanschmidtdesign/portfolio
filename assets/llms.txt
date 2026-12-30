@@ -55,3 +55,4 @@ An AI chat widget powered by Gemini is available on every page. It can answer qu
 - [Full LLMs Context](https://ryanschmidt.design/llms-full.txt): Detailed case study synopses and design system specs
 - [Knowledge Base JSON](https://ryanschmidt.design/portfolio-kb.json): Full KB powering the on-site AI assistant
 - [Resume PDF](https://ryanschmidt.design/assets/ryan-schmidt-resume.pdf): Downloadable one-page resume
+- Markdown content negotiation: Requests to `/` or `/pages/*` with `Accept: text/markdown` return Markdown directly with `Vary: Accept`.

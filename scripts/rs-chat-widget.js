@@ -1495,6 +1495,65 @@ if (savedHist.length > 0) {
         openPanel('omnibar_mobile');
       });
     });
+
+    const dockContainer = document.querySelector('.home-omnibar-section, .subpage-omnibar-dock');
+    const dockShell = dockContainer ? dockContainer.querySelector('.home-omnibar-shell, .subpage-omnibar-shell') : null;
+    if (dockContainer && dockShell && !dockContainer.querySelector('.omnibar-quick-pills')) {
+      const DOCK_PILLS = {
+        '/': [
+          { label: 'Design systems impact', prompt: "What is Ryan's design systems experience?" },
+          { label: 'AI product work', prompt: 'How did Ryan lift AI sessions by 500% at i4cp?' },
+          { label: 'Senior / Staff fit', prompt: 'Is Ryan a fit for a Senior / Staff Product Designer role?' }
+        ],
+        '/dashboard': [
+          { label: '71% adoption', prompt: 'How did Ryan drive 71% multi-dashboard adoption?' },
+          { label: 'UX research', prompt: "Walk me through Ryan's UX research process" },
+          { label: 'Key tradeoffs', prompt: 'What were the key tradeoffs on this dashboard?' }
+        ],
+        '/inventory': [
+          { label: 'Why an MVP?', prompt: 'Why did Ryan start with an MVP?' },
+          { label: 'Stakeholder buy-in', prompt: 'How did he get stakeholder buy-in?' },
+          { label: 'Biggest tradeoffs', prompt: 'What were the biggest tradeoffs?' }
+        ],
+        '/member-portal-overhaul': [
+          { label: 'Progressive disclosure', prompt: 'Why progressive disclosure over flat navigation?' },
+          { label: '+500% AI sessions', prompt: 'How did Ryan lift Ahri AI sessions by 500%?' },
+          { label: 'Hardest tradeoff', prompt: 'What was the hardest tradeoff?' }
+        ],
+        '/ai-coding-portfolio': [
+          { label: 'Tools & workflow', prompt: 'What tools and workflow did Ryan use?' },
+          { label: 'Why JSON over vector DB?', prompt: 'Why in-memory JSON over a vector database?' },
+          { label: 'Key takeaways', prompt: 'What were the key takeaways?' }
+        ],
+        '/about': [
+          { label: 'Design philosophy', prompt: "What is Ryan's design philosophy?" },
+          { label: 'Mentorship work', prompt: "What does Ryan's mentorship work look like?" },
+          { label: 'Target roles', prompt: 'What kinds of roles is Ryan looking for?' }
+        ]
+      };
+      const routeKey = canonicalPagePath(location.pathname);
+      const quickItems = DOCK_PILLS[routeKey] || DOCK_PILLS['/'];
+      const row = document.createElement('div');
+      row.className = 'omnibar-quick-pills';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', 'Suggested questions');
+      quickItems.forEach((item) => {
+        const pillBtn = document.createElement('button');
+        pillBtn.type = 'button';
+        pillBtn.className = 'omnibar-quick-pill';
+        pillBtn.textContent = item.label;
+        pillBtn.addEventListener('click', () => {
+          window.rsTrack?.('cli_pill_click', {
+            source: 'dock_pill',
+            label: String(item.prompt || '').slice(0, 120)
+          });
+          openPanel('dock_pill');
+          send(item.prompt, 'dock_pill');
+        });
+        row.appendChild(pillBtn);
+      });
+      dockContainer.insertBefore(row, dockShell);
+    }
   }
   // Chat state
   const state = { history: [], kb: null, sectionContext: null };
