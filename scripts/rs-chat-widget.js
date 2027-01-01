@@ -1498,41 +1498,13 @@ if (savedHist.length > 0) {
 
     const dockContainer = document.querySelector('.home-omnibar-section, .subpage-omnibar-dock');
     const dockShell = dockContainer ? dockContainer.querySelector('.home-omnibar-shell, .subpage-omnibar-shell') : null;
-    if (dockContainer && dockShell && !dockContainer.querySelector('.omnibar-quick-pills')) {
-      const DOCK_PILLS = {
-        '/': [
-          { label: 'Design systems impact', prompt: "What is Ryan's design systems experience?" },
-          { label: 'AI product work', prompt: 'How did Ryan lift AI sessions by 500% at i4cp?' },
-          { label: 'Senior / Staff fit', prompt: 'Is Ryan a fit for a Senior / Staff Product Designer role?' }
-        ],
-        '/dashboard': [
-          { label: '71% adoption', prompt: 'How did Ryan drive 71% multi-dashboard adoption?' },
-          { label: 'UX research', prompt: "Walk me through Ryan's UX research process" },
-          { label: 'Key tradeoffs', prompt: 'What were the key tradeoffs on this dashboard?' }
-        ],
-        '/inventory': [
-          { label: 'Why an MVP?', prompt: 'Why did Ryan start with an MVP?' },
-          { label: 'Stakeholder buy-in', prompt: 'How did he get stakeholder buy-in?' },
-          { label: 'Biggest tradeoffs', prompt: 'What were the biggest tradeoffs?' }
-        ],
-        '/member-portal-overhaul': [
-          { label: 'Progressive disclosure', prompt: 'Why progressive disclosure over flat navigation?' },
-          { label: '+500% AI sessions', prompt: 'How did Ryan lift Ahri AI sessions by 500%?' },
-          { label: 'Hardest tradeoff', prompt: 'What was the hardest tradeoff?' }
-        ],
-        '/ai-coding-portfolio': [
-          { label: 'Tools & workflow', prompt: 'What tools and workflow did Ryan use?' },
-          { label: 'Why JSON over vector DB?', prompt: 'Why in-memory JSON over a vector database?' },
-          { label: 'Key takeaways', prompt: 'What were the key takeaways?' }
-        ],
-        '/about': [
-          { label: 'Design philosophy', prompt: "What is Ryan's design philosophy?" },
-          { label: 'Mentorship work', prompt: "What does Ryan's mentorship work look like?" },
-          { label: 'Target roles', prompt: 'What kinds of roles is Ryan looking for?' }
-        ]
-      };
-      const routeKey = canonicalPagePath(location.pathname);
-      const quickItems = DOCK_PILLS[routeKey] || DOCK_PILLS['/'];
+    const routeKey = canonicalPagePath(location.pathname);
+    if (dockContainer && dockShell && routeKey === '/' && !dockContainer.querySelector('.omnibar-quick-pills')) {
+      const quickItems = [
+        { label: 'Design systems impact', prompt: "What is Ryan's design systems experience?" },
+        { label: 'AI product work', prompt: 'How did Ryan lift AI sessions by 500% at i4cp?' },
+        { label: 'Senior / Staff fit', prompt: 'Is Ryan a fit for a Senior / Staff Product Designer role?' }
+      ];
       const row = document.createElement('div');
       row.className = 'omnibar-quick-pills';
       row.setAttribute('role', 'group');

@@ -3087,7 +3087,7 @@ body:not(.is-home) main {
 /* 1-Click Starter Pills above floating AI omnibar */
 .omnibar-quick-pills {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
   margin-bottom: 8px;
@@ -3134,6 +3134,95 @@ body.rs-chat-drawer-open .omnibar-quick-pills {
 @media (max-width: 767px) {
   .omnibar-quick-pills {
     display: none;
+  }
+}
+
+/* About page: visual hero, 3-col KPI strip, and 2-col Life Lately */
+.about-hero-wrapper {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.page-about .leadership-wrapper.about-hero-wrapper {
+  display: grid;
+  flex-wrap: nowrap;
+}
+
+.about-hero-media {
+  min-width: 0;
+}
+
+.about-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.about-hero-copy .section-title {
+  margin-bottom: 0;
+}
+
+.about-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(var(--space-5), 4vw, var(--space-7));
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.page-about .experience-section .leadership-wrapper {
+  row-gap: var(--space-5);
+}
+
+.page-about .experience-section .section-title {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.page-about .experience-section .leadership-timeline {
+  margin-top: var(--space-2);
+}
+
+.page-about .experience-section .leadership-timeline--spaced {
+  margin-top: clamp(var(--space-6), 4vw, var(--space-7));
+}
+
+.page-about .leadership-wrapper.about-life-wrapper {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-5);
+}
+
+.about-life-wrapper .about-prose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-5), 4vw, var(--space-7));
+}
+
+.about-life-wrapper .about-lead {
+  max-width: none;
+}
+
+@media (max-width: 767px) {
+  .page-about .leadership-wrapper.about-hero-wrapper {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about-kpi-strip {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about-life-wrapper .about-prose {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 }
 
